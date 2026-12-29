@@ -424,6 +424,27 @@
       ]
     },
     {
+      "name": "--qhr-border-inverse",
+      "description": "### 🧱 `--qhr-border-inverse`\n**Adaptive Dual-Mode Token**\n\n- **Day Mode (Light):** `rgba(255, 255, 255, 0.14)`\n\n```css\nbackground-color: var(--qhr-border-inverse);\n```\n\n---\n*Qahera UI Kit v1.0 · Sovereign Egyptian Design System by Alwkala*",
+      "references": [
+        {
+          "name": "Qahera Design Tokens Documentation",
+          "url": "https://qahera.alwkala.com/docs/tokens"
+        },
+        {
+          "name": "Cairo Design Studio Customizer",
+          "url": "https://qahera.alwkala.com/studio/"
+        }
+      ],
+      "syntax": "<color>",
+      "values": [
+        {
+          "name": "var(--qhr-border-inverse)",
+          "description": "Reference token --qhr-border-inverse (rgba(255, 255, 255, 0.14))"
+        }
+      ]
+    },
+    {
       "name": "--qhr-border-strong",
       "description": "### 🧱 `--qhr-border-strong`\n**Adaptive Dual-Mode Token**\n\n- **Day Mode (Light):** `#cbd5e1`\n- **Night Mode (Dark):** `#334155`\n\n```css\nbackground-color: var(--qhr-border-strong);\n```\n\n---\n*Qahera UI Kit v1.0 · Sovereign Egyptian Design System by Alwkala*",
       "references": [
@@ -4810,6 +4831,27 @@
       ]
     },
     {
+      "name": "--qhr-content-inverse-muted",
+      "description": "### 🧱 `--qhr-content-inverse-muted`\n**Adaptive Dual-Mode Token**\n\n- **Day Mode (Light):** `#c4bbd9`\n\n```css\nbackground-color: var(--qhr-content-inverse-muted);\n```\n\n---\n*Qahera UI Kit v1.0 · Sovereign Egyptian Design System by Alwkala*",
+      "references": [
+        {
+          "name": "Qahera Design Tokens Documentation",
+          "url": "https://qahera.alwkala.com/docs/tokens"
+        },
+        {
+          "name": "Cairo Design Studio Customizer",
+          "url": "https://qahera.alwkala.com/studio/"
+        }
+      ],
+      "syntax": "<color>",
+      "values": [
+        {
+          "name": "var(--qhr-content-inverse-muted)",
+          "description": "Reference token --qhr-content-inverse-muted (#c4bbd9)"
+        }
+      ]
+    },
+    {
       "name": "--qhr-content-muted",
       "description": "### 🧱 `--qhr-content-muted`\n**Adaptive Dual-Mode Token**\n\n- **Day Mode (Light):** `#94a3b8`\n- **Night Mode (Dark):** `#94a3b8`\n\n```css\nbackground-color: var(--qhr-content-muted);\n```\n\n---\n*Qahera UI Kit v1.0 · Sovereign Egyptian Design System by Alwkala*",
       "references": [
@@ -6421,6 +6463,48 @@
         {
           "name": "var(--qhr-surface-elevated)",
           "description": "Reference token --qhr-surface-elevated (#ffffff)"
+        }
+      ]
+    },
+    {
+      "name": "--qhr-surface-inverse",
+      "description": "### 🧱 `--qhr-surface-inverse`\n**Adaptive Dual-Mode Token**\n\n- **Day Mode (Light):** `#17141f`\n\n```css\nbackground-color: var(--qhr-surface-inverse);\n```\n\n---\n*Qahera UI Kit v1.0 · Sovereign Egyptian Design System by Alwkala*",
+      "references": [
+        {
+          "name": "Qahera Design Tokens Documentation",
+          "url": "https://qahera.alwkala.com/docs/tokens"
+        },
+        {
+          "name": "Cairo Design Studio Customizer",
+          "url": "https://qahera.alwkala.com/studio/"
+        }
+      ],
+      "syntax": "<color>",
+      "values": [
+        {
+          "name": "var(--qhr-surface-inverse)",
+          "description": "Reference token --qhr-surface-inverse (#17141f)"
+        }
+      ]
+    },
+    {
+      "name": "--qhr-surface-inverse-hover",
+      "description": "### 🧱 `--qhr-surface-inverse-hover`\n**Adaptive Dual-Mode Token**\n\n- **Day Mode (Light):** `#262136`\n\n```css\nbackground-color: var(--qhr-surface-inverse-hover);\n```\n\n---\n*Qahera UI Kit v1.0 · Sovereign Egyptian Design System by Alwkala*",
+      "references": [
+        {
+          "name": "Qahera Design Tokens Documentation",
+          "url": "https://qahera.alwkala.com/docs/tokens"
+        },
+        {
+          "name": "Cairo Design Studio Customizer",
+          "url": "https://qahera.alwkala.com/studio/"
+        }
+      ],
+      "syntax": "<color>",
+      "values": [
+        {
+          "name": "var(--qhr-surface-inverse-hover)",
+          "description": "Reference token --qhr-surface-inverse-hover (#262136)"
         }
       ]
     },

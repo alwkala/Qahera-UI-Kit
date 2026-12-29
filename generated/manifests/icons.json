@@ -1,6 +1,6 @@
 {
   "schema": "qahera.icon-manifest/v1",
-  "compiler": "1.8.0",
+  "compiler": "1.8.1",
   "sourceHash": "48fe58f02b3f4296a9a7daca59bb32138eaa42a97f0384395766dd7d33316d1e",
   "iconCount": 47,
   "policy": {

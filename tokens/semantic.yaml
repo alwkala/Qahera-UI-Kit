@@ -87,14 +87,18 @@ surface:
   elevated: "#ffffff"
   muted: "{color.slate.50}"
   overlay: "rgba(15, 23, 42, 0.5)"
+  inverse: "#17141f"
+  inverse-hover: "#262136"
 
 content:
   primary: "{color.slate.900}"
   secondary: "{color.slate.600}"
   muted: "{color.slate.400}"
   inverse: "#ffffff"
+  inverse-muted: "#c4bbd9"
 
 border:
   subtle: "{color.slate.200}"
   strong: "{color.slate.300}"
+  inverse: "rgba(255, 255, 255, 0.14)"
   focus_ring: "rgba(11, 107, 203, 0.35)"

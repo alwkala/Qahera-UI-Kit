@@ -31,6 +31,26 @@ const BUDGETS = {
   newComponentMaxKB: 6,    // Strict raw limit for any new atomic component CSS
 };
 
+// Frozen legacy allowlist for pre-v1.8.0 modules > 6 KB (to be refactored down in v1.9.0; NEVER add new entries)
+const LEGACY_OVERSIZED_ALLOWLIST = new Set([
+  'utilities.css',
+  'navbar.css',
+  'card.css',
+  'button.css',
+  'progress.css',
+  'dropdown.css',
+  'pagination.css',
+  'badge.css',
+  'accordion.css',
+  'questionnaire.css',
+  'ribbon.css',
+  'menu.css',
+  'megamenu.css',
+  'alert.css',
+  'hero.css',
+  'dock.css',
+]);
+
 // Explicit whitelist of components allowed to use 'use client'
 const ALLOWED_CLIENT_COMPONENTS = [
   'Modal.tsx',
@@ -58,13 +78,13 @@ function runPerfAudit() {
   let errors = 0;
   let warnings = 0;
 
-  // 1. Audit CSS Bundle Budgets (Full + Split Core/Heritage)
-  console.log('\n[1/2] Checking CSS Bundle Size Budgets...');
+  // 1. Audit CSS Bundle Budgets (Full + Split Core/Heritage/Studio)
+  console.log('\n[1/3] Checking CSS Bundle Size Budgets...');
   const bundleChecks = [
     { label: 'Full Bundle (qahera.css)', file: CSS_FILE, rawMax: BUDGETS.cssRawMaxKB, gzipMax: BUDGETS.cssGzipMaxKB, required: true },
-    { label: 'Core Bundle (qahera-core.css)', file: path.join(DIST_DIR, 'qahera-core.css'), rawMax: BUDGETS.coreRawMaxKB, gzipMax: BUDGETS.coreGzipMaxKB, required: false },
-    { label: 'Heritage Bundle (qahera-heritage.css)', file: path.join(DIST_DIR, 'qahera-heritage.css'), rawMax: BUDGETS.heritageRawMaxKB, gzipMax: BUDGETS.heritageGzipMaxKB, required: false },
-    { label: 'Studio Bundle (qahera-studio.css)', file: path.join(DIST_DIR, 'qahera-studio.css'), rawMax: BUDGETS.studioRawMaxKB, gzipMax: BUDGETS.studioGzipMaxKB, required: false },
+    { label: 'Core Bundle (qahera-core.css)', file: path.join(DIST_DIR, 'qahera-core.css'), rawMax: BUDGETS.coreRawMaxKB, gzipMax: BUDGETS.coreGzipMaxKB, required: true },
+    { label: 'Heritage Bundle (qahera-heritage.css)', file: path.join(DIST_DIR, 'qahera-heritage.css'), rawMax: BUDGETS.heritageRawMaxKB, gzipMax: BUDGETS.heritageGzipMaxKB, required: true },
+    { label: 'Studio Bundle (qahera-studio.css)', file: path.join(DIST_DIR, 'qahera-studio.css'), rawMax: BUDGETS.studioRawMaxKB, gzipMax: BUDGETS.studioGzipMaxKB, required: true },
   ];
 
   for (const check of bundleChecks) {
@@ -91,8 +111,27 @@ function runPerfAudit() {
     }
   }
 
-  // 2. Audit React Server Components (RSC) 0kb Client Footprint
-  console.log('\n[2/2] Checking RSC 0kb Footprint & Client Boundary Isolations...');
+  // 2. Enforce newComponentMaxKB on all non-legacy modular component CSS files
+  console.log(`\n[2/3] Checking Per-Component CSS Ceiling (<= ${BUDGETS.newComponentMaxKB} KB raw for non-legacy modules)...`);
+  const modDir = path.join(ROOT_DIR, 'renderers', 'html', 'native', 'components');
+  if (fs.existsSync(modDir)) {
+    const modFiles = fs.readdirSync(modDir).filter(f => f.endsWith('.css')).sort();
+    let checkedNew = 0;
+    for (const file of modFiles) {
+      const kb = Number((fs.statSync(path.join(modDir, file)).size / 1024).toFixed(2));
+      if (!LEGACY_OVERSIZED_ALLOWLIST.has(file)) {
+        checkedNew++;
+        if (kb > BUDGETS.newComponentMaxKB) {
+          console.error(`  ✗ ${file} (${kb} KB) exceeds newComponentMaxKB (${BUDGETS.newComponentMaxKB} KB)`);
+          errors++;
+        }
+      }
+    }
+    console.log(`  ✓ Verified ${checkedNew} non-legacy modules <= ${BUDGETS.newComponentMaxKB} KB (${LEGACY_OVERSIZED_ALLOWLIST.size} legacy allowlisted for v1.9.0 refactor)`);
+  }
+
+  // 3. Audit React Server Components (RSC) 0kb Client Footprint
+  console.log('\n[3/3] Checking RSC 0kb Footprint & Client Boundary Isolations...');
   if (fs.existsSync(REACT_DIR)) {
     const tsxFiles = fs.readdirSync(REACT_DIR).filter(f => f.endsWith('.tsx'));
     let rscCount = 0;

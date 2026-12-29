@@ -1,8 +1,8 @@
 # تقرير حالة النظام الموجز · Qahera UI Kit System Status Report
 
 **تاريخ التحديث الأخير:** 29 ديسمبر 2026  
-**الإصدار الحالي:** `v1.8.0` (Layered CSS Bundles, Manial Theme, Studio Shell 60/60 Parity & Unit Tests)  
-**حالة تدقيق الجودة والـ CI:** **ناجح 100% · صفر أخطاء (0 Errors) في `npm test` و `typecheck` و `lint --scope=renderers --rules=VISUAL-001,RTL-001,FONT-001`**
+**الإصدار الحالي:** `v1.8.1` (Architecture Fitness Gates, Studio Tokenization, CLI Fixes & Expanded Test Suite)  
+**حالة تدقيق الجودة والـ CI:** **ناجح 100% · صفر أخطاء (0 Errors) في `npm test` و `test:unit` و `typecheck` و `lint --scope=renderers --rules=VISUAL-001,RTL-001,FONT-001`**
 
 ---
 
@@ -10,15 +10,16 @@
 
 | مؤشر الأداء / الفحص | الميزانية المستهدفة | القيمة الحالية | الحالة |
 |---|---|---|---|
-| **مزامنة الإصدارات (4 ملفات)** | تطابق تام | `v1.8.0` (`package.json`, `VERSION`, `ai/qahera.yaml`, `composer.json`) | ناجح بنسبة 100% |
-| **تكافؤ المكونات عبر الطبقات** | 60/60 | `60` عقداً · `60` وصفة · `60` React · `60` PHP · `60` JS · `60` في `ai/components.yaml` · `24` نمطاً | ناجح بنسبة 100% |
+| **مزامنة الإصدارات (5 مصادر)** | تطابق تام | `v1.8.1` (`package.json`, `VERSION`, `ai/qahera.yaml`, `composer.json`, `registry.json`) | ناجح بنسبة 100% |
+| **تكافؤ المكونات عبر الطبقات** | 60/60 | `60` عقداً · `60` وصفة · `60` React (`62/62` مُصدّرة) · `60` PHP · `60` JS · `60` في `ai/components.yaml` · `60` في `cli/add.js` · `24` نمطاً | ناجح بنسبة 100% |
 | **أثر جافاسكريبت للعميل (RSC Footprint)** | 0 KB للمكونات الثابتة | 46 مكون خادم نقي (0 KB Client JS) + 16 عميل معتمد | متطابق مع المعيار |
-| **إمكانية الوصول والتباين (Stage 2/4)** | WCAG 2.1 AA (>= 4.5:1) | 4.70:1 إلى 19.21:1 (تباين فائق) | ناجح بنسبة 100% |
-| **حجم حزمة الـ CSS (Raw CSS)** | <= 240.00 KB | **238.06 KB** (`qahera.min.css`: **208.10 KB**) | ضمن الميزانية (هامش 1.94 KB) |
-| **حجم حزمة الـ CSS المضغوطة (Gzip)** | <= 35.00 KB | **32.51 KB** | ناجح ومتوافق مع الميزانية |
-| **أثر جافاسكريبت للعميل (RSC Footprint)** | 0 KB للمكونات الثابتة | 32 مكون خادم نقي (0 KB Client JS) + 15 عميل معتمد | متطابق مع المعيار |
-| **فحص `renderers/` (VISUAL/RTL/FONT)** | 0 أخطاء | **0 أخطاء** عبر 287 ملفاً (مُفعّل في CI) | ناجح بنسبة 100% |
-| **التوافق المنطقي لملفات CSS الذرية** | 100% Logical Properties | 53 ملفاً ذرياً نظيفاً + صفر خط `Amiri` | متطابق بنسبة 100% |
+| **إمكانية الوصول والتباين (Stage 2/4)** | WCAG 2.1 AA (>= 4.5:1) | ديناميكي من `tokens/tokens.css` + كافة أوضاع الثيمات الـ 13 (26 كتلة) | ناجح بنسبة 100% |
+| **حجم حزمة الـ CSS (Raw CSS)** | <= 240.00 KB | **238.06 KB** (`core`: **224.46 KB** · `studio`: **22.74 KB** · `heritage`: **13.74 KB**) | ضمن الميزانية |
+| **حجم حزمة الـ CSS المضغوطة (Gzip)** | <= 35.00 KB | **32.51 KB** (`core`: **30.28 KB** · `studio`: **3.87 KB** · `heritage`: **3.01 KB**) | ناجح ومتوافق مع الميزانية |
+| **توكنز التصميم (`qahera.css-data.json`)** | YAML مصدر الحقيقة | **344 توكنز** (تتضمن `surface.inverse*`, `content.inverse-muted`, `border.inverse`) | متطابق مع المعيار |
+| **اختبارات الوحدة والتكامل (`node:test`)** | 0 فشل | 8 ملفات اختبار (parity, MCP 7/7 + HTTP, CLI, compiler, lint, PHP, JS core, behavior) | ناجح بنسبة 100% |
+| **فحص `renderers/` (VISUAL/RTL/FONT)** | 0 أخطاء | **0 أخطاء** (مُفعّل في CI و Release) | ناجح بنسبة 100% |
+| **التوافق المنطقي لملفات CSS الذرية** | 100% Logical Properties | 64 ملفاً ذرياً + `tokens.css` + `themes.css` (صفر خط `Amiri`) | متطابق بنسبة 100% |
 
 ---
 

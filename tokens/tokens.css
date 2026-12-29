@@ -193,12 +193,16 @@
   --qhr-surface-elevated: #ffffff;
   --qhr-surface-muted: #f8fafc;
   --qhr-surface-overlay: rgba(15, 23, 42, 0.5);
+  --qhr-surface-inverse: #17141f;
+  --qhr-surface-inverse-hover: #262136;
   --qhr-content-primary: #0f172a;
   --qhr-content-secondary: #475569;
   --qhr-content-muted: #94a3b8;
   --qhr-content-inverse: #ffffff;
+  --qhr-content-inverse-muted: #c4bbd9;
   --qhr-border-subtle: #e2e8f0;
   --qhr-border-strong: #cbd5e1;
+  --qhr-border-inverse: rgba(255, 255, 255, 0.14);
   --qhr-border-focus_ring: rgba(11, 107, 203, 0.35);
   --qhr-typography-primary: 'Alexandria', 'Cairo', system-ui, -apple-system, sans-serif;
   --qhr-typography-heading: 'Alexandria', 'Cairo', system-ui, sans-serif;

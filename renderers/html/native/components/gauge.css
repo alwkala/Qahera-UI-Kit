@@ -1,24 +1,45 @@
 .qhr-gauge {
   display: flex;
   flex-direction: column;
-  gap: var(--qhr-space-2, 8px);
+  gap: 10px;
 }
-.qhr-gauge__header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--qhr-space-2, 8px); }
-.qhr-gauge__label { font-size: 0.85rem; color: var(--qhr-text-secondary); }
-.qhr-gauge__value { font-family: var(--qhr-font-heading, 'Alexandria', sans-serif); font-size: 1.1rem; font-weight: 700; color: var(--qhr-text-primary); }
+.qhr-gauge__header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.qhr-gauge__label { font-size: 0.85rem; font-weight: 600; color: var(--qhr-text-secondary); }
+.qhr-gauge__value {
+  font-family: var(--qhr-font-heading, 'Alexandria', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--qhr-text-primary);
+}
 .qhr-gauge__track {
   block-size: 10px;
   inline-size: 100%;
-  border-radius: var(--qhr-radius-selector, 9999px);
+  border-radius: 9999px;
   background: var(--qhr-surface-muted);
   overflow: hidden;
 }
 .qhr-gauge__fill {
   block-size: 100%;
-  border-radius: var(--qhr-radius-selector, 9999px);
+  border-radius: 9999px;
   background: var(--qhr-color-primary);
-  transition: inline-size 250ms ease;
+  transition: inline-size 0.3s ease;
 }
-.qhr-gauge--success .qhr-gauge__fill { background: var(--qhr-color-approval, #177245); }
-.qhr-gauge--warning .qhr-gauge__fill { background: var(--qhr-color-warning, #D97706); }
-.qhr-gauge--danger .qhr-gauge__fill { background: var(--qhr-color-danger, #DC2626); }
+.qhr-gauge--success .qhr-gauge__fill { background: var(--qhr-color-approval, var(--qhr-color-success-bg)); }
+.qhr-gauge--warning .qhr-gauge__fill { background: var(--qhr-color-warning, var(--qhr-color-warning-bg)); }
+.qhr-gauge--danger .qhr-gauge__fill { background: var(--qhr-color-danger, var(--qhr-color-danger-bg)); }
+.qhr-gauge--arc { align-items: center; text-align: center; }
+.qhr-gauge__arc-wrap { position: relative; inline-size: 220px; margin-inline: auto; }
+.qhr-gauge__arc-wrap svg { inline-size: 100%; display: block; }
+.qhr-gauge__arc-val {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 4px;
+  font-family: var(--qhr-font-heading, 'Alexandria', sans-serif);
+  font-size: 2.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--qhr-text-primary);
+}
+.qhr-gauge__arc-unit { font-size: 1.25rem; color: var(--qhr-text-muted); font-weight: 600; }

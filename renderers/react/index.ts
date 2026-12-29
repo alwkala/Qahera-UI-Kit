@@ -33,6 +33,13 @@ export * from './Select';
 export * from './Toast';
 export * from './Tooltip';
 export * from './Carousel';
+export * from './BackToTop';
+export * from './CanvasSparks';
+export * from './Dock';
+export * from './Megamenu';
+export * from './Menu';
+export * from './Preloader';
+export * from './Questionnaire';
 
 // Extended Components
 export * from './Breadcrumb';

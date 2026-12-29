@@ -145,6 +145,10 @@ export class QaheraElement extends HTMLElement {
 
   attributeChangedCallback(_name, oldVal, newVal) {
     if (oldVal !== newVal && this._connected) {
+      if (this._ac) {
+        this._ac.abort();
+      }
+      this._ac = new AbortController();
       this._render();
       this._bind();
     }

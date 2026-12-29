@@ -1,5 +1,5 @@
 /**
- * Qahera UI Kit — Fast CLI Code Linter v1.7.0
+ * Qahera UI Kit — Fast CLI Code Linter
  * 
  * Verifies that application files adhere strictly to Qahera design tokens,
  * logical CSS properties, Arabic font discipline, and zero-emoji invariants.

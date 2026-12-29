@@ -48,8 +48,8 @@ function runRtlAudit() {
 
       FORBIDDEN_PATTERNS.forEach(rule => {
         if (rule.pattern.test(line)) {
-          // Allow exceptions in transform translates or keyframe names if any
-          if (line.includes('translateX') || line.includes('@keyframes')) return;
+          // Only skip pure @keyframes declarations, never physical box-model properties sharing a line
+          if (/^\s*@keyframes\b/.test(line)) return;
 
           console.error(`  ✗ Line ${idx + 1}: Forbidden physical property "${rule.name}" found!`);
           console.error(`    Code: ${line.trim()}`);
@@ -76,7 +76,7 @@ function runRtlAudit() {
         if (line.trim().startsWith('/*') || line.trim().startsWith('*')) return;
         FORBIDDEN_PATTERNS.forEach(rule => {
           if (rule.pattern.test(line)) {
-            if (line.includes('translateX') || line.includes('@keyframes')) return;
+            if (/^\s*@keyframes\b/.test(line)) return;
             console.error(`  ✗ [components/${file}] Line ${idx + 1}: Forbidden physical property "${rule.name}" found!`);
             modViolations++;
             errors++;
@@ -89,20 +89,38 @@ function runRtlAudit() {
     }
   }
 
-  // 2. Audit typography stacks for Cairo & El Messiri
-  console.log('\n[2/2] Checking Arabic Typography Discipline in CSS...');
-  if (fs.existsSync(CSS_FILE)) {
-    const cssContent = fs.readFileSync(CSS_FILE, 'utf8');
-    if (/font-family:[^;]*Amiri/i.test(cssContent)) {
-      console.error('  ✗ Forbidden font "Amiri" detected! Use Cairo or El Messiri instead.');
-      errors++;
-    } else {
-      console.log('  ✓ Zero forbidden fonts detected (Amiri ban respected).');
-    }
+  // 2. Audit typography stacks for Cairo/Alexandria & Amiri ban across ALL CSS sources
+  console.log('\n[2/2] Checking Arabic Typography Discipline across modular CSS & tokens...');
+  const amiriTargets = [];
+  if (fs.existsSync(CSS_FILE)) amiriTargets.push(CSS_FILE);
+  if (fs.existsSync(MODULAR_DIR)) {
+    fs.readdirSync(MODULAR_DIR)
+      .filter(f => f.endsWith('.css'))
+      .forEach(f => amiriTargets.push(path.join(MODULAR_DIR, f)));
+  }
+  const tokensCss = path.join(ROOT_DIR, 'tokens', 'tokens.css');
+  const themesCss = path.join(ROOT_DIR, 'tokens', 'themes', 'themes.css');
+  if (fs.existsSync(tokensCss)) amiriTargets.push(tokensCss);
+  if (fs.existsSync(themesCss)) amiriTargets.push(themesCss);
 
-    if ((/Alexandria/i.test(cssContent) && /Cairo/i.test(cssContent)) || /var\(--qhr-font-body\)/i.test(cssContent)) {
-      console.log('  ✓ Alexandria/Cairo primary typography tokens actively referenced.');
+  let amiriViolations = 0;
+  let hasPrimaryFonts = false;
+  for (const target of amiriTargets) {
+    const stripped = fs.readFileSync(target, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    if (/(font-family\s*:[^;}"'\n]*\bamiri\b|family=amiri\b|@font-face[\s\S]*?\bamiri\b)/i.test(stripped)) {
+      console.error(`  ✗ Forbidden font "Amiri" detected in ${path.relative(ROOT_DIR, target)}! Use Alexandria or Cairo instead.`);
+      amiriViolations++;
+      errors++;
     }
+    if (/Alexandria/i.test(stripped) || /Cairo/i.test(stripped) || /var\(--qhr-font-body\)/i.test(stripped)) {
+      hasPrimaryFonts = true;
+    }
+  }
+  if (amiriViolations === 0) {
+    console.log(`  ✓ Zero forbidden fonts detected across ${amiriTargets.length} CSS files (Amiri ban respected).`);
+  }
+  if (hasPrimaryFonts) {
+    console.log('  ✓ Alexandria/Cairo primary typography tokens actively referenced.');
   }
 
   console.log('──────────────────────────────────────────────────────');

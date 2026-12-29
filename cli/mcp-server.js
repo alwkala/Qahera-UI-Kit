@@ -1,5 +1,5 @@
 /**
- * Qahera UI Kit — Sovereign MCP Server v1.7.0
+ * Qahera UI Kit — MCP Server
  * 
  * Model Context Protocol (MCP) JSON-RPC 2.0 Server for AI Coding Agents.
  * 
@@ -16,7 +16,7 @@ const readline = require('readline');
 const { parseYaml } = require('../compiler/yaml');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const VERSION = '1.7.0';
+const VERSION = require('../package.json').version;
 
 // Canonical Tool Definitions conforming to Model Context Protocol (MCP) schema
 const TOOL_DEFINITIONS = [
@@ -103,7 +103,7 @@ const TOOL_DEFINITIONS = [
       properties: {
         name: {
           type: 'string',
-          description: 'Theme name (e.g. "zamalek", "downtown", "heliopolis", "maadi", "luxury-gold", "nubia", "sinai", "shubra", "new-cairo").'
+          description: 'Theme name (e.g. "manial", "zamalek", "downtown", "heliopolis", "maadi", "garden-city", "roxy", "sakakini", "luxury-gold", "nubia", "sinai", "shubra", "new-cairo").'
         }
       },
       required: ['name']
@@ -701,8 +701,8 @@ function handleRpcMessage(msg) {
       return {
         jsonrpc: '2.0',
         id,
-        isError: true,
         result: {
+          isError: true,
           content: [
             {
               type: 'text',
@@ -852,7 +852,9 @@ function startHttpServer(port = 3301, quiet = false) {
 
   server.listen(port, () => {
     if (!quiet) {
-      console.log(`[Qahera MCP] HTTP Server listening on http://localhost:${port}/ (v${VERSION})`);
+      const addr = server.address();
+      const boundPort = addr && typeof addr === 'object' ? addr.port : port;
+      console.log(`[Qahera MCP] HTTP Server listening on http://localhost:${boundPort}/ (v${VERSION})`);
     }
   });
 
@@ -861,7 +863,7 @@ function startHttpServer(port = 3301, quiet = false) {
 
 function startMcpServer(options = {}) {
   const mode = options.mode || 'stdio';
-  const port = options.port || 3301;
+  const port = options.port ?? 3301;
   const quiet = options.quiet || false;
 
   if (mode === 'http') {

@@ -51,6 +51,28 @@ describe('Qahera Linter Accuracy', () => {
     assert.equal(styleFail, false);
   });
 
+  it('flags real Unicode emoji under VISUAL-001', () => {
+    const fail = withTempFile('emoji.html', '<button class="qhr-btn">🚀 حفظ</button>', (f) =>
+      lintFiles(f, { rules: ['VISUAL-001'] })
+    );
+    assert.equal(fail, false);
+  });
+
+  it('flags hardcoded hex colors under TOKEN-001 without breaking tokenized lines', () => {
+    const logs = [];
+    const origLog = console.log;
+    console.log = (...args) => logs.push(args.join(' '));
+    try {
+      withTempFile('hex.css', '.qhr-x { color: #123456; background: var(--qhr-surface-card, #ffffff); }', (f) =>
+        lintFiles(f, { rules: ['TOKEN-001'] })
+      );
+    } finally {
+      console.log = origLog;
+    }
+    const joined = logs.join('\n');
+    assert.ok(joined.includes('QAHERA-TOKEN-001'), 'Expected TOKEN-001 warning for bare #123456');
+  });
+
   it('passes 100% cleanly on canonical renderers for VISUAL/RTL/FONT', () => {
     const ok = lintFiles('renderers', { scope: 'renderers', rules: ['VISUAL-001', 'RTL-001', 'FONT-001'] });
     assert.equal(ok, true);

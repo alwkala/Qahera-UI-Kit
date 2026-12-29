@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏛️ قاهرة لتصميم الواجهات `v1.8.0` (Qahera UI Kit)
+# 🏛️ قاهرة لتصميم الواجهات `v1.8.1` (Qahera UI Kit)
 ### نظام التصميم العربي البرمجـي والهندسة المعمارية متعددة المسارات لعصر الذكاء الاصطناعي
 **المعجم البصري المعياري، وسجل المكونات الحي، والأساس متعدد البيئات من تطوير استوديو الوكالة**
 
@@ -78,7 +78,7 @@
 
 > [!IMPORTANT]
 > **المعادلة المعمارية المحورية:**  
-> $$\mathbf{\text{Qahera UI Kit v1.8.0}} = \mathbf{\text{Design System}} + \mathbf{\text{Registry}} + \mathbf{\text{AI Decision Layer}}$$
+> $$\mathbf{\text{Qahera UI Kit v1.8.1}} = \mathbf{\text{Design System}} + \mathbf{\text{Registry}} + \mathbf{\text{AI Decision Layer}}$$
 > 
 > منظومة قاهرة ليست مجرد مكتبة مكونات مكررة؛ بل هي **نظام تصميم موجه للذكاء الاصطناعي (AI-Native)** يدمج لغة تصميمية دقيقة، وسجلاً معمارياً موثقاً، وطبقة اتخاذ قرار واضحة تخبر الوكلاء البرمجيين **ماذا** يستخدمون، **متى** يستخدمونه، و**لماذا يحظر** اختراع خصائص عشوائية خارج المنظومة.
 
@@ -155,7 +155,7 @@ https://alwkala.com/qahera/api/mcp.php
 ## 📊 بطاقة الجودة وصحة المنظومة
 
 ```text
-🏛️ فحص وضمان الجودة المعمارية الصارم (معتمد للإصدار v1.8.0)
+🏛️ فحص وضمان الجودة المعمارية الصارم (معتمد للإصدار v1.8.1)
 ══════════════════════════════════════════════════════════════════════════════════════
   ✓ التحقق من المخططات والمحددات    : 100% بنجاح (60 عقداً · 60 وصفة · 24 نمطاً · 47 أيقونة)
   ✓ اختبارات الوحدة (node:test)    : 100% بنجاح (12/12 اختباراً لـ Compiler, MCP, Linter, CLI)
@@ -374,9 +374,9 @@ npx qahera-ui build:ide-data
 
 | حزمة التوزيع | رابط jsDelivr السريع | رابط unpkg المباشر | الوظيفة المعمارية |
 |---|---|---|---|
-| **رموز التصميم (Tokens)** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-tokens.min.css` | `https://unpkg.com/qahera-ui@1.8.0/dist/qahera-tokens.min.css` | الرموز الأولية الشاملة (سلم الألوان، الخطوط، المسافات، الظلال). |
-| **سمات أحياء القاهرة (Themes)** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-themes.min.css` | `https://unpkg.com/qahera-ui@1.8.0/dist/qahera-themes.min.css` | أطلس السمات الـ 12 المستوحاة من أحياء القاهرة وتراثها (`[data-theme="..."]`). |
-| **المكونات المعمارية (Components)** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera.min.css` | `https://unpkg.com/qahera-ui@1.8.0/dist/qahera.min.css` | كافة أنماط المكونات الـ 45 الذرية المعيارية بأصناف `qhr-*`. |
+| **رموز التصميم (Tokens)** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.1/dist/qahera-tokens.min.css` | `https://unpkg.com/qahera-ui@1.8.1/dist/qahera-tokens.min.css` | الرموز الأولية الشاملة (سلم الألوان، الخطوط، المسافات، الظلال). |
+| **سمات أحياء القاهرة (Themes)** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.1/dist/qahera-themes.min.css` | `https://unpkg.com/qahera-ui@1.8.1/dist/qahera-themes.min.css` | أطلس السمات الـ 12 المستوحاة من أحياء القاهرة وتراثها (`[data-theme="..."]`). |
+| **المكونات المعمارية (Components)** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.1/dist/qahera.min.css` | `https://unpkg.com/qahera-ui@1.8.1/dist/qahera.min.css` | كافة أنماط المكونات الـ 45 الذرية المعيارية بأصناف `qhr-*`. |
 
 > [!TIP]
 > **تثبيت الإصدار مقابل التحديث التلقائي:** يُوصى بتثبيت الإصدار `@1.8.0` لضمان الاستقرار التام في الإنتاج، أو استخدام `@latest` لتلقي التحسينات والإصلاحات الطفيفة تلقائياً.
@@ -399,13 +399,13 @@ npx qahera-ui build:ide-data
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- 1. رموز التصميم ومصفوفة الارتفاعات -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-tokens.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.1/dist/qahera-tokens.min.css">
 
   <!-- 2. أطلس أحياء القاهرة المعماري الـ 12 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-themes.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.1/dist/qahera-themes.min.css">
 
   <!-- 3. ورقة أنماط المكونات المعمارية الـ 45 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.1/dist/qahera.min.css">
 
   <!-- اختياري: مكتبة السلوك التفاعلي Alpine.js للمكونات التفاعلية (Dropdown, Modal, Accordion) -->
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
@@ -413,7 +413,7 @@ npx qahera-ui build:ide-data
 <body style="background-color: var(--qhr-surface-page, #0A0D14); color: var(--qhr-text-primary, #F8FAFC); font-family: var(--qhr-font-body, 'Cairo', sans-serif); padding: 2rem;">
 
   <div class="qhr-card qhr-card--elevated" style="max-width: 640px; margin: 0 auto; padding: 2rem;">
-    <span class="qhr-badge qhr-badge--primary qhr-badge--pill">تضمين فوري v1.8.0</span>
+    <span class="qhr-badge qhr-badge--primary qhr-badge--pill">تضمين فوري v1.8.1</span>
     
     <h1 style="font-family: var(--qhr-font-heading, 'Alexandria', sans-serif); margin-block: 1rem 0.5rem; font-size: 1.75rem;">
       منظومة قاهرة عبر شبكة الـ CDN العالمية
@@ -613,9 +613,9 @@ npx qahera-ui build:ide-data
 | **v1.7.0** | محرك وكلاء الذكاء الاصطناعي وخادم MCP الأصيل | خادم MCP خفيف (Stdio + HTTP، 7 أدوات)، معالج تفاعلي للـ CLI، تهيئة الـ IDE، خادم المعاينة، وبوابة الـ Web MCP | **مكتمل** | **10 أكتوبر 2026** |
 | **v1.7.1** | بوابة الفاحص والنسخ المصغرة ومزامنة الإصدارات | دقة `cli/lint.js` وبوابة CI لـ `renderers/`، توليد `dist/*.min.css`، وتوسيع `audit-versions.js` لأربعة ملفات | **مكتمل** | **29 ديسمبر 2026** |
 | **v1.7.2** | تكافؤ 49/49 وتوحيد التسميات | إضافة `hero`/`telemetry`/`ticker`/`watermark` في React/PHP/JS و`ai/components.yaml`، وتوحيد `kebab-case` | **مكتمل** | **29 ديسمبر 2026** |
-| **v1.8.0** | الحزم الطبقية وثيم المنيل وStudio Shell والاختبارات | تقسيم `core`/`studio`/`heritage`/ملف لكل ثيم، ثيم المنيل (`340` توكن)، 11 مكوّن Studio Shell (`60/60`) + 3 أنماط، اختبارات `node:test` (`12/12`)، وإصلاح `mcp`/`dev` | **مكتمل** | **29 ديسمبر 2026** |
+| **v1.8.1** | الحزم الطبقية وثيم المنيل وStudio Shell والاختبارات | تقسيم `core`/`studio`/`heritage`/ملف لكل ثيم، ثيم المنيل (`340` توكن)، 11 مكوّن Studio Shell (`60/60`) + 3 أنماط، اختبارات `node:test` (`12/12`)، وإصلاح `mcp`/`dev` | **مكتمل** | **29 ديسمبر 2026** |
 | **v1.9.0** | الترشيق وإضافة Tailwind والمكونات المؤسسية | ترشيق أكبر 6 ملفات CSS، أداة `build:custom --scan`، معلومات الحجم في MCP، إضافة Tailwind، 150+ أيقونة، `DatePicker` هجري/ميلادي، `MultiCombobox`، و`AdvancedTable` | *مخطط* | الربع الثاني 2027 |
-| **v1.8.0** | إضافة Tailwind الرسمية واستوديو الرموز المتقدم | إضافة Tailwind الرسمية (`qahera-ui-kit/tailwind`)، تصدير W3C DTCG، وتوزيع ثنائي | *مخطط* | الربع الرابع 2026 / الربع الأول 2027 |
+| **v1.8.1** | إضافة Tailwind الرسمية واستوديو الرموز المتقدم | إضافة Tailwind الرسمية (`qahera-ui-kit/tailwind`)، تصدير W3C DTCG، وتوزيع ثنائي | *مخطط* | الربع الرابع 2026 / الربع الأول 2027 |
 | **v2.0.0** | السجلات العالمية ومنظومة الوكلاء المتعددة | تسجيل خادم MCP في Smithery و Glama، وتنسيق الوكلاء متعددي المهام | *رؤية مستقبلية* | الربع الأول-الثاني 2027 |
 
 ---

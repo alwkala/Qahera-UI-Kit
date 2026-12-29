@@ -233,6 +233,18 @@ function run() {
   css += `  --qhr-text-primary: #0f172a;\n`;
   css += `  --qhr-text-secondary: #475569;\n`;
   css += `  --qhr-text-muted: #64748b;\n`;
+  css += `\n  /* Display & Sculpted Semantic Gradients */\n`;
+  css += `  --qhr-gradient-display: var(--qhr-gradient-primary);\n`;
+  css += `  --qhr-gradient-sculpted: var(--qhr-gradient-primary);\n`;
+  css += `\n  /* Vitrine Showcase Semantic Bindings */\n`;
+  css += `  --qhr-surface-vitrine-bg: var(--qhr-surface-card);\n`;
+  css += `  --qhr-surface-vitrine-border: var(--qhr-border-subtle);\n`;
+  css += `  --qhr-surface-vitrine-media-bg: var(--qhr-surface-muted);\n`;
+  css += `  --qhr-surface-vitrine-title: var(--qhr-content-primary);\n`;
+  css += `  --qhr-surface-vitrine-sub: var(--qhr-content-secondary);\n`;
+  css += `  --qhr-surface-vitrine-meta: var(--qhr-content-muted);\n`;
+  css += `  --qhr-shadow-vitrine: var(--qhr-shadow-sm);\n`;
+  css += `  --qhr-shadow-vitrine-hover: var(--qhr-shadow-lg);\n`;
   css += `}\n\n`;
 
   // Dark Theme Overrides
@@ -287,6 +299,15 @@ function run() {
   css += `  --qhr-text-primary: #f8fafc;\n`;
   css += `  --qhr-text-secondary: #cbd5e1;\n`;
   css += `  --qhr-text-muted: #94a3b8;\n`;
+  css += `\n  /* Vitrine Showcase Dark Semantic Bindings */\n`;
+  css += `  --qhr-surface-vitrine-bg: var(--qhr-surface-card);\n`;
+  css += `  --qhr-surface-vitrine-border: var(--qhr-border-subtle);\n`;
+  css += `  --qhr-surface-vitrine-media-bg: var(--qhr-surface-muted);\n`;
+  css += `  --qhr-surface-vitrine-title: var(--qhr-content-primary);\n`;
+  css += `  --qhr-surface-vitrine-sub: var(--qhr-content-secondary);\n`;
+  css += `  --qhr-surface-vitrine-meta: var(--qhr-content-muted);\n`;
+  css += `  --qhr-shadow-vitrine: var(--qhr-shadow-md);\n`;
+  css += `  --qhr-shadow-vitrine-hover: var(--qhr-shadow-xl);\n`;
   css += `}\n\n`;
 
   // Global reset

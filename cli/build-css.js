@@ -136,12 +136,72 @@ const CANONICAL_ORDER = [
   'ticker.css',
   'telemetry.css',
   'watermark.css',
-  'hero.css'
+  'hero.css',
+  'app-shell.css',
+  'sidebar-nav.css',
+  'inspector-panel.css',
+  'bento-grid.css',
+  'pill-nav.css',
+  'command-palette.css',
+  'stat-card.css',
+  'gauge.css',
+  'trend-chart.css',
+  'approval-card.css',
+  'run-stages.css'
 ];
 
 /**
+ * Replace balanced function calls (e.g. calc(...), url(...)) safely at arbitrary nesting depth.
+ */
+function protectBalancedFn(css, fnName, protect) {
+  const lower = css.toLowerCase();
+  const token = `${fnName.toLowerCase()}(`;
+  let out = '';
+  let i = 0;
+  while (i < css.length) {
+    const idx = lower.indexOf(token, i);
+    if (idx === -1) {
+      out += css.slice(i);
+      break;
+    }
+    // Ensure we match a standalone function name (not e.g. mycalc()
+    if (idx > 0 && /[\w-]/.test(css[idx - 1])) {
+      out += css.slice(i, idx + token.length);
+      i = idx + token.length;
+      continue;
+    }
+    let depth = 0;
+    let j = idx + fnName.length;
+    let quote = null;
+    while (j < css.length) {
+      const ch = css[j];
+      if (quote) {
+        if (ch === '\\') { j += 2; continue; }
+        if (ch === quote) quote = null;
+      } else if (ch === '"' || ch === "'") {
+        quote = ch;
+      } else if (ch === '(') {
+        depth++;
+      } else if (ch === ')') {
+        depth--;
+        if (depth === 0) { j++; break; }
+      }
+      j++;
+    }
+    if (depth === 0) {
+      out += css.slice(i, idx) + protect(css.slice(idx, j));
+      i = j;
+    } else {
+      out += css.slice(i, idx + token.length);
+      i = idx + token.length;
+    }
+  }
+  return out;
+}
+
+/**
  * Deterministic zero-dependency CSS minifier.
- * Preserves strings, url(data:...), and calc(...) whitespace safely.
+ * Preserves strings, url(data:...), and nested calc(...) whitespace safely.
  */
 function minifyCss(css) {
   const placeholders = [];
@@ -151,11 +211,40 @@ function minifyCss(css) {
     return key;
   };
 
-  let out = css
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, protect)
-    .replace(/url\(([^)]+)\)/gi, protect)
-    .replace(/calc\((?:[^()]+|\([^()]*\))*\)/gi, protect);
+  // Strip real comments outside quoted strings (so content: "/* keep */" and data: URLs stay intact)
+  let out = '';
+  let i = 0;
+  let quote = null;
+  while (i < css.length) {
+    const ch = css[i];
+    if (quote) {
+      const start = i - 1;
+      while (i < css.length) {
+        if (css[i] === '\\') { i += 2; continue; }
+        if (css[i] === quote) { i++; break; }
+        i++;
+      }
+      out = out.slice(0, -1) + protect(css.slice(start, i));
+      quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      out += ch;
+      i++;
+      continue;
+    }
+    if (ch === '/' && css[i + 1] === '*') {
+      const end = css.indexOf('*/', i + 2);
+      i = end === -1 ? css.length : end + 2;
+      continue;
+    }
+    out += ch;
+    i++;
+  }
+
+  out = protectBalancedFn(out, 'url', protect);
+  out = protectBalancedFn(out, 'calc', protect);
 
   out = out
     .replace(/\s+/g, ' ')
@@ -165,8 +254,8 @@ function minifyCss(css) {
     .trim();
 
   // Restore protected segments in reverse order to handle nested matches cleanly
-  for (let i = placeholders.length - 1; i >= 0; i--) {
-    out = out.replace(`__QHR_KEEP_${i}__`, placeholders[i]);
+  for (let k = placeholders.length - 1; k >= 0; k--) {
+    out = out.replace(`__QHR_KEEP_${k}__`, placeholders[k]);
   }
 
   return out;
@@ -342,6 +431,8 @@ function buildCss(options = { quiet: false }) {
     coreGzipKB,
     heritageRawKB,
     heritageGzipKB,
+    studioRawKB,
+    studioGzipKB,
     themesRawKB,
     themesGzipKB,
     modulesCount: existingFiles.length,

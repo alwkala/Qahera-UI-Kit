@@ -3,6 +3,43 @@
 All notable changes to **Qahera UI Kit** will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.1] - 2026-12-29
+
+### Architecture Fitness Gates, Studio Token Remediation, CLI Fall-Through Fixes & Expanded Test Suite
+> *"Patch release closing real bugs uncovered by the Unit/Integration & Architecture Fitness audit: fixes `qahera add`/`init` exit-1 fall-through, `release.yml` npm publish condition, `QaheraElement` listener leaks, MCP `isError` envelope placement & stale `VERSION`, `minifyCss()` string-comment stripping, tokenizes Studio Shell CSS, hardens CI fitness gates, and expands `node:test` coverage."*
+
+### Fixed
+- **CLI & Release Pipeline:**
+  - `bin/qahera.js`: added missing `return;` after `addComponents()` and `initProject()` (previously fell through to `Unknown command` and exited `1` after succeeding); forwarded `--dest=` / `-d` to `syncDownstream({ dest })`.
+  - `.github/workflows/release.yml`: moved `NPM_TOKEN` to job-level `env:` so `if: ${{ env.NPM_TOKEN != '' }}` evaluates properly; added `lint --scope=renderers --rules=VISUAL-001,RTL-001,FONT-001`.
+  - `cli/add.js`: synced `CANONICAL_COMPONENTS` (`45` → `60`), `CANONICAL_PATTERNS` (`21` → `24`), and `CANONICAL_TEMPLATES` (`20` → `21`) with metadata.
+- **Runtime & Build:**
+  - `cli/mcp-server.js`: reads `VERSION` dynamically from `package.json`, fixes `options.port ?? 3301` (supports ephemeral port `0`), logs actual bound port, places `isError: true` inside `result` per MCP JSON-RPC spec, and lists `manial`/`roxy`/`sakakini`/`garden-city` in `qahera_get_theme`.
+  - `cli/build-css.js`: added single-pass string-aware comment stripping and balanced-paren protection for nested `calc(...)`/`url(...)`; added 11 Studio Shell modules to `CANONICAL_ORDER` and returned `studioRawKB`/`studioGzipKB`.
+  - `renderers/react/index.ts`: exported 7 missing components (`BackToTop`, `CanvasSparks`, `Dock`, `Megamenu`, `Menu`, `Preloader`, `Questionnaire`) for `62/62` coverage.
+  - `renderers/js/qhr-core.js`: aborted previous `AbortController` inside `attributeChangedCallback()` to prevent duplicate listener leaks.
+  - `cli/token-resolver.js`: preserved Vitrine Showcase and display gradient bindings on regeneration.
+
+### Changed
+- **Tokens & Studio CSS (`AGENTS.md #1–#3`):**
+  - Added inverse dark-surface tokens (`surface.inverse`, `surface.inverse-hover`, `content.inverse-muted`, `border.inverse`) in `tokens/semantic.yaml` and regenerated `tokens/tokens.css` + `qahera.css-data.json` (**344 tokens**).
+  - Replaced hardcoded hex colors and `rgba()` calls across the 8 Studio Shell CSS modules (`stat-card`, `gauge`, `sidebar-nav`, `approval-card`, `run-stages`, `trend-chart`, `command-palette`, `pill-nav`) with `--qhr-*` tokens and `color-mix()`.
+- **Hardened CI Fitness Gates (`ci/`):**
+  - `ci/audit-rtl.js`: scans all 64 modular CSS files plus `tokens.css` and `themes.css` for `Amiri`, and only skips pure `@keyframes` lines.
+  - `ci/audit-perf.js`: enforces `newComponentMaxKB: 6` on non-legacy modules (with frozen 16-file legacy allowlist) and marks `qahera-core.css`, `qahera-heritage.css`, `qahera-studio.css` as `required: true`.
+  - `ci/audit-a11y.js`: dynamically reads contrast pairings from `tokens/tokens.css`, verifies `aria:` metadata on Studio visual/keyboard contracts, and adds secondary/primary contrast warnings across theme blocks.
+  - `ci/audit-versions.js`: verifies static `package.json#exports` exist on disk, rejects hardcoded stale `VERSION` in `cli/mcp-server.js`, and enforces README CDN version sync as errors.
+
+### Added
+- **Expanded Zero-Dependency `node:test` Suite:**
+  - `tests/parity.test.js` (`60/60` layer parity, barrel exports, `cli/add.js` lists, `exports`, versions).
+  - `tests/php-integration.test.js` (`php -l` + Studio plates render & XSS escaping via `$this->e()`).
+  - `tests/js-core.test.js` (`QaheraElement` `AbortController` test + `47` icon sync).
+  - `tests/behavior-sanity.test.js` (`15` behavior modules syntax + zero `Amiri`/emoji).
+  - Expanded `tests/mcp-server.test.js` (7/7 tools, error paths, HTTP transport on port `0`), `tests/cli-add.test.js` (`add`, `audit:template`, isolated `sync:downstream --dest=`), `tests/compiler.test.js` (nested `calc()`/`url()`, 16 theme files), and `tests/lint.test.js` (`VISUAL-001`, `TOKEN-001`).
+
+---
+
 ## [1.8.0] - 2026-12-29
 
 ### Layered CSS Bundles, Manial Theme, Studio Shell (60/60 Parity) & Zero-Dep Unit Tests

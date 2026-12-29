@@ -84,8 +84,14 @@ if (command === 'setup-ide' || command === 'configure') {
 }
 
 if (command === 'sync:downstream' || command === 'sync') {
-  syncDownstream();
-  process.exit(0);
+  const syncArgs = args.slice(1);
+  const destEq = syncArgs.find(a => a.startsWith('--dest='));
+  const destIdx = syncArgs.findIndex(a => a === '--dest' || a === '-d');
+  const dest = destEq
+    ? destEq.slice('--dest='.length)
+    : (destIdx !== -1 && syncArgs[destIdx + 1] ? syncArgs[destIdx + 1] : undefined);
+  const ok = syncDownstream({ dest });
+  process.exit(ok === false ? 1 : 0);
 }
 
 if (command === 'deploy:wiki') {
@@ -106,6 +112,7 @@ if (command === 'add') {
     console.error(e.message);
     process.exit(1);
   });
+  return;
 }
 
 if (command === 'init') {
@@ -113,6 +120,7 @@ if (command === 'init') {
     console.error(e.message);
     process.exit(1);
   });
+  return;
 }
 
 if (command === 'build:css') {

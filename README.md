@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏛️ Qahera UI Kit `v1.8.0`
+# 🏛️ Qahera UI Kit `v1.8.1`
 ### The AI-Native, Contract-Driven Design System & Multi-Target Component Architecture
 **The Authoritative Visual Vocabulary, Living Component Registry & Multi-Stack Foundation by Alwkala**
 
@@ -79,7 +79,7 @@ Give **Google Antigravity, Claude Code, Cursor, OpenAI Codex, or Windsurf** a de
 
 > [!IMPORTANT]
 > **The Core Architectural Equation:**  
-> $$\mathbf{\text{Qahera UI Kit v1.8.0}} = \mathbf{\text{Design System}} + \mathbf{\text{Registry}} + \mathbf{\text{AI Decision Layer}}$$
+> $$\mathbf{\text{Qahera UI Kit v1.8.1}} = \mathbf{\text{Design System}} + \mathbf{\text{Registry}} + \mathbf{\text{AI Decision Layer}}$$
 > 
 > Qahera is **NOT** just another component library or compiler. It is an **AI-Native UI Kit** combining a systematic design language, an authoritative canonical registry, and an explicit AI decision layer that tells coding agents **WHAT** to use, **WHEN** to use it, and **WHY NOT** to invent ad-hoc styles.
 
@@ -156,7 +156,7 @@ Explore in-depth architectural guides, deep-dives, and production recipes in the
 ## 📊 System Health & Quality Scorecard
 
 ```text
-🏛️ QAHERA QUALITY ASSURANCE AUDIT (v1.8.0 Certified)
+🏛️ QAHERA QUALITY ASSURANCE AUDIT (v1.8.1 Certified)
 ══════════════════════════════════════════════════════════════════════════════════════
   ✓ Schema & Invariants Validation : 100% Passed (60 Contracts · 60 Recipes · 24 Patterns · 47 Icons)
   ✓ Unit Test Suite (node:test)    : 100% Passed (12/12 tests across Compiler, MCP, Linter, CLI)
@@ -414,9 +414,9 @@ Qahera's distribution separates design tokens, themes, and component styles into
 
 | Asset Bundle | jsDelivr URL | unpkg URL | Purpose |
 |---|---|---|---|
-| **Design Tokens** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-tokens.min.css` | `https://unpkg.com/qahera-ui@1.8.0/dist/qahera-tokens.min.css` | Global primitives (color scales, typography, spacing, elevations). |
-| **Cairo Themes** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-themes.min.css` | `https://unpkg.com/qahera-ui@1.8.0/dist/qahera-themes.min.css` | 13 authentic Cairo neighborhood themes (`[data-theme="..."]`). |
-| **Components** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera.min.css` | `https://unpkg.com/qahera-ui@1.8.0/dist/qahera.min.css` | All 49 canonical atomic component styles (`qhr-*`). |
+| **Design Tokens** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.1/dist/qahera-tokens.min.css` | `https://unpkg.com/qahera-ui@1.8.1/dist/qahera-tokens.min.css` | Global primitives (color scales, typography, spacing, elevations). |
+| **Cairo Themes** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.1/dist/qahera-themes.min.css` | `https://unpkg.com/qahera-ui@1.8.1/dist/qahera-themes.min.css` | 13 authentic Cairo neighborhood themes (`[data-theme="..."]`). |
+| **Components** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.1/dist/qahera.min.css` | `https://unpkg.com/qahera-ui@1.8.1/dist/qahera.min.css` | All 49 canonical atomic component styles (`qhr-*`). |
 
 > [!TIP]
 > **Version Pinning vs. Rolling Updates:** Pin to `@1.8.0` for guaranteed production stability, or use `@latest` to automatically receive non-breaking patch updates.
@@ -439,13 +439,13 @@ Copy and paste this complete boilerplate into any `.html` file and open it direc
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- 1. Design Tokens & Elevation Matrix -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-tokens.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.1/dist/qahera-tokens.min.css">
 
   <!-- 2. The 13 Cairo Neighborhood Themes -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-themes.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.1/dist/qahera-themes.min.css">
 
   <!-- 3. The 49 Canonical Components Stylesheet -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.1/dist/qahera.min.css">
 
   <!-- Optional: Alpine.js for Interactive Components (Dropdown, Modal, Accordion) -->
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
@@ -453,7 +453,7 @@ Copy and paste this complete boilerplate into any `.html` file and open it direc
 <body style="background-color: var(--qhr-surface-page, #0A0D14); color: var(--qhr-text-primary, #F8FAFC); font-family: var(--qhr-font-body, 'Cairo', sans-serif); padding: 2rem;">
 
   <div class="qhr-card qhr-card--elevated" style="max-width: 640px; margin: 0 auto; padding: 2rem;">
-    <span class="qhr-badge qhr-badge--primary qhr-badge--pill">CDN Quickstart v1.8.0</span>
+    <span class="qhr-badge qhr-badge--primary qhr-badge--pill">CDN Quickstart v1.8.1</span>
     
     <h1 style="font-family: var(--qhr-font-heading, 'Alexandria', sans-serif); margin-block: 1rem 0.5rem; font-size: 1.75rem;">
       منظومة قاهرة عبر شبكة التوزيع السريعة
@@ -655,9 +655,9 @@ Every contribution and automated build must strictly adhere to the 19 invariants
 | **v1.7.0** | AI Agent Engine & Native MCP Suite | Zero-Dependency MCP Server (Stdio + HTTP, 7 Tools), Interactive CLI Wizard, Zero-Touch IDE Setup (`dev`, `lint`), Web Portal & Remote Web MCP | **Completed** | **2026-10-10** |
 | **v1.7.1** | Linter Gate, Minified CDN & Version Sync | Accurate `cli/lint.js` + CI gate on `renderers/`, 0 VISUAL/RTL/FONT errors in `renderers/`, real `dist/*.min.css`, 4-manifest `audit-versions.js` | **Completed** | **2026-12-29** |
 | **v1.7.2** | 49/49 Parity & Naming Unification | `hero`/`telemetry`/`ticker`/`watermark` in React/PHP/JS & `ai/components.yaml`, canonical `kebab-case` contracts/recipes | **Completed** | **2026-12-29** |
-| **v1.8.0** | Layered CSS, Manial Theme, Studio Shell & Unit Tests | `core`/`studio`/`heritage`/per-theme CSS, Manial theme (`340` tokens), 11 Studio Shell components (`60/60` parity) + 3 patterns, `node:test` suite (`12/12`), `gold-dashboard` remediation, MCP/dev fallthrough fix | **Completed** | **2026-12-29** |
+| **v1.8.1** | Layered CSS, Manial Theme, Studio Shell & Unit Tests | `core`/`studio`/`heritage`/per-theme CSS, Manial theme (`340` tokens), 11 Studio Shell components (`60/60` parity) + 3 patterns, `node:test` suite (`12/12`), `gold-dashboard` remediation, MCP/dev fallthrough fix | **Completed** | **2026-12-29** |
 | **v1.9.0** | Lean Refactor, Tailwind Plugin & Enterprise Controls | Top-6 CSS refactor, `build:custom --scan`, MCP layer/size metadata, Tailwind plugin, 150+ RTL icons, Hijri/Gregorian `DatePicker`, `MultiCombobox`, `AdvancedTable`, ESM+`.d.ts` React build | *Planned* | Q2 2027 |
-| **v1.8.0** | Tailwind Plugin & Advanced Tokens Studio | Official Tailwind Plugin (`qahera-ui-kit/tailwind`), W3C DTCG Token Export, npm dual-dist | *Planned* | Q4 2026 / Q1 2027 |
+| **v1.8.1** | Tailwind Plugin & Advanced Tokens Studio | Official Tailwind Plugin (`qahera-ui-kit/tailwind`), W3C DTCG Token Export, npm dual-dist | *Planned* | Q4 2026 / Q1 2027 |
 | **v2.0.0** | Global Registries & Multi-Agent Workflows | Global MCP Registries (Smithery/Glama), Autonomous Multi-Agent Multi-Tenant Workflows | *Roadmap* | Q1-Q2 2027 |
 
 ---
