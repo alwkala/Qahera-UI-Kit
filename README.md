@@ -158,22 +158,25 @@ Explore in-depth architectural guides, deep-dives, and production recipes in the
 ```text
 🏛️ QAHERA QUALITY ASSURANCE AUDIT (v1.8.0 Certified)
 ══════════════════════════════════════════════════════════════════════════════════════
-  ✓ Schema & Invariants Validation : 100% Passed (49 Contracts · 49 Recipes · 21 Patterns · 47 Icons)
+  ✓ Schema & Invariants Validation : 100% Passed (60 Contracts · 60 Recipes · 24 Patterns · 47 Icons)
+  ✓ Unit Test Suite (node:test)    : 100% Passed (12/12 tests across Compiler, MCP, Linter, CLI)
   ✓ TypeScript Strict Typecheck    : 100% Passed (0 Errors across all React & Template files)
   ✓ WCAG 2.1 AA Contrast Ratios    : 100% Passed (Ratios from 4.70:1 to 19.21:1)
-  ✓ Performance CSS Budget         : 238.06 KB Raw / 32.51 KB Gzip (Budget: <= 35 KB gzip)
-  ✓ RSC 0kb Client Footprint       : 32 Pure Server Components (0kb JS) + 15 Leaf Client Components
-  ✓ RTL/LTR Parity & Logical CSS   : 100% Clean (0 Forbidden physical margins/paddings)
+  ✓ Layered CSS Budgets            : Core 224.46 KB (30.28 KB gz) · Studio 13.20 KB (2.34 KB gz) · Heritage 13.74 KB (3.01 KB gz)
+  ✓ RSC 0kb Client Footprint       : 46 Pure Server Components (0kb JS) + 16 Leaf Client Components
+  ✓ Canonical Renderer Lint Gate   : 100% Clean (328 files scanned, 0 VISUAL/RTL/FONT errors)
   ✓ Arabic Typography Discipline   : 100% Clean (Amiri font ban enforced, Alexandria/Cairo canonical)
   ✓ Community & Governance Score   : 95/100 (Level 5: Mature Open Source Project)
 ══════════════════════════════════════════════════════════════════════════════════════
 ```
 
-* **1:1 Parity Matrix:** 49 Architectural Contracts (`contracts/components/`) = 49 Recipes (`recipes/`) = 21 Compositional Patterns (`patterns/`) = 70+ Standalone Preview Playgrounds (`examples/previews/`).
-* **Living Showcase Matrix:** 86 Canonical Items (49 Components + 21 Patterns + 20 Application Templates) in the Grand Interactive Hub (`examples/previews/index.html`).
-* **Production Bundles:**
-  - `dist/qahera.css`: 238.06 KB (32.51 KB gzip) production stylesheet aggregating 53 modular CSS units.
-  - `dist/qahera-themes.css`: 38.98 KB (5.43 KB gzip) covering all 13 Cairo Atlas neighborhood themes.
+* **1:1 Parity Matrix:** 60 Architectural Contracts (`contracts/components/`) = 60 Recipes (`recipes/`) = 60 React / PHP Plates / JS Web Components = 60 AI Catalog Entries (`ai/components.yaml`) = 24 Compositional Patterns (`patterns/`).
+* **Production Layered Bundles:**
+  - `dist/qahera-core.css`: 224.46 KB (30.28 KB gzip) — standard components (`dist/qahera-core.min.css`).
+  - `dist/qahera-studio.css`: 13.20 KB (2.34 KB gzip) — 11 Studio Shell components (`dist/qahera-studio.min.css`).
+  - `dist/qahera-heritage.css`: 13.74 KB (3.01 KB gzip) — heritage & decorative modules (`dist/qahera-heritage.min.css`).
+  - `dist/qahera.css`: 238.06 KB (32.51 KB gzip) — backward-compatible full bundle (`dist/qahera.min.css`).
+  - `dist/qahera-themes.css`: 42.58 KB (5.92 KB gzip) + 16 individual per-theme files in `dist/themes/` (e.g. `manial.min.css` = 2.76 KB).
 
 ---
 
@@ -649,7 +652,11 @@ Every contribution and automated build must strictly adhere to the 19 invariants
 | **v1.5.4** | VS Code Custom Data & Studio UX | Official `qahera.css-data.json`, 325 Tokens Autocomplete, `build:css-data` CLI, Studio Polish | **Completed** | **2026-09-17** |
 | **v1.5.5** | Smart HTML Custom Data, Zero-Touch IDE & CDN Boilerplate | `qahera.html-data.json` (45 Tags + 13 Themes), Zero-Touch IDE Setup in `init`, `qahera cdn` command, AI Skill v1.2.0 | **Completed** | **2026-09-17** |
 | **v1.6.0** | Zero-Custom-CSS Architecture & Financial Portal | Zero-Custom-CSS Contract, `qahera audit:template`, Bloomberg/Investopedia Financial Portal | **Completed** | **2026-09-18** |
-| **v1.7.0** | Sovereign AI Agent Engine & Native MCP Suite | Zero-Dependency MCP Server (Stdio + HTTP, 7 Tools), Interactive CLI Wizard, Zero-Touch IDE Setup (`dev`, `lint`), Web Portal & Remote Web MCP | **Completed** | **2026-10-10** |
+| **v1.7.0** | AI Agent Engine & Native MCP Suite | Zero-Dependency MCP Server (Stdio + HTTP, 7 Tools), Interactive CLI Wizard, Zero-Touch IDE Setup (`dev`, `lint`), Web Portal & Remote Web MCP | **Completed** | **2026-10-10** |
+| **v1.7.1** | Linter Gate, Minified CDN & Version Sync | Accurate `cli/lint.js` + CI gate on `renderers/`, 0 VISUAL/RTL/FONT errors in `renderers/`, real `dist/*.min.css`, 4-manifest `audit-versions.js` | **Completed** | **2026-12-29** |
+| **v1.7.2** | 49/49 Parity & Naming Unification | `hero`/`telemetry`/`ticker`/`watermark` in React/PHP/JS & `ai/components.yaml`, canonical `kebab-case` contracts/recipes | **Completed** | **2026-12-29** |
+| **v1.8.0** | Layered CSS, Manial Theme, Studio Shell & Unit Tests | `core`/`studio`/`heritage`/per-theme CSS, Manial theme (`340` tokens), 11 Studio Shell components (`60/60` parity) + 3 patterns, `node:test` suite (`12/12`), `gold-dashboard` remediation, MCP/dev fallthrough fix | **Completed** | **2026-12-29** |
+| **v1.9.0** | Lean Refactor, Tailwind Plugin & Enterprise Controls | Top-6 CSS refactor, `build:custom --scan`, MCP layer/size metadata, Tailwind plugin, 150+ RTL icons, Hijri/Gregorian `DatePicker`, `MultiCombobox`, `AdvancedTable`, ESM+`.d.ts` React build | *Planned* | Q2 2027 |
 | **v1.8.0** | Tailwind Plugin & Advanced Tokens Studio | Official Tailwind Plugin (`qahera-ui-kit/tailwind`), W3C DTCG Token Export, npm dual-dist | *Planned* | Q4 2026 / Q1 2027 |
 | **v2.0.0** | Global Registries & Multi-Agent Workflows | Global MCP Registries (Smithery/Glama), Autonomous Multi-Agent Multi-Tenant Workflows | *Roadmap* | Q1-Q2 2027 |
 
