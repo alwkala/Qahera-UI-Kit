@@ -29,29 +29,31 @@
 
 | الطبقة المعمارية | عدد العناصر | المسار المصدري | ملاحظات التزامن والحالة |
 |---|---|---|---|
-| **العقود المعمارية (Contracts)** | **45** | `contracts/components/*.yaml` | جميعها بصيغة PascalCase/YAML القياسية (42 أساسي + 3 تراثي) |
-| **الأنماط المعمارية (UX Patterns)** | **21** | `patterns/*.yaml` | 21 نمطاً تركيبياً للأعمال والإنتاجية |
-| **الوصفات التصميمية (Recipes)** | **45** | `recipes/*.yaml` | مطابقة تامة للعقود بنسبة 1:1 مع حالات التفاعل والمقاييس |
-| **رموز التصميم (Tokens)** | **16 ملفاً** | `tokens/*.yaml, .css, .json` | تغطي كافة فئات المنظومة وأطلس أحياء القاهرة الـ 12 |
+| **العقود المعمارية (Contracts)** | **60** | `contracts/components/*.yaml` | مطابقة 1:1 مع الوصفات ومحولات الأطر ومفهرسة في `ai/components.yaml` |
+| **الأنماط المعمارية (UX Patterns)** | **24** | `patterns/*.yaml` | 21 نمطاً سابقاً + 3 أنماط Studio Shell (`app-shell-dashboard`, `approval-inbox`, `run-monitor`) |
+| **الوصفات التصميمية (Recipes)** | **60** | `recipes/*.yaml` | مطابقة تامة للعقود بنسبة 1:1 مع ميتاداتا AI كاملة |
+| **رموز التصميم (Tokens)** | **344 توكنز** | `tokens/*.yaml, .css, .json` | متضمنةً `surface.inverse*`, `content.inverse-muted`, `border.inverse` وأطلس القاهرة (13 ثيماً) |
 | **المخططات المعمارية (Schemas)** | **4 مخططات** | `schemas/*.schema.yaml` | تحقق آلي من صحة العقود، الوصفات، التوكنز، والأنماط |
-| **قوالب HTML الأصلية (Native)** | **45 + 21** | `renderers/html/native/` | 45 مكوناً أصلياً + 21 نمطاً معمارياً في `patterns/` |
-| **ملفات CSS الذرية** | **49 ملفاً** | `renderers/html/native/components/*.css` | ملف لكل مكون + `base.css` و `layout.css` و `utilities.css` |
-| **مكونات React (RSC)** | **47 + 21** | `renderers/react/` | عتبة 0kb للمكونات السيرفرية مع عزل أوراق العميل التفاعلية (+ 21 نمطاً مكتملاً) |
-| **قوالب PHP (Plates)** | **45 + 20** | `renderers/php/plates/` | 45 مكوناً + 20 نمطاً معمارياً متزامناً بالكامل بنسبة 100% |
-| **مكونات الويب (Vanilla Web Components)** | **43** | `renderers/js/components/*.js` | 43 مكون ويب قياسي مسجل ذاتياً بحزمة index.js الموحدة |
+| **قوالب HTML الأصلية (Native)** | **46** | `renderers/html/native/*.html` | نظيفة 100% من `VISUAL/RTL/FONT` (استكمال الـ 15 مقطعاً المتبقية مؤجل لـ `v1.9.0`) |
+| **ملفات CSS الذرية** | **64 ملفاً** | `renderers/html/native/components/*.css` | 60 مكوّناً + `base`, `layout`, `questionnaire`, `utilities` (48 ملفاً <= 6 KB) |
+| **مكونات React (RSC)** | **62** | `renderers/react/*.tsx` | 46 خادم نقي (0 KB) + 16 عميل معتمد؛ `62/62` مُصدّرة من `index.ts` |
+| **قوالب PHP (Plates)** | **63** | `renderers/php/plates/*.php` | فحص `php -l` واختبارات XSS/ARIA ناجحة ومسجّلة بالكامل في `QaheraPlatesExtension.php` |
+| **مكونات الويب (Web Components)** | **61** | `renderers/js/components/*.js` | مسجّلة بالكامل في `index.js` مع إصلاح `AbortController` في `qhr-core.js` |
 | **شظايا HTMX التفاعلية (Fragments)** | **14 نمطاً** | `renderers/htmx/fragments/*` | 28 ملف شظايا مزدوجة (HTML + PHP) للتبديل فائق السرعة |
-| **صفحات المعاينة التفاعلية** | **70 صفحة** | `examples/previews/*.html` | 45 مكوناً + 21 نمطاً + استوديو الثيمات + الفهرس الشامل |
-| **أيقونات النظام المعتمدة (Icons)** | **46 أيقونة** | `icons/registry.yaml` | أيقونات SVG دلالية معيارية (تصفير تام وحظر قاطع للإيموجي) |
+| **القوالب التطبيقية (Templates)** | **21** | `templates/*/page.html` | متضمنةً `gold-dashboard` المعاد بناؤه وفق `.qhr-*` |
+| **أيقونات النظام المعتمدة (Icons)** | **47 أيقونة** | `icons/registry.yaml` | أيقونات SVG دلالية متزامنة عبر 5 أهداف (React, PHP, JS, SVG Sprite, Types) |
 
 ---
 
-## 3. وضع ملف التجميع والأنماط المضمنة (`components.css` و `dist/qahera.css`)
+## 3. وضع ملف التجميع والحزم الطبقية (`dist/*.css`)
 
-- ملف `renderers/html/native/components.css` يعمل كـ **فهرس استيراد معياري (`@import manifest`)** يستورد الملفات الذرية بنظافة معمارية تامة.
-- الحزمة الإنتاجية المجمعة الكاملة تصدر تلقائياً عبر `cli/build-css.js` إلى:
-  `dist/qahera.css`
-  بحجم 219.95 KB (و 29.57 KB مضغوطة بتقنية Gzip).
-- الالتزام التام بـ 100% Logical CSS (استخدام `margin-inline`, `padding-block`, `inset-inline-start`, إلخ، وخلو كامل من الخصائص الفيزيائية).
+- ملف `renderers/html/native/components.css` يعمل كـ **فهرس استيراد معياري (`@import manifest`)** يستورد الملفات الذرية الـ 64.
+- الحزم الإنتاجية المصنّعة عبر `cli/build-css.js` (مع مصغّر يحمي السلاسل النصية و`calc()`/`url()` المتداخلة):
+  - `dist/qahera.css`: **238.06 KB** raw / **32.51 KB** gzip (سقف `240 KB` / `35 KB`).
+  - `dist/qahera-core.css`: **224.46 KB** raw / **30.28 KB** gzip (سقف `230 KB` / `32 KB`).
+  - `dist/qahera-studio.css`: **22.74 KB** raw / **3.87 KB** gzip (سقف `36 KB` / `8 KB`).
+  - `dist/qahera-heritage.css`: **13.74 KB** raw / **3.01 KB** gzip (سقف `25 KB` / `6 KB`).
+- الالتزام التام بـ 100% Logical CSS وصفر خط `Amiri` عبر **67 ملف CSS**.
 
 ---
 

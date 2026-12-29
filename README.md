@@ -159,7 +159,7 @@ Explore in-depth architectural guides, deep-dives, and production recipes in the
 🏛️ QAHERA QUALITY ASSURANCE AUDIT (v1.8.1 Certified)
 ══════════════════════════════════════════════════════════════════════════════════════
   ✓ Schema & Invariants Validation : 100% Passed (60 Contracts · 60 Recipes · 24 Patterns · 47 Icons)
-  ✓ Unit Test Suite (node:test)    : 100% Passed (12/12 tests across Compiler, MCP, Linter, CLI)
+  ✓ Unit Test Suite (node:test)    : 100% Passed (31/31 tests across 8 suites: Parity, MCP 7/7 + HTTP, CLI, Compiler, Linter, PHP, JS Core, Behavior)
   ✓ TypeScript Strict Typecheck    : 100% Passed (0 Errors across all React & Template files)
   ✓ WCAG 2.1 AA Contrast Ratios    : 100% Passed (Ratios from 4.70:1 to 19.21:1)
   ✓ Layered CSS Budgets            : Core 224.46 KB (30.28 KB gz) · Studio 13.20 KB (2.34 KB gz) · Heritage 13.74 KB (3.01 KB gz)
@@ -242,7 +242,7 @@ Every component begins as an authoritative semantic contract and flows determini
 
 > All 49 components (`45` listed below plus `hero`, `telemetry`, `ticker`, and `watermark`) now have full parity across contracts, recipes, CSS, React RSC, PHP Plates, JS Web Components, and `ai/components.yaml`.
 
-All 45 components strictly satisfy the **Definition of Done (DoD)** with matching contracts, recipes, multi-target renderers, and interactive previews:
+All 60 components strictly satisfy the **Definition of Done (DoD)** with matching contracts, recipes, multi-target renderers, and parity tests:
 
 | # | Canonical Component | Category | Contract Definition | Primary Architectural Purpose |
 |---|---|---|---|---|
@@ -374,7 +374,7 @@ npx qahera-ui add button alert navbar --target=php --dest=./views/qahera
 npx qahera-ui add pattern:dashboard-stat --target=react
 npx qahera-ui add template:admin --target=react
 
-# 5. List all 45 components, 21 patterns, and 20 templates
+# 5. List all 60 components, 24 patterns, and 21 templates
 npx qahera-ui list
 
 # 6. Generate instant CDN HTML5 boilerplate for any Cairo theme
@@ -419,7 +419,7 @@ Qahera's distribution separates design tokens, themes, and component styles into
 | **Components** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.1/dist/qahera.min.css` | `https://unpkg.com/qahera-ui@1.8.1/dist/qahera.min.css` | All 49 canonical atomic component styles (`qhr-*`). |
 
 > [!TIP]
-> **Version Pinning vs. Rolling Updates:** Pin to `@1.8.0` for guaranteed production stability, or use `@latest` to automatically receive non-breaking patch updates.
+> **Version Pinning vs. Rolling Updates:** Pin to `@1.8.1` for guaranteed production stability, or use `@latest` to automatically receive non-breaking patch updates.
 
 #### Ready-to-Run HTML5 Production Boilerplate
 
@@ -557,7 +557,7 @@ Import the autonomous bundle to self-register all 42 Custom Elements:
 
 Qahera UI Kit provides native IDE intelligence via Microsoft **Custom Data v1.1** specifications:
 
-1. **Smart CSS Token Map (`qahera.css-data.json`):** Context-aware completion across all 325 canonical tokens with bilingual Markdown documentation cards.
+1. **Smart CSS Token Map (`qahera.css-data.json`):** Context-aware completion across all 344 canonical tokens with bilingual Markdown documentation cards.
 2. **Smart HTML Custom Data (`qahera.html-data.json`):** Intelligent autocomplete for all 45 Web Component tags (`<qhr-*>`) and global attributes (`data-theme`, `data-mode`, `dir`) with full Cairo neighborhood themes and ARIA validation.
 
 ```json
@@ -578,7 +578,7 @@ Qahera UI Kit provides native IDE intelligence via Microsoft **Custom Data v1.1*
 ```
 
 #### What You Get in Your IDE:
-- **Typing `--qhr-` in CSS:** Instant completion for 325 tokens, dual-mode day/night values, Egyptian heritage notes, and logical CSS warnings.
+- **Typing `--qhr-` in CSS:** Instant completion for 344 tokens, dual-mode day/night values, Egyptian heritage notes, and logical CSS warnings.
 - **Typing `<qhr-` in HTML:** Instant Web Component suggestions (`<qhr-button>`, `<qhr-card>`, etc.) with canonical props and slot definitions.
 - **Typing `data-theme="..."`:** Instant dropdown of all 13 authentic Cairo neighborhood themes with design movement descriptions.
 
@@ -655,9 +655,9 @@ Every contribution and automated build must strictly adhere to the 19 invariants
 | **v1.7.0** | AI Agent Engine & Native MCP Suite | Zero-Dependency MCP Server (Stdio + HTTP, 7 Tools), Interactive CLI Wizard, Zero-Touch IDE Setup (`dev`, `lint`), Web Portal & Remote Web MCP | **Completed** | **2026-10-10** |
 | **v1.7.1** | Linter Gate, Minified CDN & Version Sync | Accurate `cli/lint.js` + CI gate on `renderers/`, 0 VISUAL/RTL/FONT errors in `renderers/`, real `dist/*.min.css`, 4-manifest `audit-versions.js` | **Completed** | **2026-12-29** |
 | **v1.7.2** | 49/49 Parity & Naming Unification | `hero`/`telemetry`/`ticker`/`watermark` in React/PHP/JS & `ai/components.yaml`, canonical `kebab-case` contracts/recipes | **Completed** | **2026-12-29** |
-| **v1.8.1** | Layered CSS, Manial Theme, Studio Shell & Unit Tests | `core`/`studio`/`heritage`/per-theme CSS, Manial theme (`340` tokens), 11 Studio Shell components (`60/60` parity) + 3 patterns, `node:test` suite (`12/12`), `gold-dashboard` remediation, MCP/dev fallthrough fix | **Completed** | **2026-12-29** |
+| **v1.8.0** | Layered CSS, Manial Theme, Studio Shell & Unit Tests | `core`/`studio`/`heritage`/per-theme CSS, Manial theme (`340` tokens), 11 Studio Shell components (`60/60` parity) + 3 patterns, `node:test` suite (`12/12`), `gold-dashboard` remediation, MCP/dev fallthrough fix | **Completed** | **2026-12-29** |
+| **v1.8.1** | Architecture Fitness Gates & Expanded Tests | `qahera add`/`init` & `--dest` fixes, `release.yml` `NPM_TOKEN` fix, `cli/add.js` 60/24/21 sync, `react/index.ts` 62/62 exports, Studio CSS tokenization (`344` tokens), hardened CI gates, `31/31` unit/integration tests | **Completed** | **2026-12-29** |
 | **v1.9.0** | Lean Refactor, Tailwind Plugin & Enterprise Controls | Top-6 CSS refactor, `build:custom --scan`, MCP layer/size metadata, Tailwind plugin, 150+ RTL icons, Hijri/Gregorian `DatePicker`, `MultiCombobox`, `AdvancedTable`, ESM+`.d.ts` React build | *Planned* | Q2 2027 |
-| **v1.8.1** | Tailwind Plugin & Advanced Tokens Studio | Official Tailwind Plugin (`qahera-ui-kit/tailwind`), W3C DTCG Token Export, npm dual-dist | *Planned* | Q4 2026 / Q1 2027 |
 | **v2.0.0** | Global Registries & Multi-Agent Workflows | Global MCP Registries (Smithery/Glama), Autonomous Multi-Agent Multi-Tenant Workflows | *Roadmap* | Q1-Q2 2027 |
 
 ---
