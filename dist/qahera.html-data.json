@@ -277,6 +277,114 @@
       ]
     },
     {
+      "name": "qhr-app-shell",
+      "description": "### 🏛️ `<qhr-app-shell>`\n**مكون قاهرة المعماري الأصيل** · `AppShell` (containers)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/app-shell.yaml`\n\n```html\n<qhr-app-shell>\n  محتوى المكون\n</qhr-app-shell>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "attributes": [
+        {
+          "name": "elevation",
+          "description": "مستوى الارتفاع والظل لمكون قاهرة (none | xs | sm | md | lg | xl | cartouche | book)",
+          "values": [
+            {
+              "name": "none",
+              "description": "بدون ظل"
+            },
+            {
+              "name": "xs",
+              "description": "ظل دقيق"
+            },
+            {
+              "name": "sm",
+              "description": "ظل خفيف"
+            },
+            {
+              "name": "md",
+              "description": "ظل قياسي"
+            },
+            {
+              "name": "lg",
+              "description": "ظل مرتفع"
+            },
+            {
+              "name": "xl",
+              "description": "ظل طافٍ"
+            },
+            {
+              "name": "cartouche",
+              "description": "ظل الخرطوشة الفرعونية المذهبة"
+            },
+            {
+              "name": "book",
+              "description": "ظل المخطوطة التحريرية العميقة"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "name": "Qahera Documentation",
+          "url": "https://qahera.alwkala.com/docs/components"
+        },
+        {
+          "name": "Component Contract",
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/app-shell.yaml"
+        }
+      ]
+    },
+    {
+      "name": "qhr-approval-card",
+      "description": "### 🏛️ `<qhr-approval-card>`\n**مكون قاهرة المعماري الأصيل** · `ApprovalCard` (feedback)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/approval-card.yaml`\n\n```html\n<qhr-approval-card>\n  محتوى المكون\n</qhr-approval-card>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "attributes": [
+        {
+          "name": "elevation",
+          "description": "مستوى الارتفاع والظل لمكون قاهرة (none | xs | sm | md | lg | xl | cartouche | book)",
+          "values": [
+            {
+              "name": "none",
+              "description": "بدون ظل"
+            },
+            {
+              "name": "xs",
+              "description": "ظل دقيق"
+            },
+            {
+              "name": "sm",
+              "description": "ظل خفيف"
+            },
+            {
+              "name": "md",
+              "description": "ظل قياسي"
+            },
+            {
+              "name": "lg",
+              "description": "ظل مرتفع"
+            },
+            {
+              "name": "xl",
+              "description": "ظل طافٍ"
+            },
+            {
+              "name": "cartouche",
+              "description": "ظل الخرطوشة الفرعونية المذهبة"
+            },
+            {
+              "name": "book",
+              "description": "ظل المخطوطة التحريرية العميقة"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "name": "Qahera Documentation",
+          "url": "https://qahera.alwkala.com/docs/components"
+        },
+        {
+          "name": "Component Contract",
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/approval-card.yaml"
+        }
+      ]
+    },
+    {
       "name": "qhr-avatar",
       "description": "### 🏛️ `<qhr-avatar>`\n**مكون قاهرة المعماري الأصيل** · `Avatar` (media)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/Avatar.yaml`\n\n```html\n<qhr-avatar variant=\"-\" size=\"md\">\n  محتوى المكون\n</qhr-avatar>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
       "attributes": [
@@ -372,7 +480,7 @@
     },
     {
       "name": "qhr-back-to-top",
-      "description": "### 🏛️ `<qhr-back-to-top>`\n**مكون قاهرة المعماري الأصيل** · `BackToTop` (navigation)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/BackToTop.yaml`\n\n```html\n<qhr-back-to-top variant=\"default\" size=\"md\">\n  محتوى المكون\n</qhr-back-to-top>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "description": "### 🏛️ `<qhr-back-to-top>`\n**مكون قاهرة المعماري الأصيل** · `BackToTop` (navigation)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/back-to-top.yaml`\n\n```html\n<qhr-back-to-top variant=\"default\" size=\"md\">\n  محتوى المكون\n</qhr-back-to-top>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
       "attributes": [
         {
           "name": "variant",
@@ -444,7 +552,7 @@
         },
         {
           "name": "Component Contract",
-          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/BackToTop.yaml"
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/back-to-top.yaml"
         }
       ]
     },
@@ -557,6 +665,60 @@
         {
           "name": "Component Contract",
           "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/Badge.yaml"
+        }
+      ]
+    },
+    {
+      "name": "qhr-bento-grid",
+      "description": "### 🏛️ `<qhr-bento-grid>`\n**مكون قاهرة المعماري الأصيل** · `BentoGrid` (containers)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/bento-grid.yaml`\n\n```html\n<qhr-bento-grid>\n  محتوى المكون\n</qhr-bento-grid>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "attributes": [
+        {
+          "name": "elevation",
+          "description": "مستوى الارتفاع والظل لمكون قاهرة (none | xs | sm | md | lg | xl | cartouche | book)",
+          "values": [
+            {
+              "name": "none",
+              "description": "بدون ظل"
+            },
+            {
+              "name": "xs",
+              "description": "ظل دقيق"
+            },
+            {
+              "name": "sm",
+              "description": "ظل خفيف"
+            },
+            {
+              "name": "md",
+              "description": "ظل قياسي"
+            },
+            {
+              "name": "lg",
+              "description": "ظل مرتفع"
+            },
+            {
+              "name": "xl",
+              "description": "ظل طافٍ"
+            },
+            {
+              "name": "cartouche",
+              "description": "ظل الخرطوشة الفرعونية المذهبة"
+            },
+            {
+              "name": "book",
+              "description": "ظل المخطوطة التحريرية العميقة"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "name": "Qahera Documentation",
+          "url": "https://qahera.alwkala.com/docs/components"
+        },
+        {
+          "name": "Component Contract",
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/bento-grid.yaml"
         }
       ]
     },
@@ -916,7 +1078,7 @@
     },
     {
       "name": "qhr-canvas-sparks",
-      "description": "### 🏛️ `<qhr-canvas-sparks>`\n**مكون قاهرة المعماري الأصيل** · `CanvasSparks` (feedback)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/CanvasSparks.yaml`\n\n```html\n<qhr-canvas-sparks variant=\"default\" size=\"md\">\n  محتوى المكون\n</qhr-canvas-sparks>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "description": "### 🏛️ `<qhr-canvas-sparks>`\n**مكون قاهرة المعماري الأصيل** · `CanvasSparks` (feedback)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/canvas-sparks.yaml`\n\n```html\n<qhr-canvas-sparks variant=\"default\" size=\"md\">\n  محتوى المكون\n</qhr-canvas-sparks>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
       "attributes": [
         {
           "name": "variant",
@@ -988,7 +1150,7 @@
         },
         {
           "name": "Component Contract",
-          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/CanvasSparks.yaml"
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/canvas-sparks.yaml"
         }
       ]
     },
@@ -1447,6 +1609,60 @@
       ]
     },
     {
+      "name": "qhr-command-palette",
+      "description": "### 🏛️ `<qhr-command-palette>`\n**مكون قاهرة المعماري الأصيل** · `CommandPalette` (overlay)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/command-palette.yaml`\n\n```html\n<qhr-command-palette>\n  محتوى المكون\n</qhr-command-palette>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "attributes": [
+        {
+          "name": "elevation",
+          "description": "مستوى الارتفاع والظل لمكون قاهرة (none | xs | sm | md | lg | xl | cartouche | book)",
+          "values": [
+            {
+              "name": "none",
+              "description": "بدون ظل"
+            },
+            {
+              "name": "xs",
+              "description": "ظل دقيق"
+            },
+            {
+              "name": "sm",
+              "description": "ظل خفيف"
+            },
+            {
+              "name": "md",
+              "description": "ظل قياسي"
+            },
+            {
+              "name": "lg",
+              "description": "ظل مرتفع"
+            },
+            {
+              "name": "xl",
+              "description": "ظل طافٍ"
+            },
+            {
+              "name": "cartouche",
+              "description": "ظل الخرطوشة الفرعونية المذهبة"
+            },
+            {
+              "name": "book",
+              "description": "ظل المخطوطة التحريرية العميقة"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "name": "Qahera Documentation",
+          "url": "https://qahera.alwkala.com/docs/components"
+        },
+        {
+          "name": "Component Contract",
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/command-palette.yaml"
+        }
+      ]
+    },
+    {
       "name": "qhr-divider",
       "description": "### 🏛️ `<qhr-divider>`\n**مكون قاهرة المعماري الأصيل** · `Divider` (data-display)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/Divider.yaml`\n\n```html\n<qhr-divider variant=\"default\" size=\"md\">\n  محتوى المكون\n</qhr-divider>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
       "attributes": [
@@ -1816,7 +2032,7 @@
     },
     {
       "name": "qhr-file-upload",
-      "description": "### 🏛️ `<qhr-file-upload>`\n**مكون قاهرة المعماري الأصيل** · `FileUpload` (forms)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/FileUpload.yaml`\n\n```html\n<qhr-file-upload variant=\"default\" size=\"md\">\n  محتوى المكون\n</qhr-file-upload>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "description": "### 🏛️ `<qhr-file-upload>`\n**مكون قاهرة المعماري الأصيل** · `FileUpload` (forms)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/file-upload.yaml`\n\n```html\n<qhr-file-upload variant=\"default\" size=\"md\">\n  محتوى المكون\n</qhr-file-upload>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
       "attributes": [
         {
           "name": "variant",
@@ -1896,7 +2112,7 @@
         },
         {
           "name": "Component Contract",
-          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/FileUpload.yaml"
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/file-upload.yaml"
         }
       ]
     },
@@ -1987,6 +2203,60 @@
         {
           "name": "Component Contract",
           "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/frieze.yaml"
+        }
+      ]
+    },
+    {
+      "name": "qhr-gauge",
+      "description": "### 🏛️ `<qhr-gauge>`\n**مكون قاهرة المعماري الأصيل** · `Gauge` (data-display)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/gauge.yaml`\n\n```html\n<qhr-gauge>\n  محتوى المكون\n</qhr-gauge>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "attributes": [
+        {
+          "name": "elevation",
+          "description": "مستوى الارتفاع والظل لمكون قاهرة (none | xs | sm | md | lg | xl | cartouche | book)",
+          "values": [
+            {
+              "name": "none",
+              "description": "بدون ظل"
+            },
+            {
+              "name": "xs",
+              "description": "ظل دقيق"
+            },
+            {
+              "name": "sm",
+              "description": "ظل خفيف"
+            },
+            {
+              "name": "md",
+              "description": "ظل قياسي"
+            },
+            {
+              "name": "lg",
+              "description": "ظل مرتفع"
+            },
+            {
+              "name": "xl",
+              "description": "ظل طافٍ"
+            },
+            {
+              "name": "cartouche",
+              "description": "ظل الخرطوشة الفرعونية المذهبة"
+            },
+            {
+              "name": "book",
+              "description": "ظل المخطوطة التحريرية العميقة"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "name": "Qahera Documentation",
+          "url": "https://qahera.alwkala.com/docs/components"
+        },
+        {
+          "name": "Component Contract",
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/gauge.yaml"
         }
       ]
     },
@@ -2145,6 +2415,60 @@
         {
           "name": "Component Contract",
           "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/Input.yaml"
+        }
+      ]
+    },
+    {
+      "name": "qhr-inspector-panel",
+      "description": "### 🏛️ `<qhr-inspector-panel>`\n**مكون قاهرة المعماري الأصيل** · `InspectorPanel` (containers)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/inspector-panel.yaml`\n\n```html\n<qhr-inspector-panel>\n  محتوى المكون\n</qhr-inspector-panel>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "attributes": [
+        {
+          "name": "elevation",
+          "description": "مستوى الارتفاع والظل لمكون قاهرة (none | xs | sm | md | lg | xl | cartouche | book)",
+          "values": [
+            {
+              "name": "none",
+              "description": "بدون ظل"
+            },
+            {
+              "name": "xs",
+              "description": "ظل دقيق"
+            },
+            {
+              "name": "sm",
+              "description": "ظل خفيف"
+            },
+            {
+              "name": "md",
+              "description": "ظل قياسي"
+            },
+            {
+              "name": "lg",
+              "description": "ظل مرتفع"
+            },
+            {
+              "name": "xl",
+              "description": "ظل طافٍ"
+            },
+            {
+              "name": "cartouche",
+              "description": "ظل الخرطوشة الفرعونية المذهبة"
+            },
+            {
+              "name": "book",
+              "description": "ظل المخطوطة التحريرية العميقة"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "name": "Qahera Documentation",
+          "url": "https://qahera.alwkala.com/docs/components"
+        },
+        {
+          "name": "Component Contract",
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/inspector-panel.yaml"
         }
       ]
     },
@@ -2696,7 +3020,7 @@
     },
     {
       "name": "qhr-pagination",
-      "description": "### 🏛️ `<qhr-pagination>`\n**مكون قاهرة المعماري الأصيل** · `Pagination` (navigation)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/Pagination.yaml`\n\n```html\n<qhr-pagination variant=\"default\" size=\"md\">\n  محتوى المكون\n</qhr-pagination>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "description": "### 🏛️ `<qhr-pagination>`\n**مكون قاهرة المعماري الأصيل** · `Pagination` (navigation)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/pagination.yaml`\n\n```html\n<qhr-pagination variant=\"default\" size=\"md\">\n  محتوى المكون\n</qhr-pagination>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
       "attributes": [
         {
           "name": "variant",
@@ -2796,7 +3120,61 @@
         },
         {
           "name": "Component Contract",
-          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/Pagination.yaml"
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/pagination.yaml"
+        }
+      ]
+    },
+    {
+      "name": "qhr-pill-nav",
+      "description": "### 🏛️ `<qhr-pill-nav>`\n**مكون قاهرة المعماري الأصيل** · `PillNav` (navigation)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/pill-nav.yaml`\n\n```html\n<qhr-pill-nav>\n  محتوى المكون\n</qhr-pill-nav>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "attributes": [
+        {
+          "name": "elevation",
+          "description": "مستوى الارتفاع والظل لمكون قاهرة (none | xs | sm | md | lg | xl | cartouche | book)",
+          "values": [
+            {
+              "name": "none",
+              "description": "بدون ظل"
+            },
+            {
+              "name": "xs",
+              "description": "ظل دقيق"
+            },
+            {
+              "name": "sm",
+              "description": "ظل خفيف"
+            },
+            {
+              "name": "md",
+              "description": "ظل قياسي"
+            },
+            {
+              "name": "lg",
+              "description": "ظل مرتفع"
+            },
+            {
+              "name": "xl",
+              "description": "ظل طافٍ"
+            },
+            {
+              "name": "cartouche",
+              "description": "ظل الخرطوشة الفرعونية المذهبة"
+            },
+            {
+              "name": "book",
+              "description": "ظل المخطوطة التحريرية العميقة"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "name": "Qahera Documentation",
+          "url": "https://qahera.alwkala.com/docs/components"
+        },
+        {
+          "name": "Component Contract",
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/pill-nav.yaml"
         }
       ]
     },
@@ -3277,6 +3655,60 @@
       ]
     },
     {
+      "name": "qhr-run-stages",
+      "description": "### 🏛️ `<qhr-run-stages>`\n**مكون قاهرة المعماري الأصيل** · `RunStages` (data-display)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/run-stages.yaml`\n\n```html\n<qhr-run-stages>\n  محتوى المكون\n</qhr-run-stages>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "attributes": [
+        {
+          "name": "elevation",
+          "description": "مستوى الارتفاع والظل لمكون قاهرة (none | xs | sm | md | lg | xl | cartouche | book)",
+          "values": [
+            {
+              "name": "none",
+              "description": "بدون ظل"
+            },
+            {
+              "name": "xs",
+              "description": "ظل دقيق"
+            },
+            {
+              "name": "sm",
+              "description": "ظل خفيف"
+            },
+            {
+              "name": "md",
+              "description": "ظل قياسي"
+            },
+            {
+              "name": "lg",
+              "description": "ظل مرتفع"
+            },
+            {
+              "name": "xl",
+              "description": "ظل طافٍ"
+            },
+            {
+              "name": "cartouche",
+              "description": "ظل الخرطوشة الفرعونية المذهبة"
+            },
+            {
+              "name": "book",
+              "description": "ظل المخطوطة التحريرية العميقة"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "name": "Qahera Documentation",
+          "url": "https://qahera.alwkala.com/docs/components"
+        },
+        {
+          "name": "Component Contract",
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/run-stages.yaml"
+        }
+      ]
+    },
+    {
       "name": "qhr-seal",
       "description": "### 🏛️ `<qhr-seal>`\n**مكون قاهرة المعماري الأصيل** · `Seal` (feedback)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/seal.yaml`\n\n```html\n<qhr-seal variant=\"solid\" size=\"md\">\n  محتوى المكون\n</qhr-seal>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
       "attributes": [
@@ -3449,6 +3881,60 @@
         {
           "name": "Component Contract",
           "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/Select.yaml"
+        }
+      ]
+    },
+    {
+      "name": "qhr-sidebar-nav",
+      "description": "### 🏛️ `<qhr-sidebar-nav>`\n**مكون قاهرة المعماري الأصيل** · `SidebarNav` (navigation)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/sidebar-nav.yaml`\n\n```html\n<qhr-sidebar-nav>\n  محتوى المكون\n</qhr-sidebar-nav>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "attributes": [
+        {
+          "name": "elevation",
+          "description": "مستوى الارتفاع والظل لمكون قاهرة (none | xs | sm | md | lg | xl | cartouche | book)",
+          "values": [
+            {
+              "name": "none",
+              "description": "بدون ظل"
+            },
+            {
+              "name": "xs",
+              "description": "ظل دقيق"
+            },
+            {
+              "name": "sm",
+              "description": "ظل خفيف"
+            },
+            {
+              "name": "md",
+              "description": "ظل قياسي"
+            },
+            {
+              "name": "lg",
+              "description": "ظل مرتفع"
+            },
+            {
+              "name": "xl",
+              "description": "ظل طافٍ"
+            },
+            {
+              "name": "cartouche",
+              "description": "ظل الخرطوشة الفرعونية المذهبة"
+            },
+            {
+              "name": "book",
+              "description": "ظل المخطوطة التحريرية العميقة"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "name": "Qahera Documentation",
+          "url": "https://qahera.alwkala.com/docs/components"
+        },
+        {
+          "name": "Component Contract",
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/sidebar-nav.yaml"
         }
       ]
     },
@@ -3633,6 +4119,60 @@
         {
           "name": "Component Contract",
           "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/Spinner.yaml"
+        }
+      ]
+    },
+    {
+      "name": "qhr-stat-card",
+      "description": "### 🏛️ `<qhr-stat-card>`\n**مكون قاهرة المعماري الأصيل** · `StatCard` (data-display)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/stat-card.yaml`\n\n```html\n<qhr-stat-card>\n  محتوى المكون\n</qhr-stat-card>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "attributes": [
+        {
+          "name": "elevation",
+          "description": "مستوى الارتفاع والظل لمكون قاهرة (none | xs | sm | md | lg | xl | cartouche | book)",
+          "values": [
+            {
+              "name": "none",
+              "description": "بدون ظل"
+            },
+            {
+              "name": "xs",
+              "description": "ظل دقيق"
+            },
+            {
+              "name": "sm",
+              "description": "ظل خفيف"
+            },
+            {
+              "name": "md",
+              "description": "ظل قياسي"
+            },
+            {
+              "name": "lg",
+              "description": "ظل مرتفع"
+            },
+            {
+              "name": "xl",
+              "description": "ظل طافٍ"
+            },
+            {
+              "name": "cartouche",
+              "description": "ظل الخرطوشة الفرعونية المذهبة"
+            },
+            {
+              "name": "book",
+              "description": "ظل المخطوطة التحريرية العميقة"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "name": "Qahera Documentation",
+          "url": "https://qahera.alwkala.com/docs/components"
+        },
+        {
+          "name": "Component Contract",
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/stat-card.yaml"
         }
       ]
     },
@@ -4543,6 +5083,60 @@
         {
           "name": "Component Contract",
           "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/Treeview.yaml"
+        }
+      ]
+    },
+    {
+      "name": "qhr-trend-chart",
+      "description": "### 🏛️ `<qhr-trend-chart>`\n**مكون قاهرة المعماري الأصيل** · `TrendChart` (data-display)\n\n> **الغرض والوظيفة:** مكون ويب معياري مستقل (Autonomous Web Component)\n\n- **العقد الدلالي:** `contracts/components/trend-chart.yaml`\n\n```html\n<qhr-trend-chart>\n  محتوى المكون\n</qhr-trend-chart>\n```\n\n---\n*Qahera UI Kit v1.5.4 · Sovereign Egyptian Design System by Alwkala*",
+      "attributes": [
+        {
+          "name": "elevation",
+          "description": "مستوى الارتفاع والظل لمكون قاهرة (none | xs | sm | md | lg | xl | cartouche | book)",
+          "values": [
+            {
+              "name": "none",
+              "description": "بدون ظل"
+            },
+            {
+              "name": "xs",
+              "description": "ظل دقيق"
+            },
+            {
+              "name": "sm",
+              "description": "ظل خفيف"
+            },
+            {
+              "name": "md",
+              "description": "ظل قياسي"
+            },
+            {
+              "name": "lg",
+              "description": "ظل مرتفع"
+            },
+            {
+              "name": "xl",
+              "description": "ظل طافٍ"
+            },
+            {
+              "name": "cartouche",
+              "description": "ظل الخرطوشة الفرعونية المذهبة"
+            },
+            {
+              "name": "book",
+              "description": "ظل المخطوطة التحريرية العميقة"
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "name": "Qahera Documentation",
+          "url": "https://qahera.alwkala.com/docs/components"
+        },
+        {
+          "name": "Component Contract",
+          "url": "https://github.com/alwkala/Qahera-UI-Kit/blob/main/contracts/components/trend-chart.yaml"
         }
       ]
     },

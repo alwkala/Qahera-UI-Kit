@@ -1,0 +1,28 @@
+id: pill-nav
+name: PillNav
+component: PillNav
+category: navigation
+purpose: >
+  Compact horizontal pill navigation bar for switching workspace views, filters, or dashboard tabs.
+
+anatomy:
+  - root
+  - item
+
+states:
+  - default
+  - hover
+  - focus
+  - disabled
+
+ai:
+  purpose: "Lightweight horizontal pill switcher for views or filters"
+  whenToUse:
+    - "Switching between 3-6 sibling views inside a workspace header"
+  avoid:
+    - "Deep hierarchical navigation trees (use Treeview or SidebarNav)"
+
+accessibility:
+  role: "navigation"
+  aria_label: "View switcher"
+  current_item: "aria-current=page"

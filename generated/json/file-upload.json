@@ -125,6 +125,6 @@
     "related": []
   },
   "source": {
-    "file": "contracts/components/FileUpload.yaml"
+    "file": "contracts/components/file-upload.yaml"
   }
 }

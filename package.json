@@ -1,6 +1,6 @@
 {
   "name": "qahera-ui",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "AI-Native, Contract-Driven Design System & Multi-Target Component Architecture by Alwkala",
   "main": "bin/qahera.js",
   "types": "renderers/react/index.ts",
@@ -22,8 +22,12 @@
     },
     "./css": "./dist/qahera.css",
     "./css/*": "./dist/*.css",
+    "./core": "./dist/qahera-core.min.css",
+    "./studio": "./dist/qahera-studio.min.css",
+    "./heritage": "./dist/qahera-heritage.min.css",
     "./tokens": "./dist/qahera-tokens.css",
     "./themes": "./dist/qahera-themes.css",
+    "./themes/*": "./dist/themes/*.min.css",
     "./css-data": "./dist/qahera.css-data.json",
     "./html-data": "./dist/qahera.html-data.json",
     "./package.json": "./package.json"
@@ -45,6 +49,7 @@
     "lint": "node bin/qahera.js lint",
     "setup-ide": "node bin/qahera.js setup-ide",
     "test": "node ci/audit-all.js",
+    "test:unit": "node --test tests/*.test.js",
     "typecheck": "tsc --noEmit"
   },
   "files": [

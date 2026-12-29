@@ -1,0 +1,48 @@
+{
+  "id": "trend-chart",
+  "name": "TrendChart",
+  "component": "TrendChart",
+  "category": "data-display",
+  "version": "1.0.0",
+  "contract": {
+    "anatomy": [
+      "root",
+      "header",
+      "title",
+      "summary",
+      "canvas",
+      "table"
+    ],
+    "variants": [],
+    "sizes": [],
+    "states": [],
+    "slots": [],
+    "accessibility": {
+      "role": "figure",
+      "aria_label": "Trend chart",
+      "text_alternative": "MUST render a concise `summary` sentence describing direction, peak, and latest value.",
+      "companion_data": "MUST include a semantic companion <table> (visible via toggle or `.sr-only` when collapsed) listing all plotted data points."
+    }
+  },
+  "recipe": {
+    "file": "recipes/trend-chart.yaml",
+    "base": {},
+    "variants": {},
+    "sizes": {},
+    "states": {}
+  },
+  "behavior": null,
+  "ai": {
+    "purpose": "Lightweight semantic sparkline/trend container pairing a visual trend SVG with a mandatory accessible text summary and companion data table.",
+    "whenToUse": [
+      "Metric history inside StatCard or BentoGrid cells"
+    ],
+    "avoid": [
+      "Multi-axis interactive BI exploration without dedicated charting"
+    ],
+    "related": []
+  },
+  "source": {
+    "file": "contracts/components/trend-chart.yaml"
+  }
+}

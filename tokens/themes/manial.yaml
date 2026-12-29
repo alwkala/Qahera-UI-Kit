@@ -1,0 +1,46 @@
+version: 1.0.0
+name: manial-soft
+description: "Manial Theme — Nile Island Palaces, Botanical Gardens & Soft Lavender Light (Inspired by Manial Palace Gardens & Roda Island)"
+school: "Soft Botanical / Palace Garden Modern"
+region: "Manial, Cairo"
+
+overrides:
+  surface:
+    base: "#17141F"
+    elevated: "#211C2E"
+    muted: "#2A2438"
+    overlay: "rgba(23, 20, 31, 0.88)"
+  content:
+    primary: "#F3EFFA"
+    secondary: "#C4BBD9"
+    accent: "#C8F04A"
+    muted: "#8E84AC"
+  border:
+    subtle: "rgba(139, 124, 240, 0.20)"
+    strong: "rgba(139, 124, 240, 0.42)"
+  color:
+    primary:
+      bg: "#8B7CF0"
+      fg: "#17141F"
+      border: "#8B7CF0"
+      hover: "#A394F5"
+    secondary:
+      bg: "#211C2E"
+      fg: "#F3EFFA"
+      border: "rgba(139, 124, 240, 0.28)"
+      hover: "#2A2438"
+    accent:
+      bg: "#C8F04A"
+      fg: "#2A3A05"
+    accent_text: "#A8D93A"
+    decision:
+      bg: "#C8F04A"
+      fg: "#2A3A05"
+    approval:
+      bg: "#177245"
+      fg: "#FFFFFF"
+  radius:
+    box: "26px"
+    field: "16px"
+    selector: "9999px"
+  border_width: "1px"

@@ -1,0 +1,53 @@
+{
+  "id": "sidebar-nav",
+  "name": "SidebarNav",
+  "component": "SidebarNav",
+  "category": "navigation",
+  "version": "1.0.0",
+  "contract": {
+    "anatomy": [
+      "root",
+      "brand",
+      "group",
+      "group-label",
+      "list",
+      "item",
+      "footer"
+    ],
+    "variants": [],
+    "sizes": [],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled"
+    ],
+    "slots": [],
+    "accessibility": {
+      "role": "navigation",
+      "aria_label": "Workspace navigation",
+      "current_item": "aria-current=page"
+    }
+  },
+  "recipe": {
+    "file": "recipes/sidebar-nav.yaml",
+    "base": {},
+    "variants": {},
+    "sizes": {},
+    "states": {}
+  },
+  "behavior": null,
+  "ai": {
+    "purpose": "Vertical workspace navigation rail supporting grouped sections, active route indicators, badges, and logical inline-start borders.",
+    "whenToUse": [
+      "Primary workspace navigation inside AppShell"
+    ],
+    "avoid": [
+      "Top horizontal navbars with few links (use PillNav or Navbar)"
+    ],
+    "related": []
+  },
+  "source": {
+    "file": "contracts/components/sidebar-nav.yaml"
+  }
+}

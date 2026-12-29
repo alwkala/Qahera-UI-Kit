@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="luxury-gold" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>لوحة أسعار الذهب في مصر – 2026 | Qahera UI Kit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/qahera-tokens.css">
+  <link rel="stylesheet" href="../../dist/qahera-themes.css">
+  <link rel="stylesheet" href="../../dist/qahera.css">
+</head>
+<body class="qhr-bg-page" style="background: var(--qhr-surface-page); color: var(--qhr-text-primary); font-family: var(--qhr-font-body, 'Cairo', sans-serif); margin: 0; padding-block: var(--qhr-space-6, 24px); padding-inline: var(--qhr-space-4, 16px);">
+  <main style="max-inline-size: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: var(--qhr-space-5, 20px);">
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--qhr-space-3, 12px);">
+      <div>
+        <span class="qhr-badge qhr-badge--primary qhr-badge--sm">بيانات السوق المصري 2026</span>
+        <h1 style="font-family: var(--qhr-font-heading, 'Alexandria', sans-serif); font-size: 1.5rem; margin-block: var(--qhr-space-2, 8px) var(--qhr-space-1, 4px);">لوحة أسعار الذهب في مصر</h1>
+        <p style="color: var(--qhr-text-secondary); font-size: 0.9rem; margin: 0;">جنيه مصري للجرام بدون مصنعية أو ضريبة · آخر نقطة موثقة: 16 نوفمبر 2026</p>
+      </div>
+      <div style="display: flex; gap: var(--qhr-space-2, 8px); align-items: center;">
+        <button id="modeToggle" type="button" class="qhr-btn qhr-btn--outline qhr-btn--sm">تبديل الوضع</button>
+        <button id="resetBtn" type="button" class="qhr-btn qhr-btn--secondary qhr-btn--sm">إعادة ضبط</button>
+      </div>
+    </header>
+
+    <section id="kpiGrid" class="qhr-telemetry" aria-label="ملخص مؤشرات الذهب" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: var(--qhr-space-3, 12px);"></section>
+
+    <section class="qhr-card qhr-card--elevated" aria-label="منحنى أسعار الذهب">
+      <div class="qhr-card-header" style="display: flex; flex-wrap: wrap; gap: var(--qhr-space-3, 12px); align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: var(--qhr-space-2, 8px);">
+          <label for="karatSelect" style="font-size: 0.875rem; color: var(--qhr-text-secondary);">العيار:</label>
+          <select id="karatSelect" class="qhr-select qhr-select--sm" style="min-inline-size: 190px;">
+            <option value="1">عيار 21</option>
+            <option value="1.142857">عيار 24 (محسوب)</option>
+            <option value="0.857143">عيار 18 (محسوب)</option>
+            <option value="8">الجنيه الذهب – 8 جم (محسوب)</option>
+          </select>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--qhr-space-3, 12px); font-size: 0.85rem;">
+          <label class="qhr-checkbox"><input type="checkbox" id="toggleRange" checked><span>النطاق (أعلى/أدنى)</span></label>
+          <label class="qhr-checkbox"><input type="checkbox" id="toggleAvg" checked><span>متوسط الشهر</span></label>
+          <label class="qhr-checkbox"><input type="checkbox" id="toggleClose" checked><span>إغلاق الشهر</span></label>
+          <label class="qhr-checkbox"><input type="checkbox" id="toggleDaily" checked><span>نقاط يومية موثقة</span></label>
+        </div>
+      </div>
+      <div class="qhr-card-body">
+        <div style="block-size: 380px; direction: ltr;">
+          <canvas id="goldChart"></canvas>
+        </div>
+        <div id="eventCallout" class="qhr-callout qhr-callout--info" style="margin-block-start: var(--qhr-space-4, 16px);"></div>
+      </div>
+    </section>
+
+    <section class="qhr-card" aria-label="البيانات الشهرية التفصيلية">
+      <div class="qhr-card-body" style="overflow-x: auto; padding: 0;">
+        <table class="qhr-table qhr-table--striped" style="inline-size: 100%;">
+          <thead>
+            <tr>
+              <th>الشهر</th>
+              <th>الإغلاق</th>
+              <th>المتوسط</th>
+              <th>أعلى</th>
+              <th>أدنى</th>
+              <th>التغير الشهري</th>
+              <th>التذبذب</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer style="color: var(--qhr-text-muted); font-size: 0.78rem; line-height: 1.7;">
+      المصدر: أرشيف جولد بيليون (الأرقام الشهرية)، وتقارير آي صاغة والأهرام والوطن واليوم السابع ومصراوي (النقاط اليومية). العيارات الأخرى والجنيه الذهب محسوبة بالنسبة إلى عيار 21 دون احتساب فروق المصنعية والتسعير. نوفمبر غير مكتمل. للاطلاع فقط وليس نصيحة استثمارية.
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script>
+    const MONTHS = [
+      ["يناير", 6820, 6326, 7520, 5830, "أول تجاوز لـ 7,000 جنيه في 28 يناير، والأونصة فوق 5,200 دولار."],
+      ["فبراير", 7510, 6777, 7510, 6435, "صعود 10% في الشهر مع الطلب على الملاذ الآمن."],
+      ["مارس", 7290, 7190, 7600, 6670, "قمة العام 7,600 جنيه مع ارتفاع التوترات الإقليمية والتضخم."],
+      ["أبريل", 6955, 7072, 7290, 6830, "بداية التصحيح من مستويات 7,000+."],
+      ["مايو", 6770, 6885, 7050, 6690, "استمرار التراجع التدريجي."],
+      ["يونيو", 5685, 6144, 6735, 5620, "أدنى مستوى في العام 5,620 جنيه بعد سبعة أسابيع من الخسائر."],
+      ["يوليو", 5940, 5870, 6010, 5630, "ارتداد بنحو 4.5% من القاع."],
+      ["أغسطس", 6330, 6260, 6645, 5815, "تعافٍ بنحو 6.6% وتذبذب واسع."],
+      ["سبتمبر", 6110, 6270, 6430, 6075, "تراجع بعد بيانات التضخم الأمريكية ضمن نطاق ضيق نسبياً."],
+      ["أكتوبر", 6160, 6220, 6395, 6080, "الأونصة تلامس 3,870 دولار ورفع الفائدة 1% محلياً."]
+    ];
+    const ENDS = [30, 58, 89, 119, 150, 180, 211, 242, 272, 303];
+    const MIDS = [15, 45, 74, 105, 135, 166, 196, 227, 258, 288];
+    const DAILY = [[1,5840],[19,6240],[28,7040],[59,7475],[61,7575],[90,7290],[119,6850],[161,6100],[174,5835],[202,5895],[208,5930],[257,6190],[302,6325],[310,6225],[320,5940]];
+    const MONTH_NAMES = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر"];
+    const MONTH_STARTS = [1,32,60,91,121,152,182,213,244,274,305];
+
+    const fmt = (n) => Math.round(n).toLocaleString("en-US");
+    const cssVar = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+    const karatEl = document.getElementById("karatSelect");
+    const toggleRange = document.getElementById("toggleRange");
+    const toggleAvg = document.getElementById("toggleAvg");
+    const toggleClose = document.getElementById("toggleClose");
+    const toggleDaily = document.getElementById("toggleDaily");
+    const eventCallout = document.getElementById("eventCallout");
+    const factor = () => parseFloat(karatEl.value);
+    let chartInstance;
+
+    function formatDay(x) {
+      let i = 0;
+      while (i < 10 && MONTH_STARTS[i + 1] <= x) i++;
+      return `${Math.round(x - MONTH_STARTS[i] + 1)} ${MONTH_NAMES[i]}`;
+    }
+
+    function renderKpis() {
+      const k = factor(), start = 5840 * k, now = 5940 * k, high = 7600 * k, low = 5620 * k;
+      const ytd = (now / start - 1) * 100;
+      const cards = [
+        ["بداية العام (1 يناير)", fmt(start), "نقطة الأساس"],
+        ["الأعلى (مارس)", fmt(high), `+${((high / start - 1) * 100).toFixed(1)}% عن البداية`],
+        ["الأدنى (يونيو)", fmt(low), `${((low / start - 1) * 100).toFixed(1)}% عن البداية`],
+        ["الآن (16 نوفمبر)", fmt(now), `من القمة ${((now / high - 1) * 100).toFixed(1)}%`],
+        ["منذ بداية العام", `${ytd > 0 ? "+" : ""}${ytd.toFixed(1)}%`, `نطاق ${fmt(low)}–${fmt(high)}`]
+      ];
+      document.getElementById("kpiGrid").innerHTML = cards.map(([label, val, meta]) => `
+        <div class="qhr-card qhr-telemetry-item">
+          <div class="qhr-telemetry-label" style="color: var(--qhr-text-secondary); font-size: 0.78rem;">${label}</div>
+          <div class="qhr-telemetry-value" style="color: var(--qhr-color-primary); font-family: var(--qhr-font-heading, 'Alexandria', sans-serif); font-size: 1.35rem; font-weight: 700;">${val}</div>
+          <div class="qhr-telemetry-meta" style="color: var(--qhr-text-muted); font-size: 0.76rem;">${meta}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTable() {
+      const k = factor();
+      let prev = 5840 * k;
+      document.getElementById("monthlyBody").innerHTML = MONTHS.map((row, idx) => {
+        const close = row[1] * k;
+        const delta = (close / prev - 1) * 100;
+        prev = close;
+        const vol = ((row[3] - row[4]) / row[2]) * 100;
+        const tone = delta >= 0 ? "success" : "danger";
+        const sign = delta >= 0 ? "+" : "-";
+        return `<tr data-month="${idx}" style="cursor: pointer;">
+          <td>${row[0]}</td>
+          <td>${fmt(close)}</td>
+          <td>${fmt(row[2] * k)}</td>
+          <td>${fmt(row[3] * k)}</td>
+          <td>${fmt(row[4] * k)}</td>
+          <td><span class="qhr-badge qhr-badge--${tone} qhr-badge--xs">${sign}${Math.abs(delta).toFixed(1)}%</span></td>
+          <td>${vol.toFixed(1)}%</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function selectMonth(idx) {
+      document.querySelectorAll("#monthlyBody tr").forEach((tr) => {
+        tr.classList.toggle("is-active", Number(tr.dataset.month) === idx);
+      });
+      eventCallout.innerHTML = `<strong>${MONTHS[idx][0]}:</strong> ${MONTHS[idx][5]}`;
+    }
+
+    function renderChart() {
+      const k = factor();
+      const primary = cssVar("--qhr-color-primary", "#D4AF37");
+      const muted = cssVar("--qhr-text-muted", "#9CA3AF");
+      const text = cssVar("--qhr-text-primary", "#F8FAFC");
+      const border = cssVar("--qhr-border-subtle", "rgba(255,255,255,0.12)");
+      const surface = cssVar("--qhr-surface-card", "#111827");
+      const info = cssVar("--qhr-color-info", "#38BDF8");
+
+      const closePoints = [{ x: 1, y: 5840 * k }, ...MONTHS.map((r, i) => ({ x: ENDS[i], y: r[1] * k })), { x: 320, y: 5940 * k }];
+
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(document.getElementById("goldChart"), {
+        type: "line",
+        data: {
+          datasets: [
+            { label: "أعلى", data: MONTHS.map((r, i) => ({ x: MIDS[i], y: r[3] * k })), borderColor: "transparent", backgroundColor: "rgba(212,175,55,0.18)", pointRadius: 0, fill: false, hidden: !toggleRange.checked },
+            { label: "أدنى", data: MONTHS.map((r, i) => ({ x: MIDS[i], y: r[4] * k })), borderColor: "transparent", backgroundColor: "rgba(212,175,55,0.18)", pointRadius: 0, fill: "-1", hidden: !toggleRange.checked },
+            { label: "المتوسط", data: MONTHS.map((r, i) => ({ x: MIDS[i], y: r[2] * k })), borderColor: info, borderDash: [5, 4], borderWidth: 2, pointRadius: 0, tension: 0.3, hidden: !toggleAvg.checked },
+            { label: "الإغلاق", data: closePoints, borderColor: primary, backgroundColor: primary, borderWidth: 3, pointRadius: 4, tension: 0.25, hidden: !toggleClose.checked },
+            { label: "نقاط يومية", data: DAILY.map(([x, y]) => ({ x, y: y * k })), showLine: false, borderColor: text, backgroundColor: surface, borderWidth: 2, pointRadius: 5, pointStyle: "rectRot", hidden: !toggleDaily.checked }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          parsing: false,
+          interaction: { mode: "nearest", intersect: false },
+          scales: {
+            x: { type: "linear", min: 1, max: 325, afterBuildTicks: (a) => { a.ticks = MONTH_STARTS.map((v) => ({ value: v })); }, ticks: { callback: (v) => { const i = MONTH_STARTS.indexOf(v); return i < 0 ? "" : MONTH_NAMES[i]; }, color: muted }, grid: { color: border } },
+            y: { title: { display: true, text: k === 8 ? "جنيه/قطعة" : "جنيه/جرام", color: muted }, ticks: { color: muted, callback: (v) => fmt(v) }, grid: { color: border } }
+          },
+          plugins: {
+            legend: { labels: { color: text, filter: (l) => l.text !== "أدنى" } },
+            tooltip: { rtl: true, callbacks: { title: (t) => formatDay(t[0].parsed.x), label: (c) => `${c.dataset.label}: ${fmt(c.parsed.y)}` } }
+          }
+        }
+      });
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderTable();
+      renderChart();
+      selectMonth(5);
+    }
+
+    [karatEl, toggleRange, toggleAvg, toggleClose, toggleDaily].forEach((el) => el.addEventListener("change", renderAll));
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      karatEl.value = "1";
+      [toggleRange, toggleAvg, toggleClose, toggleDaily].forEach((el) => { el.checked = true; });
+      renderAll();
+    });
+    document.getElementById("modeToggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      root.setAttribute("data-mode", root.getAttribute("data-mode") === "dark" ? "light" : "dark");
+      renderChart();
+    });
+    document.getElementById("monthlyBody").addEventListener("click", (e) => {
+      const tr = e.target.closest("tr[data-month]");
+      if (tr) selectMonth(Number(tr.dataset.month));
+    });
+    renderAll();
+  </script>
+</body>
+</html>

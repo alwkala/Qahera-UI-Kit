@@ -1,0 +1,16 @@
+component: Gauge
+id: gauge
+name: Gauge
+bundle: studio
+css: renderers/html/native/components/gauge.css
+tokens:
+  - --qhr-surface-muted
+  - --qhr-color-primary
+  - --qhr-color-approval
+  - --qhr-color-warning
+  - --qhr-color-danger
+ai:
+  what: "Accessible bounded meter with role='meter', ARIA min/max/now/valuetext, and visible text value."
+  when: "Quota usage, health indices, and readiness percentages."
+  how: "Always supply label, value, min, max, and tone."
+  why_not: "Do not use for historical time-series data (use TrendChart)."

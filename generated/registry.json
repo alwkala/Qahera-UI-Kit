@@ -1,9 +1,9 @@
 {
   "schema": "qahera.canonical-registry/v1",
   "system": "Qahera UI Kit",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "equation": "Qahera UI Kit v1.0 = Design System + Registry + AI Decision Layer",
-  "sourceHash": "8cfcabd3bfd37a572417ba99ae1cf2da73ef4a4c0a4df4fc66c8e8ef22e363b0",
+  "sourceHash": "48fe58f02b3f4296a9a7daca59bb32138eaa42a97f0384395766dd7d33316d1e",
   "ai_guidance": {
     "core_thesis": "Qahera UI Kit v1.0 = Design System + Registry + AI Decision Layer (not merely Component Library + Compiler)",
     "philosophy": "A design system built for developers and AI agents.",
@@ -31,9 +31,9 @@
     }
   },
   "counts": {
-    "components": 49,
-    "recipes": 49,
-    "patterns": 21,
+    "components": 60,
+    "recipes": 60,
+    "patterns": 24,
     "icons": 47
   },
   "components": {
@@ -259,6 +259,103 @@
       },
       "source": {
         "file": "contracts/components/Alert.yaml"
+      }
+    },
+    "app-shell": {
+      "id": "app-shell",
+      "name": "AppShell",
+      "component": "AppShell",
+      "category": "containers",
+      "version": "1.0.0",
+      "contract": {
+        "anatomy": [
+          "root",
+          "sidebar",
+          "header",
+          "main",
+          "inspector"
+        ],
+        "variants": [],
+        "sizes": [],
+        "states": [],
+        "slots": [],
+        "accessibility": {
+          "role": "application",
+          "landmarks": [
+            "header (banner)",
+            "nav (navigation)",
+            "main (main)",
+            "aside (complementary)"
+          ]
+        }
+      },
+      "recipe": {
+        "file": "recipes/app-shell.yaml",
+        "base": {},
+        "variants": {},
+        "sizes": {},
+        "states": {}
+      },
+      "behavior": null,
+      "ai": {
+        "purpose": "Multi-pane application shell coordinating sidebar navigation, main workspace canvas, topbar, and optional collapsible inspector panel with full RTL/LTR logical grid parity.",
+        "whenToUse": [
+          "Multi-pane SaaS applications and internal tool shells"
+        ],
+        "avoid": [
+          "Simple marketing landing pages or single-column editorial articles"
+        ],
+        "related": []
+      },
+      "source": {
+        "file": "contracts/components/app-shell.yaml"
+      }
+    },
+    "approval-card": {
+      "id": "approval-card",
+      "name": "ApprovalCard",
+      "component": "ApprovalCard",
+      "category": "feedback",
+      "version": "1.0.0",
+      "contract": {
+        "anatomy": [
+          "root",
+          "header",
+          "title",
+          "badge",
+          "body",
+          "meta",
+          "actions"
+        ],
+        "variants": [],
+        "sizes": [],
+        "states": [],
+        "slots": [],
+        "accessibility": {
+          "role": "article",
+          "aria_label": "Approval request"
+        }
+      },
+      "recipe": {
+        "file": "recipes/approval-card.yaml",
+        "base": {},
+        "variants": {},
+        "sizes": {},
+        "states": {}
+      },
+      "behavior": null,
+      "ai": {
+        "purpose": "Human-in-the-loop decision card highlighting pending actions, context metadata, and approve/reject controls wired to decision/approval semantic tokens.",
+        "whenToUse": [
+          "Approval queues, release gates, and policy exception reviews"
+        ],
+        "avoid": [
+          "Passive read-only notifications (use Alert)"
+        ],
+        "related": []
+      },
+      "source": {
+        "file": "contracts/components/approval-card.yaml"
       }
     },
     "avatar": {
@@ -487,7 +584,7 @@
         "related": []
       },
       "source": {
-        "file": "contracts/components/BackToTop.yaml"
+        "file": "contracts/components/back-to-top.yaml"
       }
     },
     "badge": {
@@ -643,6 +740,48 @@
       },
       "source": {
         "file": "contracts/components/Badge.yaml"
+      }
+    },
+    "bento-grid": {
+      "id": "bento-grid",
+      "name": "BentoGrid",
+      "component": "BentoGrid",
+      "category": "containers",
+      "version": "1.0.0",
+      "contract": {
+        "anatomy": [
+          "root",
+          "cell"
+        ],
+        "variants": [],
+        "sizes": [],
+        "states": [],
+        "slots": [],
+        "accessibility": {
+          "role": "region",
+          "aria_label": "Dashboard grid"
+        }
+      },
+      "recipe": {
+        "file": "recipes/bento-grid.yaml",
+        "base": {},
+        "variants": {},
+        "sizes": {},
+        "states": {}
+      },
+      "behavior": null,
+      "ai": {
+        "purpose": "Asymmetric responsive bento dashboard grid with token-driven gaps and column spans for balanced KPI and widget composition.",
+        "whenToUse": [
+          "Dashboard overviews mixing hero StatCards, TrendCharts, Gauges, and ApprovalCards"
+        ],
+        "avoid": [
+          "Dense tabular data (use Table)"
+        ],
+        "related": []
+      },
+      "source": {
+        "file": "contracts/components/bento-grid.yaml"
       }
     },
     "breadcrumb": {
@@ -1196,7 +1335,7 @@
         "related": []
       },
       "source": {
-        "file": "contracts/components/CanvasSparks.yaml"
+        "file": "contracts/components/canvas-sparks.yaml"
       }
     },
     "card": {
@@ -1842,6 +1981,64 @@
         "file": "contracts/components/Chip.yaml"
       }
     },
+    "command-palette": {
+      "id": "command-palette",
+      "name": "CommandPalette",
+      "component": "CommandPalette",
+      "category": "overlay",
+      "version": "1.0.0",
+      "contract": {
+        "anatomy": [
+          "backdrop",
+          "dialog",
+          "input",
+          "list",
+          "item",
+          "empty",
+          "footer"
+        ],
+        "variants": [],
+        "sizes": [],
+        "states": [
+          "default",
+          "hover",
+          "focus",
+          "disabled"
+        ],
+        "slots": [],
+        "accessibility": {
+          "role": "dialog",
+          "aria_modal": true,
+          "aria_label": "Command palette",
+          "combobox_role": "combobox",
+          "listbox_role": "listbox",
+          "option_role": "option",
+          "focus_trap": true,
+          "focus_restore": true
+        }
+      },
+      "recipe": {
+        "file": "recipes/command-palette.yaml",
+        "base": {},
+        "variants": {},
+        "sizes": {},
+        "states": {}
+      },
+      "behavior": null,
+      "ai": {
+        "purpose": "Keyboard-first modal command palette for instant search, navigation, and workspace actions with strict focus management.",
+        "whenToUse": [
+          "Power-user workspaces and multi-view studios"
+        ],
+        "avoid": [
+          "Long multi-field forms (use Modal)"
+        ],
+        "related": []
+      },
+      "source": {
+        "file": "contracts/components/command-palette.yaml"
+      }
+    },
     "divider": {
       "id": "divider",
       "name": "Divider",
@@ -2459,7 +2656,7 @@
         "related": []
       },
       "source": {
-        "file": "contracts/components/FileUpload.yaml"
+        "file": "contracts/components/file-upload.yaml"
       }
     },
     "frieze": {
@@ -2571,6 +2768,60 @@
       },
       "source": {
         "file": "contracts/components/frieze.yaml"
+      }
+    },
+    "gauge": {
+      "id": "gauge",
+      "name": "Gauge",
+      "component": "Gauge",
+      "category": "data-display",
+      "version": "1.0.0",
+      "contract": {
+        "anatomy": [
+          "root",
+          "track",
+          "fill",
+          "value",
+          "label",
+          "sr_summary"
+        ],
+        "variants": [],
+        "sizes": [],
+        "states": [],
+        "slots": [],
+        "accessibility": {
+          "role": "meter",
+          "required_attributes": [
+            "aria-valuenow",
+            "aria-valuemin",
+            "aria-valuemax",
+            "aria-valuetext",
+            "aria-label"
+          ],
+          "text_alternative": "Numeric value and unit MUST be rendered as readable text alongside any visual arc/bar.",
+          "companion_data": "Provide a concise accessible summary (label + value + min/max range) in DOM text or sr-only span."
+        }
+      },
+      "recipe": {
+        "file": "recipes/gauge.yaml",
+        "base": {},
+        "variants": {},
+        "sizes": {},
+        "states": {}
+      },
+      "behavior": null,
+      "ai": {
+        "purpose": "Compact radial or linear gauge visualizing a bounded scalar reading with explicit meter semantics and text alternative.",
+        "whenToUse": [
+          "Quota usage, health score, or readiness index"
+        ],
+        "avoid": [
+          "Time-series history (use TrendChart)"
+        ],
+        "related": []
+      },
+      "source": {
+        "file": "contracts/components/gauge.yaml"
       }
     },
     "hero": {
@@ -2797,6 +3048,51 @@
       },
       "source": {
         "file": "contracts/components/Input.yaml"
+      }
+    },
+    "inspector-panel": {
+      "id": "inspector-panel",
+      "name": "InspectorPanel",
+      "component": "InspectorPanel",
+      "category": "containers",
+      "version": "1.0.0",
+      "contract": {
+        "anatomy": [
+          "root",
+          "header",
+          "title",
+          "body",
+          "footer"
+        ],
+        "variants": [],
+        "sizes": [],
+        "states": [],
+        "slots": [],
+        "accessibility": {
+          "role": "complementary",
+          "aria_label": "Inspector panel"
+        }
+      },
+      "recipe": {
+        "file": "recipes/inspector-panel.yaml",
+        "base": {},
+        "variants": {},
+        "sizes": {},
+        "states": {}
+      },
+      "behavior": null,
+      "ai": {
+        "purpose": "Contextual side inspector for item details, run logs, properties, and approval decisions paired with AppShell.",
+        "whenToUse": [
+          "Showing details of a selected row, run, or approval card without losing main context"
+        ],
+        "avoid": [
+          "Critical blocking confirmations (use Modal)"
+        ],
+        "related": []
+      },
+      "source": {
+        "file": "contracts/components/inspector-panel.yaml"
       }
     },
     "kbd": {
@@ -3629,7 +3925,7 @@
         }
       },
       "recipe": {
-        "file": "recipes/Pagination.yaml",
+        "file": "recipes/pagination.yaml",
         "base": {
           "display": "flex",
           "align-items": "center",
@@ -3714,7 +4010,55 @@
         "related": []
       },
       "source": {
-        "file": "contracts/components/Pagination.yaml"
+        "file": "contracts/components/pagination.yaml"
+      }
+    },
+    "pill-nav": {
+      "id": "pill-nav",
+      "name": "PillNav",
+      "component": "PillNav",
+      "category": "navigation",
+      "version": "1.0.0",
+      "contract": {
+        "anatomy": [
+          "root",
+          "item"
+        ],
+        "variants": [],
+        "sizes": [],
+        "states": [
+          "default",
+          "hover",
+          "focus",
+          "disabled"
+        ],
+        "slots": [],
+        "accessibility": {
+          "role": "navigation",
+          "aria_label": "View switcher",
+          "current_item": "aria-current=page"
+        }
+      },
+      "recipe": {
+        "file": "recipes/pill-nav.yaml",
+        "base": {},
+        "variants": {},
+        "sizes": {},
+        "states": {}
+      },
+      "behavior": null,
+      "ai": {
+        "purpose": "Compact horizontal pill navigation bar for switching workspace views, filters, or dashboard tabs.",
+        "whenToUse": [
+          "Switching between 3-6 sibling views inside a workspace header"
+        ],
+        "avoid": [
+          "Deep hierarchical navigation trees (use Treeview or SidebarNav)"
+        ],
+        "related": []
+      },
+      "source": {
+        "file": "contracts/components/pill-nav.yaml"
       }
     },
     "preloader": {
@@ -4362,6 +4706,59 @@
         "file": "contracts/components/Ribbon.yaml"
       }
     },
+    "run-stages": {
+      "id": "run-stages",
+      "name": "RunStages",
+      "component": "RunStages",
+      "category": "data-display",
+      "version": "1.0.0",
+      "contract": {
+        "anatomy": [
+          "root",
+          "progress",
+          "list",
+          "stage",
+          "label",
+          "status"
+        ],
+        "variants": [],
+        "sizes": [],
+        "states": [],
+        "slots": [],
+        "accessibility": {
+          "role": "progressbar",
+          "required_attributes": [
+            "aria-valuenow",
+            "aria-valuemin",
+            "aria-valuemax",
+            "aria-valuetext"
+          ],
+          "text_alternative": "Every stage MUST expose a text status label (completed, running, pending, failed) independent of color.",
+          "companion_data": "Stage list rendered as an ordered list (<ol>) preserving execution sequence for screen readers."
+        }
+      },
+      "recipe": {
+        "file": "recipes/run-stages.yaml",
+        "base": {},
+        "variants": {},
+        "sizes": {},
+        "states": {}
+      },
+      "behavior": null,
+      "ai": {
+        "purpose": "Pipeline/execution stage tracker exposing overall progress via ARIA progressbar semantics and per-stage textual status.",
+        "whenToUse": [
+          "Build pipelines, deployment stages, and multi-step agent runs"
+        ],
+        "avoid": [
+          "Multi-page user input forms (use Stepper)"
+        ],
+        "related": []
+      },
+      "source": {
+        "file": "contracts/components/run-stages.yaml"
+      }
+    },
     "seal": {
       "id": "seal",
       "name": "Seal",
@@ -4652,6 +5049,59 @@
         "file": "contracts/components/Select.yaml"
       }
     },
+    "sidebar-nav": {
+      "id": "sidebar-nav",
+      "name": "SidebarNav",
+      "component": "SidebarNav",
+      "category": "navigation",
+      "version": "1.0.0",
+      "contract": {
+        "anatomy": [
+          "root",
+          "brand",
+          "group",
+          "group-label",
+          "list",
+          "item",
+          "footer"
+        ],
+        "variants": [],
+        "sizes": [],
+        "states": [
+          "default",
+          "hover",
+          "focus",
+          "disabled"
+        ],
+        "slots": [],
+        "accessibility": {
+          "role": "navigation",
+          "aria_label": "Workspace navigation",
+          "current_item": "aria-current=page"
+        }
+      },
+      "recipe": {
+        "file": "recipes/sidebar-nav.yaml",
+        "base": {},
+        "variants": {},
+        "sizes": {},
+        "states": {}
+      },
+      "behavior": null,
+      "ai": {
+        "purpose": "Vertical workspace navigation rail supporting grouped sections, active route indicators, badges, and logical inline-start borders.",
+        "whenToUse": [
+          "Primary workspace navigation inside AppShell"
+        ],
+        "avoid": [
+          "Top horizontal navbars with few links (use PillNav or Navbar)"
+        ],
+        "related": []
+      },
+      "source": {
+        "file": "contracts/components/sidebar-nav.yaml"
+      }
+    },
     "skeleton": {
       "id": "skeleton",
       "name": "Skeleton",
@@ -4877,6 +5327,51 @@
       },
       "source": {
         "file": "contracts/components/Spinner.yaml"
+      }
+    },
+    "stat-card": {
+      "id": "stat-card",
+      "name": "StatCard",
+      "component": "StatCard",
+      "category": "data-display",
+      "version": "1.0.0",
+      "contract": {
+        "anatomy": [
+          "root",
+          "label",
+          "value",
+          "delta",
+          "meta"
+        ],
+        "variants": [],
+        "sizes": [],
+        "states": [],
+        "slots": [],
+        "accessibility": {
+          "role": "region",
+          "aria_label": "Key metric"
+        }
+      },
+      "recipe": {
+        "file": "recipes/stat-card.yaml",
+        "base": {},
+        "variants": {},
+        "sizes": {},
+        "states": {}
+      },
+      "behavior": null,
+      "ai": {
+        "purpose": "Metric summary card for Studio Shell dashboards. Keeps `variant` strictly within the controlled vocabulary and separates visual presentation into `layout` and `surface`.",
+        "whenToUse": [
+          "BentoGrid dashboard metrics and summary decks"
+        ],
+        "avoid": [
+          "Long narrative articles (use Card)"
+        ],
+        "related": []
+      },
+      "source": {
+        "file": "contracts/components/stat-card.yaml"
       }
     },
     "stepper": {
@@ -6084,6 +6579,54 @@
         "file": "contracts/components/Treeview.yaml"
       }
     },
+    "trend-chart": {
+      "id": "trend-chart",
+      "name": "TrendChart",
+      "component": "TrendChart",
+      "category": "data-display",
+      "version": "1.0.0",
+      "contract": {
+        "anatomy": [
+          "root",
+          "header",
+          "title",
+          "summary",
+          "canvas",
+          "table"
+        ],
+        "variants": [],
+        "sizes": [],
+        "states": [],
+        "slots": [],
+        "accessibility": {
+          "role": "figure",
+          "aria_label": "Trend chart",
+          "text_alternative": "MUST render a concise `summary` sentence describing direction, peak, and latest value.",
+          "companion_data": "MUST include a semantic companion <table> (visible via toggle or `.sr-only` when collapsed) listing all plotted data points."
+        }
+      },
+      "recipe": {
+        "file": "recipes/trend-chart.yaml",
+        "base": {},
+        "variants": {},
+        "sizes": {},
+        "states": {}
+      },
+      "behavior": null,
+      "ai": {
+        "purpose": "Lightweight semantic sparkline/trend container pairing a visual trend SVG with a mandatory accessible text summary and companion data table.",
+        "whenToUse": [
+          "Metric history inside StatCard or BentoGrid cells"
+        ],
+        "avoid": [
+          "Multi-axis interactive BI exploration without dedicated charting"
+        ],
+        "related": []
+      },
+      "source": {
+        "file": "contracts/components/trend-chart.yaml"
+      }
+    },
     "watermark": {
       "id": "watermark",
       "name": "Watermark",
@@ -6145,6 +6688,61 @@
     }
   },
   "patterns": {
+    "app-shell-dashboard": {
+      "id": "app-shell-dashboard",
+      "name": "AppShellDashboard",
+      "category": "layout",
+      "purpose": "Complete Studio Shell workspace combining AppShell, SidebarNav, PillNav, BentoGrid, StatCard, TrendChart, Gauge, and InspectorPanel.",
+      "components": [
+        "AppShell",
+        "SidebarNav",
+        "PillNav",
+        "BentoGrid",
+        "StatCard",
+        "TrendChart",
+        "Gauge",
+        "InspectorPanel",
+        "CommandPalette"
+      ],
+      "anatomy": [],
+      "slots": [],
+      "layout": {},
+      "accessibility": {},
+      "ai": {
+        "what": "Full multi-pane analytics & operations workspace pattern.",
+        "when": "Building SaaS dashboards, studio control planes, and executive views.",
+        "why_not": "Do not use for public marketing landing pages."
+      },
+      "source": {
+        "file": "patterns/app-shell-dashboard.yaml"
+      }
+    },
+    "approval-inbox": {
+      "id": "approval-inbox",
+      "name": "ApprovalInbox",
+      "category": "workflow",
+      "purpose": "Human-in-the-loop review queue pairing ApprovalCard items with PillNav filters and InspectorPanel context.",
+      "components": [
+        "AppShell",
+        "PillNav",
+        "ApprovalCard",
+        "InspectorPanel",
+        "Button",
+        "Badge"
+      ],
+      "anatomy": [],
+      "slots": [],
+      "layout": {},
+      "accessibility": {},
+      "ai": {
+        "what": "Actionable approval queue for reviewing pending decisions.",
+        "when": "Workflow gates, release sign-offs, and policy reviews.",
+        "why_not": "Do not use for passive logs (use Timeline)."
+      },
+      "source": {
+        "file": "patterns/approval-inbox.yaml"
+      }
+    },
     "chat-stream": {
       "id": "chat-stream",
       "name": "Chat Stream",
@@ -7146,6 +7744,32 @@
       },
       "source": {
         "file": "patterns/questionnaire.yaml"
+      }
+    },
+    "run-monitor": {
+      "id": "run-monitor",
+      "name": "RunMonitor",
+      "category": "monitoring",
+      "purpose": "Live or historical pipeline execution view combining RunStages, Gauge, TrendChart, and InspectorPanel.",
+      "components": [
+        "AppShell",
+        "RunStages",
+        "Gauge",
+        "TrendChart",
+        "InspectorPanel",
+        "Badge"
+      ],
+      "anatomy": [],
+      "slots": [],
+      "layout": {},
+      "accessibility": {},
+      "ai": {
+        "what": "Accessible run & pipeline monitoring workspace.",
+        "when": "Tracking CI/CD builds, batch jobs, and multi-stage agent runs.",
+        "why_not": "Do not use for user onboarding forms (use Stepper)."
+      },
+      "source": {
+        "file": "patterns/run-monitor.yaml"
       }
     },
     "search-toolbar": {

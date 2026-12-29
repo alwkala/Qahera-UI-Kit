@@ -14,13 +14,21 @@ const path = require('path');
 const zlib = require('zlib');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DIST_CSS = path.join(ROOT_DIR, 'dist', 'qahera.css');
+const DIST_DIR = path.join(ROOT_DIR, 'dist');
+const DIST_CSS = path.join(DIST_DIR, 'qahera.css');
 const CSS_FILE = fs.existsSync(DIST_CSS) ? DIST_CSS : path.join(ROOT_DIR, 'renderers', 'html', 'native', 'components.css');
 const REACT_DIR = path.join(ROOT_DIR, 'renderers', 'react');
 
 const BUDGETS = {
-  cssRawMaxKB: 240,    // Raw unminified max for 48 modular component & utility files
-  cssGzipMaxKB: 35,    // Gzipped budget (actual network payload)
+  cssRawMaxKB: 240,        // Full bundle ceiling (unchanged)
+  cssGzipMaxKB: 35,        // Full bundle gzip ceiling (unchanged)
+  coreRawMaxKB: 230,       // Core bundle ceiling (standard components, 224.46 KB measured)
+  coreGzipMaxKB: 32,       // Core bundle gzip ceiling (30.28 KB measured)
+  heritageRawMaxKB: 25,    // Heritage & decorative bundle ceiling (13.74 KB measured)
+  heritageGzipMaxKB: 6,    // Heritage bundle gzip ceiling (3.01 KB measured)
+  studioRawMaxKB: 36,      // Studio Shell bundle ceiling (11 components)
+  studioGzipMaxKB: 8,      // Studio Shell bundle gzip ceiling
+  newComponentMaxKB: 6,    // Strict raw limit for any new atomic component CSS
 };
 
 // Explicit whitelist of components allowed to use 'use client'
@@ -39,7 +47,8 @@ const ALLOWED_CLIENT_COMPONENTS = [
   'Drawer.tsx',
   'FileUpload.tsx',
   'Rating.tsx',
-  'Treeview.tsx'
+  'Treeview.tsx',
+  'CommandPalette.tsx'
 ];
 
 function runPerfAudit() {
@@ -49,33 +58,37 @@ function runPerfAudit() {
   let errors = 0;
   let warnings = 0;
 
-  // 1. Audit CSS Bundle Budget
-  console.log('\n[1/2] Checking CSS Bundle Size Budget...');
-  if (fs.existsSync(CSS_FILE)) {
-    const cssContent = fs.readFileSync(CSS_FILE);
-    const rawKB = (cssContent.length / 1024).toFixed(2);
-    const gzipped = zlib.gzipSync(cssContent);
-    const gzipKB = (gzipped.length / 1024).toFixed(2);
+  // 1. Audit CSS Bundle Budgets (Full + Split Core/Heritage)
+  console.log('\n[1/2] Checking CSS Bundle Size Budgets...');
+  const bundleChecks = [
+    { label: 'Full Bundle (qahera.css)', file: CSS_FILE, rawMax: BUDGETS.cssRawMaxKB, gzipMax: BUDGETS.cssGzipMaxKB, required: true },
+    { label: 'Core Bundle (qahera-core.css)', file: path.join(DIST_DIR, 'qahera-core.css'), rawMax: BUDGETS.coreRawMaxKB, gzipMax: BUDGETS.coreGzipMaxKB, required: false },
+    { label: 'Heritage Bundle (qahera-heritage.css)', file: path.join(DIST_DIR, 'qahera-heritage.css'), rawMax: BUDGETS.heritageRawMaxKB, gzipMax: BUDGETS.heritageGzipMaxKB, required: false },
+    { label: 'Studio Bundle (qahera-studio.css)', file: path.join(DIST_DIR, 'qahera-studio.css'), rawMax: BUDGETS.studioRawMaxKB, gzipMax: BUDGETS.studioGzipMaxKB, required: false },
+  ];
 
-    console.log(`  Raw CSS Size     : ${rawKB} KB (Budget: <= ${BUDGETS.cssRawMaxKB} KB)`);
-    console.log(`  Gzipped CSS Size : ${gzipKB} KB (Budget: <= ${BUDGETS.cssGzipMaxKB} KB)`);
-
-    if (rawKB > BUDGETS.cssRawMaxKB) {
-      console.error(`  ✗ Raw CSS exceeds budget: ${rawKB} KB > ${BUDGETS.cssRawMaxKB} KB`);
-      errors++;
-    } else {
-      console.log(`  ✓ Raw CSS size within budget`);
+  for (const check of bundleChecks) {
+    if (!fs.existsSync(check.file)) {
+      if (check.required) {
+        console.error(`  ✗ CSS file not found at ${check.file}`);
+        errors++;
+      }
+      continue;
     }
+    const cssContent = fs.readFileSync(check.file);
+    const rawKB = Number((cssContent.length / 1024).toFixed(2));
+    const gzipKB = Number((zlib.gzipSync(cssContent).length / 1024).toFixed(2));
+    const headroomKB = (check.rawMax - rawKB).toFixed(2);
+    console.log(`  ${check.label}: ${rawKB.toFixed(2)} KB raw (<= ${check.rawMax} KB, headroom: ${headroomKB} KB) · ${gzipKB.toFixed(2)} KB gzip (<= ${check.gzipMax} KB)`);
 
-    if (gzipKB > BUDGETS.cssGzipMaxKB) {
-      console.error(`  ✗ Gzipped CSS exceeds budget: ${gzipKB} KB > ${BUDGETS.cssGzipMaxKB} KB`);
+    if (rawKB > check.rawMax) {
+      console.error(`  ✗ ${check.label} raw exceeds budget: ${rawKB} KB > ${check.rawMax} KB`);
       errors++;
-    } else {
-      console.log(`  ✓ Gzipped CSS size within budget`);
     }
-  } else {
-    console.error(`  ✗ CSS file not found at ${CSS_FILE}`);
-    errors++;
+    if (gzipKB > check.gzipMax) {
+      console.error(`  ✗ ${check.label} gzip exceeds budget: ${gzipKB} KB > ${check.gzipMax} KB`);
+      errors++;
+    }
   }
 
   // 2. Audit React Server Components (RSC) 0kb Client Footprint

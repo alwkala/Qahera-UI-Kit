@@ -1,0 +1,18 @@
+id: app-shell-dashboard
+name: AppShellDashboard
+category: layout
+purpose: "Complete Studio Shell workspace combining AppShell, SidebarNav, PillNav, BentoGrid, StatCard, TrendChart, Gauge, and InspectorPanel."
+components:
+  - AppShell
+  - SidebarNav
+  - PillNav
+  - BentoGrid
+  - StatCard
+  - TrendChart
+  - Gauge
+  - InspectorPanel
+  - CommandPalette
+ai:
+  what: "Full multi-pane analytics & operations workspace pattern."
+  when: "Building SaaS dashboards, studio control planes, and executive views."
+  why_not: "Do not use for public marketing landing pages."

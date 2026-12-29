@@ -80,7 +80,7 @@
     }
   },
   "recipe": {
-    "file": "recipes/Pagination.yaml",
+    "file": "recipes/pagination.yaml",
     "base": {
       "display": "flex",
       "align-items": "center",
@@ -165,6 +165,6 @@
     "related": []
   },
   "source": {
-    "file": "contracts/components/Pagination.yaml"
+    "file": "contracts/components/pagination.yaml"
   }
 }

@@ -1,7 +1,8 @@
 /**
  * Qahera UI Kit — Version Synchronization Audit
  * 
- * Invariant: package.json === VERSION === ai/qahera.yaml (version)
+ * Invariant: package.json === VERSION === ai/qahera.yaml (version) === composer.json (version)
+ * Also warns on stale version/count references inside README.md and README.ar.md.
  */
 
 'use strict';
@@ -17,34 +18,63 @@ function runVersionAudit() {
   const pkgPath = path.join(rootDir, 'package.json');
   const versionPath = path.join(rootDir, 'VERSION');
   const aiQaheraPath = path.join(rootDir, 'ai', 'qahera.yaml');
+  const composerPath = path.join(rootDir, 'composer.json');
 
   let passed = true;
 
-  if (!fs.existsSync(pkgPath) || !fs.existsSync(versionPath) || !fs.existsSync(aiQaheraPath)) {
-    console.error('❌ Version files missing');
-    return false;
+  for (const p of [pkgPath, versionPath, aiQaheraPath, composerPath]) {
+    if (!fs.existsSync(p)) {
+      console.error(`❌ Version file missing: ${path.relative(rootDir, p)}`);
+      return false;
+    }
   }
 
   const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
   const versionRaw = fs.readFileSync(versionPath, 'utf8').trim();
   const aiYaml = parseYaml(fs.readFileSync(aiQaheraPath, 'utf8'));
+  const composer = JSON.parse(fs.readFileSync(composerPath, 'utf8'));
 
   const pkgVer = pkg.version;
-  const rawVer = versionRaw;
-  const aiVer = aiYaml.version;
+  const targets = [
+    ['VERSION', versionRaw],
+    ['ai/qahera.yaml', aiYaml.version],
+    ['composer.json', composer.version]
+  ];
 
-  if (pkgVer !== rawVer) {
-    console.error(`❌ Version mismatch: package.json (${pkgVer}) !== VERSION (${rawVer})`);
-    passed = false;
+  for (const [label, ver] of targets) {
+    if (pkgVer !== ver) {
+      console.error(`❌ Version mismatch: package.json (${pkgVer}) !== ${label} (${ver})`);
+      passed = false;
+    }
   }
 
-  if (pkgVer !== aiVer) {
-    console.error(`❌ Version mismatch: package.json (${pkgVer}) !== ai/qahera.yaml (${aiVer})`);
-    passed = false;
+  // Advisory warnings for README CDN / version references
+  const readmePath = path.join(rootDir, 'README.md');
+  if (fs.existsSync(readmePath)) {
+    const readme = fs.readFileSync(readmePath, 'utf8');
+    const cdnMatches = [...readme.matchAll(/qahera-ui@([0-9]+\.[0-9]+\.[0-9]+)/g)];
+    const staleCdns = [...new Set(cdnMatches.map(m => m[1]).filter(v => v !== pkgVer))];
+    if (staleCdns.length > 0) {
+      console.warn(`  ⚠ Warning: README.md contains stale CDN version(s): ${staleCdns.join(', ')} (expected ${pkgVer})`);
+    }
+    const headerMatch = readme.match(/Qahera UI Kit `v([0-9]+\.[0-9]+\.[0-9]+)`/);
+    if (headerMatch && headerMatch[1] !== pkgVer) {
+      console.warn(`  ⚠ Warning: README.md header version (v${headerMatch[1]}) !== package.json (v${pkgVer})`);
+    }
+  }
+
+  const readmeArPath = path.join(rootDir, 'README.ar.md');
+  if (fs.existsSync(readmeArPath)) {
+    const readmeAr = fs.readFileSync(readmeArPath, 'utf8');
+    const cdnMatchesAr = [...readmeAr.matchAll(/qahera-ui@([0-9]+\.[0-9]+\.[0-9]+)/g)];
+    const staleCdnsAr = [...new Set(cdnMatchesAr.map(m => m[1]).filter(v => v !== pkgVer))];
+    if (staleCdnsAr.length > 0) {
+      console.warn(`  ⚠ Warning: README.ar.md contains stale CDN version(s): ${staleCdnsAr.join(', ')} (expected ${pkgVer})`);
+    }
   }
 
   if (passed) {
-    console.log(`  ✓ Canonical Version in 100% sync: v${pkgVer}`);
+    console.log(`  ✓ Canonical Version in 100% sync across 4 manifests: v${pkgVer}`);
   }
 
   return passed;

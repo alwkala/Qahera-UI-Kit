@@ -1,0 +1,15 @@
+id: approval-inbox
+name: ApprovalInbox
+category: workflow
+purpose: "Human-in-the-loop review queue pairing ApprovalCard items with PillNav filters and InspectorPanel context."
+components:
+  - AppShell
+  - PillNav
+  - ApprovalCard
+  - InspectorPanel
+  - Button
+  - Badge
+ai:
+  what: "Actionable approval queue for reviewing pending decisions."
+  when: "Workflow gates, release sign-offs, and policy reviews."
+  why_not: "Do not use for passive logs (use Timeline)."

@@ -1,0 +1,58 @@
+{
+  "id": "command-palette",
+  "name": "CommandPalette",
+  "component": "CommandPalette",
+  "category": "overlay",
+  "version": "1.0.0",
+  "contract": {
+    "anatomy": [
+      "backdrop",
+      "dialog",
+      "input",
+      "list",
+      "item",
+      "empty",
+      "footer"
+    ],
+    "variants": [],
+    "sizes": [],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled"
+    ],
+    "slots": [],
+    "accessibility": {
+      "role": "dialog",
+      "aria_modal": true,
+      "aria_label": "Command palette",
+      "combobox_role": "combobox",
+      "listbox_role": "listbox",
+      "option_role": "option",
+      "focus_trap": true,
+      "focus_restore": true
+    }
+  },
+  "recipe": {
+    "file": "recipes/command-palette.yaml",
+    "base": {},
+    "variants": {},
+    "sizes": {},
+    "states": {}
+  },
+  "behavior": null,
+  "ai": {
+    "purpose": "Keyboard-first modal command palette for instant search, navigation, and workspace actions with strict focus management.",
+    "whenToUse": [
+      "Power-user workspaces and multi-view studios"
+    ],
+    "avoid": [
+      "Long multi-field forms (use Modal)"
+    ],
+    "related": []
+  },
+  "source": {
+    "file": "contracts/components/command-palette.yaml"
+  }
+}

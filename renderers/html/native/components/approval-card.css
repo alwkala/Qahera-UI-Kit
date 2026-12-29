@@ -1,0 +1,20 @@
+.qhr-approval-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qhr-space-3, 12px);
+  padding: var(--qhr-space-4, 16px);
+  border-radius: var(--qhr-radius-box, 16px);
+  background: var(--qhr-surface-card);
+  color: var(--qhr-text-primary);
+  border: var(--qhr-border-width, 1px) solid var(--qhr-border-subtle);
+  border-inline-start: 4px solid var(--qhr-color-accent-decision, var(--qhr-color-primary));
+}
+.qhr-approval-card__header { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--qhr-space-2, 8px); }
+.qhr-approval-card__title { margin: 0; font-family: var(--qhr-font-heading, 'Alexandria', sans-serif); font-size: 1rem; font-weight: 700; }
+.qhr-approval-card__body { font-size: 0.88rem; color: var(--qhr-text-secondary); line-height: 1.6; }
+.qhr-approval-card__meta { font-size: 0.75rem; color: var(--qhr-text-muted); }
+.qhr-approval-card__actions { display: flex; flex-wrap: wrap; gap: var(--qhr-space-2, 8px); justify-content: flex-end; }
+.qhr-approval-card__approve {
+  background: var(--qhr-color-approval, var(--qhr-color-primary));
+  color: var(--qhr-color-approval-fg, var(--qhr-color-primary-fg));
+}

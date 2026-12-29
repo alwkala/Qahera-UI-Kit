@@ -60,6 +60,25 @@ export * from './Cartouche';
 export * from './Frieze';
 export * from './Seal';
 
+// Flagship Layout, Telemetry & Motion Primitives
+export * from './Hero';
+export * from './Telemetry';
+export * from './Ticker';
+export * from './Watermark';
+
+// Studio Shell Primitives (v1.8.0)
+export * from './AppShell';
+export * from './SidebarNav';
+export * from './InspectorPanel';
+export * from './BentoGrid';
+export * from './PillNav';
+export * from './CommandPalette';
+export * from './StatCard';
+export * from './Gauge';
+export * from './TrendChart';
+export * from './ApprovalCard';
+export * from './RunStages';
+
 // Composite Patterns (Excluding primitive Pagination collision)
 export {
   SearchToolbar,

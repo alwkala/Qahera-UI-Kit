@@ -1,0 +1,15 @@
+component: ApprovalCard
+id: approval-card
+name: ApprovalCard
+bundle: studio
+css: renderers/html/native/components/approval-card.css
+tokens:
+  - --qhr-surface-card
+  - --qhr-color-accent-decision
+  - --qhr-color-approval
+  - --qhr-color-approval-fg
+ai:
+  what: "Actionable approval request card for human-in-the-loop workflows."
+  when: "Approval inboxes, release sign-offs, and agent policy reviews."
+  how: "Pair title, context summary, metadata, and approve/reject action buttons."
+  why_not: "Do not use for passive read-only alerts (use Alert)."

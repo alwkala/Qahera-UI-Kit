@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏛️ قاهرة لتصميم الواجهات `v1.7.0` (Qahera UI Kit)
+# 🏛️ قاهرة لتصميم الواجهات `v1.8.0` (Qahera UI Kit)
 ### نظام التصميم العربي البرمجـي والهندسة المعمارية متعددة المسارات لعصر الذكاء الاصطناعي
 **المعجم البصري المعياري، وسجل المكونات الحي، والأساس متعدد البيئات من تطوير استوديو الوكالة**
 
@@ -78,7 +78,7 @@
 
 > [!IMPORTANT]
 > **المعادلة المعمارية المحورية:**  
-> $$\mathbf{\text{Qahera UI Kit v1.7.0}} = \mathbf{\text{Design System}} + \mathbf{\text{Registry}} + \mathbf{\text{AI Decision Layer}}$$
+> $$\mathbf{\text{Qahera UI Kit v1.8.0}} = \mathbf{\text{Design System}} + \mathbf{\text{Registry}} + \mathbf{\text{AI Decision Layer}}$$
 > 
 > منظومة قاهرة ليست مجرد مكتبة مكونات مكررة؛ بل هي **نظام تصميم موجه للذكاء الاصطناعي (AI-Native)** يدمج لغة تصميمية دقيقة، وسجلاً معمارياً موثقاً، وطبقة اتخاذ قرار واضحة تخبر الوكلاء البرمجيين **ماذا** يستخدمون، **متى** يستخدمونه، و**لماذا يحظر** اختراع خصائص عشوائية خارج المنظومة.
 
@@ -155,7 +155,7 @@ https://alwkala.com/qahera/api/mcp.php
 ## 📊 بطاقة الجودة وصحة المنظومة
 
 ```text
-🏛️ فحص وضمان الجودة المعمارية الصارم (معتمد للإصدار v1.7.0)
+🏛️ فحص وضمان الجودة المعمارية الصارم (معتمد للإصدار v1.8.0)
 ══════════════════════════════════════════════════════════════════════════════════════
   ✓ التحقق من المخططات والمحددات    : 100% بنجاح (49 عقداً · 49 وصفة · 21 نمطاً · 47 أيقونة)
   ✓ فحص الأنواع الصارم TypeScript   : 100% بنجاح (0 أخطاء لكافة ملفات React والقوالب)
@@ -336,7 +336,7 @@ npx qahera-ui add button alert navbar --target=php --dest=./views/qahera
 npx qahera-ui add pattern:dashboard-stat --target=react
 npx qahera-ui add template:admin --target=react
 
-# 5. استعراض قائمة الـ 45 مكوناً و 21 نمطاً و 20 قالباً
+# 5. استعراض قائمة الـ 49 مكوناً و 21 نمطاً و 20 قالباً
 npx qahera-ui list
 
 # 6. توليد كود البدء السريع المعتمد على الـ CDN لأي ثيم فوري
@@ -373,12 +373,12 @@ npx qahera-ui build:ide-data
 
 | حزمة التوزيع | رابط jsDelivr السريع | رابط unpkg المباشر | الوظيفة المعمارية |
 |---|---|---|---|
-| **رموز التصميم (Tokens)** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.6.0/dist/qahera-tokens.min.css` | `https://unpkg.com/qahera-ui@1.6.0/dist/qahera-tokens.min.css` | الرموز الأولية الشاملة (سلم الألوان، الخطوط، المسافات، الظلال). |
-| **سمات أحياء القاهرة (Themes)** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.6.0/dist/qahera-themes.min.css` | `https://unpkg.com/qahera-ui@1.6.0/dist/qahera-themes.min.css` | أطلس السمات الـ 12 المستوحاة من أحياء القاهرة وتراثها (`[data-theme="..."]`). |
-| **المكونات المعمارية (Components)** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.6.0/dist/qahera.min.css` | `https://unpkg.com/qahera-ui@1.6.0/dist/qahera.min.css` | كافة أنماط المكونات الـ 45 الذرية المعيارية بأصناف `qhr-*`. |
+| **رموز التصميم (Tokens)** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-tokens.min.css` | `https://unpkg.com/qahera-ui@1.8.0/dist/qahera-tokens.min.css` | الرموز الأولية الشاملة (سلم الألوان، الخطوط، المسافات، الظلال). |
+| **سمات أحياء القاهرة (Themes)** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-themes.min.css` | `https://unpkg.com/qahera-ui@1.8.0/dist/qahera-themes.min.css` | أطلس السمات الـ 12 المستوحاة من أحياء القاهرة وتراثها (`[data-theme="..."]`). |
+| **المكونات المعمارية (Components)** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera.min.css` | `https://unpkg.com/qahera-ui@1.8.0/dist/qahera.min.css` | كافة أنماط المكونات الـ 45 الذرية المعيارية بأصناف `qhr-*`. |
 
 > [!TIP]
-> **تثبيت الإصدار مقابل التحديث التلقائي:** يُوصى بتثبيت الإصدار `@1.6.0` لضمان الاستقرار التام في الإنتاج، أو استخدام `@latest` لتلقي التحسينات والإصلاحات الطفيفة تلقائياً.
+> **تثبيت الإصدار مقابل التحديث التلقائي:** يُوصى بتثبيت الإصدار `@1.8.0` لضمان الاستقرار التام في الإنتاج، أو استخدام `@latest` لتلقي التحسينات والإصلاحات الطفيفة تلقائياً.
 
 #### كود البداية المتكامل الجاهز للتشغيل المباشر (HTML5 Boilerplate)
 
@@ -398,13 +398,13 @@ npx qahera-ui build:ide-data
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- 1. رموز التصميم ومصفوفة الارتفاعات -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.6.0/dist/qahera-tokens.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-tokens.min.css">
 
   <!-- 2. أطلس أحياء القاهرة المعماري الـ 12 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.6.0/dist/qahera-themes.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-themes.min.css">
 
   <!-- 3. ورقة أنماط المكونات المعمارية الـ 45 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.6.0/dist/qahera.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera.min.css">
 
   <!-- اختياري: مكتبة السلوك التفاعلي Alpine.js للمكونات التفاعلية (Dropdown, Modal, Accordion) -->
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
@@ -412,7 +412,7 @@ npx qahera-ui build:ide-data
 <body style="background-color: var(--qhr-surface-page, #0A0D14); color: var(--qhr-text-primary, #F8FAFC); font-family: var(--qhr-font-body, 'Cairo', sans-serif); padding: 2rem;">
 
   <div class="qhr-card qhr-card--elevated" style="max-width: 640px; margin: 0 auto; padding: 2rem;">
-    <span class="qhr-badge qhr-badge--primary qhr-badge--pill">تضمين فوري v1.6.0</span>
+    <span class="qhr-badge qhr-badge--primary qhr-badge--pill">تضمين فوري v1.8.0</span>
     
     <h1 style="font-family: var(--qhr-font-heading, 'Alexandria', sans-serif); margin-block: 1rem 0.5rem; font-size: 1.75rem;">
       منظومة قاهرة عبر شبكة الـ CDN العالمية

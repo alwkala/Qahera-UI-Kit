@@ -1012,6 +1012,48 @@
       ]
     },
     {
+      "name": "--qhr-color-accent-decision",
+      "description": "### 🎯 `--qhr-color-accent-decision`\n**لون دلالي سياقي · لون سياقي ذكي**\n\n- **Intent:** Semantic UI Role\n- **Invariance Rule:** Maintains system hierarchy\n- **Default (Day):** `#C8F04A`\n\n```css\nbackground-color: var(--qhr-color-accent-decision);\n```\n\n---\n*Qahera UI Kit v1.0 · Sovereign Egyptian Design System by Alwkala*",
+      "references": [
+        {
+          "name": "Qahera Design Tokens Documentation",
+          "url": "https://qahera.alwkala.com/docs/tokens"
+        },
+        {
+          "name": "Cairo Design Studio Customizer",
+          "url": "https://qahera.alwkala.com/studio/"
+        }
+      ],
+      "syntax": "<color>",
+      "values": [
+        {
+          "name": "var(--qhr-color-accent-decision)",
+          "description": "Reference token --qhr-color-accent-decision (#C8F04A)"
+        }
+      ]
+    },
+    {
+      "name": "--qhr-color-accent-decision-fg",
+      "description": "### 🎯 `--qhr-color-accent-decision-fg`\n**لون دلالي سياقي · لون سياقي ذكي**\n\n- **Intent:** Semantic UI Role\n- **Invariance Rule:** Maintains system hierarchy\n- **Default (Day):** `#2A3A05`\n\n```css\nbackground-color: var(--qhr-color-accent-decision-fg);\n```\n\n---\n*Qahera UI Kit v1.0 · Sovereign Egyptian Design System by Alwkala*",
+      "references": [
+        {
+          "name": "Qahera Design Tokens Documentation",
+          "url": "https://qahera.alwkala.com/docs/tokens"
+        },
+        {
+          "name": "Cairo Design Studio Customizer",
+          "url": "https://qahera.alwkala.com/studio/"
+        }
+      ],
+      "syntax": "<color>",
+      "values": [
+        {
+          "name": "var(--qhr-color-accent-decision-fg)",
+          "description": "Reference token --qhr-color-accent-decision-fg (#2A3A05)"
+        }
+      ]
+    },
+    {
       "name": "--qhr-color-accent-fg",
       "description": "### 🎯 `--qhr-color-accent-fg`\n**لون دلالي سياقي · لون سياقي ذكي**\n\n- **Intent:** Semantic UI Role\n- **Invariance Rule:** Maintains system hierarchy\n- **Default (Day):** `#0B130E`\n\n```css\nbackground-color: var(--qhr-color-accent-fg);\n```\n\n---\n*Qahera UI Kit v1.0 · Sovereign Egyptian Design System by Alwkala*",
       "references": [
@@ -1029,6 +1071,27 @@
         {
           "name": "var(--qhr-color-accent-fg)",
           "description": "Reference token --qhr-color-accent-fg (#0B130E)"
+        }
+      ]
+    },
+    {
+      "name": "--qhr-color-accent-text",
+      "description": "### 🎯 `--qhr-color-accent-text`\n**لون دلالي سياقي · لون سياقي ذكي**\n\n- **Intent:** Semantic UI Role\n- **Invariance Rule:** Maintains system hierarchy\n- **Default (Day):** `#A8D93A`\n\n```css\nbackground-color: var(--qhr-color-accent-text);\n```\n\n---\n*Qahera UI Kit v1.0 · Sovereign Egyptian Design System by Alwkala*",
+      "references": [
+        {
+          "name": "Qahera Design Tokens Documentation",
+          "url": "https://qahera.alwkala.com/docs/tokens"
+        },
+        {
+          "name": "Cairo Design Studio Customizer",
+          "url": "https://qahera.alwkala.com/studio/"
+        }
+      ],
+      "syntax": "<color>",
+      "values": [
+        {
+          "name": "var(--qhr-color-accent-text)",
+          "description": "Reference token --qhr-color-accent-text (#A8D93A)"
         }
       ]
     },
@@ -1260,6 +1323,48 @@
         {
           "name": "var(--qhr-color-amber-950)",
           "description": "Reference token --qhr-color-amber-950 (#451a03)"
+        }
+      ]
+    },
+    {
+      "name": "--qhr-color-approval",
+      "description": "### 🎯 `--qhr-color-approval`\n**لون دلالي سياقي · لون سياقي ذكي**\n\n- **Intent:** Semantic UI Role\n- **Invariance Rule:** Maintains system hierarchy\n- **Default (Day):** `#177245`\n\n```css\nbackground-color: var(--qhr-color-approval);\n```\n\n---\n*Qahera UI Kit v1.0 · Sovereign Egyptian Design System by Alwkala*",
+      "references": [
+        {
+          "name": "Qahera Design Tokens Documentation",
+          "url": "https://qahera.alwkala.com/docs/tokens"
+        },
+        {
+          "name": "Cairo Design Studio Customizer",
+          "url": "https://qahera.alwkala.com/studio/"
+        }
+      ],
+      "syntax": "<color>",
+      "values": [
+        {
+          "name": "var(--qhr-color-approval)",
+          "description": "Reference token --qhr-color-approval (#177245)"
+        }
+      ]
+    },
+    {
+      "name": "--qhr-color-approval-fg",
+      "description": "### 🎯 `--qhr-color-approval-fg`\n**لون دلالي سياقي · لون سياقي ذكي**\n\n- **Intent:** Semantic UI Role\n- **Invariance Rule:** Maintains system hierarchy\n- **Default (Day):** `#FFFFFF`\n\n```css\nbackground-color: var(--qhr-color-approval-fg);\n```\n\n---\n*Qahera UI Kit v1.0 · Sovereign Egyptian Design System by Alwkala*",
+      "references": [
+        {
+          "name": "Qahera Design Tokens Documentation",
+          "url": "https://qahera.alwkala.com/docs/tokens"
+        },
+        {
+          "name": "Cairo Design Studio Customizer",
+          "url": "https://qahera.alwkala.com/studio/"
+        }
+      ],
+      "syntax": "<color>",
+      "values": [
+        {
+          "name": "var(--qhr-color-approval-fg)",
+          "description": "Reference token --qhr-color-approval-fg (#FFFFFF)"
         }
       ]
     },

@@ -1,14 +1,14 @@
 {
-  "compiler": "1.7.0",
+  "compiler": "1.8.0",
   "status": "success",
-  "timestamp": "2026-10-10T00:59:25.913Z",
-  "durationMs": 296,
-  "sourceHash": "8cfcabd3bfd37a572417ba99ae1cf2da73ef4a4c0a4df4fc66c8e8ef22e363b0",
+  "timestamp": "2026-12-29T00:37:26.363Z",
+  "durationMs": 351,
+  "sourceHash": "48fe58f02b3f4296a9a7daca59bb32138eaa42a97f0384395766dd7d33316d1e",
   "counts": {
-    "contracts": 49,
-    "recipes": 49,
+    "contracts": 60,
+    "recipes": 60,
     "icons": 47,
-    "generated": 49,
+    "generated": 60,
     "errors": 0,
     "warnings": 0,
     "info": 0

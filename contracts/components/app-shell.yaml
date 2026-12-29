@@ -1,0 +1,36 @@
+id: app-shell
+name: AppShell
+component: AppShell
+category: containers
+purpose: >
+  Multi-pane application shell coordinating sidebar navigation, main workspace canvas, topbar, and optional collapsible inspector panel with full RTL/LTR logical grid parity.
+
+anatomy:
+  - root
+  - sidebar
+  - header
+  - main
+  - inspector
+
+props:
+  collapsed:
+    type: boolean
+    default: false
+  hasInspector:
+    type: boolean
+    default: true
+
+ai:
+  purpose: "Primary layout skeleton for dashboards, studios, and operational workspaces"
+  whenToUse:
+    - "Multi-pane SaaS applications and internal tool shells"
+  avoid:
+    - "Simple marketing landing pages or single-column editorial articles"
+
+accessibility:
+  role: "application"
+  landmarks:
+    - "header (banner)"
+    - "nav (navigation)"
+    - "main (main)"
+    - "aside (complementary)"

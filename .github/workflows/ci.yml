@@ -50,3 +50,9 @@ jobs:
 
       - name: Run full 4-stage Quality & Invariant CI audit suite
         run: node bin/qahera.js test
+
+      - name: Lint canonical renderers (VISUAL, RTL, FONT)
+        run: node bin/qahera.js lint --scope=renderers --rules=VISUAL-001,RTL-001,FONT-001
+
+      - name: Run zero-dependency node:test unit suite
+        run: npm run test:unit

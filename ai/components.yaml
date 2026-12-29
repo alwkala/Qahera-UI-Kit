@@ -29,7 +29,7 @@ components:
     purpose: "Displays a floating action button that monitors scroll depth and smoothly scrolls the viewport back to the top of the page."
     interactive: true
     behavior: behavior/back-to-top.js
-    contract: contracts/components/BackToTop.yaml
+    contract: contracts/components/back-to-top.yaml
     recipe: recipes/back-to-top.yaml
   - name: Badge
     canonical: Badge
@@ -65,7 +65,7 @@ components:
     purpose: "Renders a lightweight atmospheric particle simulation of metallic golden embers on an HTML canvas, active in dark theme with zero CPU overhead when inactive."
     interactive: true
     behavior: behavior/canvas-sparks.js
-    contract: contracts/components/CanvasSparks.yaml
+    contract: contracts/components/canvas-sparks.yaml
     recipe: recipes/canvas-sparks.yaml
   - name: Card
     canonical: Card
@@ -129,7 +129,7 @@ components:
     category: forms
     purpose: "Interactive drag-and-drop zone with file picker, validation status, and upload progression indicators."
     interactive: false
-    contract: contracts/components/FileUpload.yaml
+    contract: contracts/components/file-upload.yaml
     recipe: recipes/file-upload.yaml
   - name: Input
     canonical: Input
@@ -180,7 +180,7 @@ components:
     category: navigation
     purpose: "Structured multi-page navigation and record boundary control with numeric links and page size picker."
     interactive: false
-    contract: contracts/components/Pagination.yaml
+    contract: contracts/components/pagination.yaml
     recipe: recipes/pagination.yaml
   - name: Preloader
     canonical: Preloader
@@ -329,3 +329,123 @@ components:
     interactive: false
     contract: contracts/components/seal.yaml
     recipe: recipes/seal.yaml
+
+  # Flagship Layout, Telemetry & Motion Components
+  - name: Hero
+    canonical: Hero
+    category: containers
+    purpose: "Flagship architectural hero banner pairing bold brand typography with feathered background artwork, cinematic scrims, and responsive stacking."
+    interactive: false
+    contract: contracts/components/hero.yaml
+    recipe: recipes/hero.yaml
+  - name: Telemetry
+    canonical: Telemetry
+    category: data-display
+    purpose: "Prominent statistical proof decks and trust pillars linking numerical metrics to bilingual labels."
+    interactive: false
+    contract: contracts/components/telemetry.yaml
+    recipe: recipes/telemetry.yaml
+  - name: Ticker
+    canonical: Ticker
+    category: navigation
+    purpose: "Continuous marquee ticker strip for announcements, brand mottos, or live market metrics."
+    interactive: false
+    contract: contracts/components/ticker.yaml
+    recipe: recipes/ticker.yaml
+  - name: Watermark
+    canonical: Watermark
+    category: media
+    purpose: "Atmospheric background vector insignia with subtle opacity and optional ambient rotation."
+    interactive: false
+    contract: contracts/components/watermark.yaml
+    recipe: recipes/watermark.yaml
+
+  # Studio Shell Components (v1.8.0 — dist/qahera-studio.css)
+  - name: AppShell
+    canonical: AppShell
+    category: containers
+    purpose: "Multi-pane workspace shell with sidebar, header, main canvas, and optional inspector."
+    interactive: false
+    bundle: studio
+    contract: contracts/components/app-shell.yaml
+    recipe: recipes/app-shell.yaml
+  - name: SidebarNav
+    canonical: SidebarNav
+    category: navigation
+    purpose: "Grouped vertical navigation rail with aria-current active state."
+    interactive: false
+    bundle: studio
+    contract: contracts/components/sidebar-nav.yaml
+    recipe: recipes/sidebar-nav.yaml
+  - name: InspectorPanel
+    canonical: InspectorPanel
+    category: containers
+    purpose: "Contextual detail and property inspector pane."
+    interactive: false
+    bundle: studio
+    contract: contracts/components/inspector-panel.yaml
+    recipe: recipes/inspector-panel.yaml
+  - name: BentoGrid
+    canonical: BentoGrid
+    category: containers
+    purpose: "Responsive 12-column asymmetric bento dashboard grid."
+    interactive: false
+    bundle: studio
+    contract: contracts/components/bento-grid.yaml
+    recipe: recipes/bento-grid.yaml
+  - name: PillNav
+    canonical: PillNav
+    category: navigation
+    purpose: "Compact horizontal pill view switcher."
+    interactive: false
+    bundle: studio
+    contract: contracts/components/pill-nav.yaml
+    recipe: recipes/pill-nav.yaml
+  - name: CommandPalette
+    canonical: CommandPalette
+    category: overlay
+    purpose: "Keyboard-first command palette with Mod+K open, arrow navigation, Enter confirm, Escape dismiss, and focus restoration."
+    interactive: true
+    bundle: studio
+    contract: contracts/components/command-palette.yaml
+    recipe: recipes/command-palette.yaml
+  - name: StatCard
+    canonical: StatCard
+    category: data-display
+    purpose: "KPI metric card using separate `layout` (default/hero/mini) and `surface` (default/dark) props."
+    interactive: false
+    bundle: studio
+    contract: contracts/components/stat-card.yaml
+    recipe: recipes/stat-card.yaml
+  - name: Gauge
+    canonical: Gauge
+    category: data-display
+    purpose: "Accessible bounded meter (role='meter') with ARIA range attributes and text alternative."
+    interactive: false
+    bundle: studio
+    contract: contracts/components/gauge.yaml
+    recipe: recipes/gauge.yaml
+  - name: TrendChart
+    canonical: TrendChart
+    category: data-display
+    purpose: "Trend visualization figure with mandatory text summary and companion data table."
+    interactive: false
+    bundle: studio
+    contract: contracts/components/trend-chart.yaml
+    recipe: recipes/trend-chart.yaml
+  - name: ApprovalCard
+    canonical: ApprovalCard
+    category: feedback
+    purpose: "Human-in-the-loop approval decision card wired to decision/approval tokens."
+    interactive: false
+    bundle: studio
+    contract: contracts/components/approval-card.yaml
+    recipe: recipes/approval-card.yaml
+  - name: RunStages
+    canonical: RunStages
+    category: data-display
+    purpose: "Ordered execution stage tracker with ARIA progressbar semantics and text statuses."
+    interactive: false
+    bundle: studio
+    contract: contracts/components/run-stages.yaml
+    recipe: recipes/run-stages.yaml

@@ -1,11 +1,11 @@
 {
   "schema": "qahera.component-manifest/v1",
-  "compiler": "1.7.0",
-  "sourceHash": "8cfcabd3bfd37a572417ba99ae1cf2da73ef4a4c0a4df4fc66c8e8ef22e363b0",
+  "compiler": "1.8.0",
+  "sourceHash": "48fe58f02b3f4296a9a7daca59bb32138eaa42a97f0384395766dd7d33316d1e",
   "counts": {
-    "components": 49,
-    "recipes": 49,
-    "patterns": 21
+    "components": 60,
+    "recipes": 60,
+    "patterns": 24
   },
   "components": [
     {
@@ -27,6 +27,24 @@
       "behavior": null
     },
     {
+      "id": "app-shell",
+      "name": "AppShell",
+      "component": "AppShell",
+      "category": "containers",
+      "contract": "contracts/components/app-shell.yaml",
+      "recipe": "recipes/app-shell.yaml",
+      "behavior": null
+    },
+    {
+      "id": "approval-card",
+      "name": "ApprovalCard",
+      "component": "ApprovalCard",
+      "category": "feedback",
+      "contract": "contracts/components/approval-card.yaml",
+      "recipe": "recipes/approval-card.yaml",
+      "behavior": null
+    },
+    {
       "id": "avatar",
       "name": "Avatar",
       "component": "Avatar",
@@ -40,7 +58,7 @@
       "name": "BackToTop",
       "component": "BackToTop",
       "category": "navigation",
-      "contract": "contracts/components/BackToTop.yaml",
+      "contract": "contracts/components/back-to-top.yaml",
       "recipe": "recipes/back-to-top.yaml",
       "behavior": "behavior/back-to-top.js"
     },
@@ -51,6 +69,15 @@
       "category": "feedback",
       "contract": "contracts/components/Badge.yaml",
       "recipe": "recipes/badge.yaml",
+      "behavior": null
+    },
+    {
+      "id": "bento-grid",
+      "name": "BentoGrid",
+      "component": "BentoGrid",
+      "category": "containers",
+      "contract": "contracts/components/bento-grid.yaml",
+      "recipe": "recipes/bento-grid.yaml",
       "behavior": null
     },
     {
@@ -85,7 +112,7 @@
       "name": "CanvasSparks",
       "component": "CanvasSparks",
       "category": "feedback",
-      "contract": "contracts/components/CanvasSparks.yaml",
+      "contract": "contracts/components/canvas-sparks.yaml",
       "recipe": "recipes/canvas-sparks.yaml",
       "behavior": "behavior/canvas-sparks.js"
     },
@@ -135,6 +162,15 @@
       "behavior": null
     },
     {
+      "id": "command-palette",
+      "name": "CommandPalette",
+      "component": "CommandPalette",
+      "category": "overlay",
+      "contract": "contracts/components/command-palette.yaml",
+      "recipe": "recipes/command-palette.yaml",
+      "behavior": null
+    },
+    {
       "id": "divider",
       "name": "Divider",
       "component": "Divider",
@@ -175,7 +211,7 @@
       "name": "FileUpload",
       "component": "FileUpload",
       "category": "forms",
-      "contract": "contracts/components/FileUpload.yaml",
+      "contract": "contracts/components/file-upload.yaml",
       "recipe": "recipes/file-upload.yaml",
       "behavior": null
     },
@@ -186,6 +222,15 @@
       "category": "data-display",
       "contract": "contracts/components/frieze.yaml",
       "recipe": "recipes/frieze.yaml",
+      "behavior": null
+    },
+    {
+      "id": "gauge",
+      "name": "Gauge",
+      "component": "Gauge",
+      "category": "data-display",
+      "contract": "contracts/components/gauge.yaml",
+      "recipe": "recipes/gauge.yaml",
       "behavior": null
     },
     {
@@ -204,6 +249,15 @@
       "category": "forms",
       "contract": "contracts/components/Input.yaml",
       "recipe": "recipes/input.yaml",
+      "behavior": null
+    },
+    {
+      "id": "inspector-panel",
+      "name": "InspectorPanel",
+      "component": "InspectorPanel",
+      "category": "containers",
+      "contract": "contracts/components/inspector-panel.yaml",
+      "recipe": "recipes/inspector-panel.yaml",
       "behavior": null
     },
     {
@@ -256,8 +310,17 @@
       "name": "Pagination",
       "component": "Pagination",
       "category": "navigation",
-      "contract": "contracts/components/Pagination.yaml",
-      "recipe": "recipes/Pagination.yaml",
+      "contract": "contracts/components/pagination.yaml",
+      "recipe": "recipes/pagination.yaml",
+      "behavior": null
+    },
+    {
+      "id": "pill-nav",
+      "name": "PillNav",
+      "component": "PillNav",
+      "category": "navigation",
+      "contract": "contracts/components/pill-nav.yaml",
+      "recipe": "recipes/pill-nav.yaml",
       "behavior": null
     },
     {
@@ -306,6 +369,15 @@
       "behavior": null
     },
     {
+      "id": "run-stages",
+      "name": "RunStages",
+      "component": "RunStages",
+      "category": "data-display",
+      "contract": "contracts/components/run-stages.yaml",
+      "recipe": "recipes/run-stages.yaml",
+      "behavior": null
+    },
+    {
       "id": "seal",
       "name": "Seal",
       "component": "Seal",
@@ -324,6 +396,15 @@
       "behavior": "behavior/select.js"
     },
     {
+      "id": "sidebar-nav",
+      "name": "SidebarNav",
+      "component": "SidebarNav",
+      "category": "navigation",
+      "contract": "contracts/components/sidebar-nav.yaml",
+      "recipe": "recipes/sidebar-nav.yaml",
+      "behavior": null
+    },
+    {
       "id": "skeleton",
       "name": "Skeleton",
       "component": "Skeleton",
@@ -339,6 +420,15 @@
       "category": "feedback",
       "contract": "contracts/components/Spinner.yaml",
       "recipe": "recipes/spinner.yaml",
+      "behavior": null
+    },
+    {
+      "id": "stat-card",
+      "name": "StatCard",
+      "component": "StatCard",
+      "category": "data-display",
+      "contract": "contracts/components/stat-card.yaml",
+      "recipe": "recipes/stat-card.yaml",
       "behavior": null
     },
     {
@@ -438,6 +528,15 @@
       "category": "navigation",
       "contract": "contracts/components/Treeview.yaml",
       "recipe": "recipes/treeview.yaml",
+      "behavior": null
+    },
+    {
+      "id": "trend-chart",
+      "name": "TrendChart",
+      "component": "TrendChart",
+      "category": "data-display",
+      "contract": "contracts/components/trend-chart.yaml",
+      "recipe": "recipes/trend-chart.yaml",
       "behavior": null
     },
     {

@@ -1,0 +1,46 @@
+id: command-palette
+name: CommandPalette
+component: CommandPalette
+category: overlay
+purpose: >
+  Keyboard-first modal command palette for instant search, navigation, and workspace actions with strict focus management.
+
+anatomy:
+  - backdrop
+  - dialog
+  - input
+  - list
+  - item
+  - empty
+  - footer
+
+states:
+  - default
+  - hover
+  - focus
+  - disabled
+
+keyboard:
+  open: "Mod+K (Cmd+K on macOS, Ctrl+K on Windows/Linux)"
+  navigate_next: "ArrowDown"
+  navigate_prev: "ArrowUp"
+  confirm: "Enter"
+  dismiss: "Escape"
+  focus_restore: "On close (Escape, backdrop click, or action confirm), focus MUST return to the element that triggered the palette."
+
+ai:
+  purpose: "Fast keyboard-driven command and navigation launcher"
+  whenToUse:
+    - "Power-user workspaces and multi-view studios"
+  avoid:
+    - "Long multi-field forms (use Modal)"
+
+accessibility:
+  role: "dialog"
+  aria_modal: true
+  aria_label: "Command palette"
+  combobox_role: "combobox"
+  listbox_role: "listbox"
+  option_role: "option"
+  focus_trap: true
+  focus_restore: true

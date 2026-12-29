@@ -1,8 +1,8 @@
 {
   "schema": "qahera.recipe-manifest/v1",
-  "compiler": "1.7.0",
-  "sourceHash": "8cfcabd3bfd37a572417ba99ae1cf2da73ef4a4c0a4df4fc66c8e8ef22e363b0",
-  "recipeCount": 49,
+  "compiler": "1.8.0",
+  "sourceHash": "48fe58f02b3f4296a9a7daca59bb32138eaa42a97f0384395766dd7d33316d1e",
+  "recipeCount": 60,
   "recipes": {
     "Accordion": {
       "id": "accordion",
@@ -117,6 +117,44 @@
         "avoid": [
           "Temporary floating notifications that auto-dismiss (use Toast)",
           "Blocking confirmations that interrupt navigation (use Modal)"
+        ],
+        "related": []
+      }
+    },
+    "AppShell": {
+      "id": "app-shell",
+      "component": "AppShell",
+      "category": "containers",
+      "base": {},
+      "variants": {},
+      "sizes": {},
+      "states": {},
+      "ai": {
+        "purpose": "Multi-pane application shell coordinating sidebar navigation, main workspace canvas, topbar, and optional collapsible inspector panel with full RTL/LTR logical grid parity.",
+        "whenToUse": [
+          "Multi-pane SaaS applications and internal tool shells"
+        ],
+        "avoid": [
+          "Simple marketing landing pages or single-column editorial articles"
+        ],
+        "related": []
+      }
+    },
+    "ApprovalCard": {
+      "id": "approval-card",
+      "component": "ApprovalCard",
+      "category": "feedback",
+      "base": {},
+      "variants": {},
+      "sizes": {},
+      "states": {},
+      "ai": {
+        "purpose": "Human-in-the-loop decision card highlighting pending actions, context metadata, and approve/reject controls wired to decision/approval semantic tokens.",
+        "whenToUse": [
+          "Approval queues, release gates, and policy exception reviews"
+        ],
+        "avoid": [
+          "Passive read-only notifications (use Alert)"
         ],
         "related": []
       }
@@ -343,6 +381,25 @@
           "dashboard-stat",
           "data-table-toolbar"
         ]
+      }
+    },
+    "BentoGrid": {
+      "id": "bento-grid",
+      "component": "BentoGrid",
+      "category": "containers",
+      "base": {},
+      "variants": {},
+      "sizes": {},
+      "states": {},
+      "ai": {
+        "purpose": "Asymmetric responsive bento dashboard grid with token-driven gaps and column spans for balanced KPI and widget composition.",
+        "whenToUse": [
+          "Dashboard overviews mixing hero StatCards, TrendCharts, Gauges, and ApprovalCards"
+        ],
+        "avoid": [
+          "Dense tabular data (use Table)"
+        ],
+        "related": []
       }
     },
     "Breadcrumb": {
@@ -971,6 +1028,25 @@
         "related": []
       }
     },
+    "CommandPalette": {
+      "id": "command-palette",
+      "component": "CommandPalette",
+      "category": "overlay",
+      "base": {},
+      "variants": {},
+      "sizes": {},
+      "states": {},
+      "ai": {
+        "purpose": "Keyboard-first modal command palette for instant search, navigation, and workspace actions with strict focus management.",
+        "whenToUse": [
+          "Power-user workspaces and multi-view studios"
+        ],
+        "avoid": [
+          "Long multi-field forms (use Modal)"
+        ],
+        "related": []
+      }
+    },
     "Divider": {
       "id": "divider",
       "component": "Divider",
@@ -1325,6 +1401,25 @@
         "related": []
       }
     },
+    "Gauge": {
+      "id": "gauge",
+      "component": "Gauge",
+      "category": "data-display",
+      "base": {},
+      "variants": {},
+      "sizes": {},
+      "states": {},
+      "ai": {
+        "purpose": "Compact radial or linear gauge visualizing a bounded scalar reading with explicit meter semantics and text alternative.",
+        "whenToUse": [
+          "Quota usage, health score, or readiness index"
+        ],
+        "avoid": [
+          "Time-series history (use TrendChart)"
+        ],
+        "related": []
+      }
+    },
     "Hero": {
       "id": "hero",
       "component": "Hero",
@@ -1433,6 +1528,25 @@
           "data-table-toolbar",
           "form-actions"
         ]
+      }
+    },
+    "InspectorPanel": {
+      "id": "inspector-panel",
+      "component": "InspectorPanel",
+      "category": "containers",
+      "base": {},
+      "variants": {},
+      "sizes": {},
+      "states": {},
+      "ai": {
+        "purpose": "Contextual side inspector for item details, run logs, properties, and approval decisions paired with AppShell.",
+        "whenToUse": [
+          "Showing details of a selected row, run, or approval card without losing main context"
+        ],
+        "avoid": [
+          "Critical blocking confirmations (use Modal)"
+        ],
+        "related": []
       }
     },
     "Kbd": {
@@ -1912,6 +2026,25 @@
         "related": []
       }
     },
+    "PillNav": {
+      "id": "pill-nav",
+      "component": "PillNav",
+      "category": "navigation",
+      "base": {},
+      "variants": {},
+      "sizes": {},
+      "states": {},
+      "ai": {
+        "purpose": "Compact horizontal pill navigation bar for switching workspace views, filters, or dashboard tabs.",
+        "whenToUse": [
+          "Switching between 3-6 sibling views inside a workspace header"
+        ],
+        "avoid": [
+          "Deep hierarchical navigation trees (use Treeview or SidebarNav)"
+        ],
+        "related": []
+      }
+    },
     "Preloader": {
       "id": "preloader",
       "component": "Preloader",
@@ -2234,6 +2367,25 @@
         "related": []
       }
     },
+    "RunStages": {
+      "id": "run-stages",
+      "component": "RunStages",
+      "category": "data-display",
+      "base": {},
+      "variants": {},
+      "sizes": {},
+      "states": {},
+      "ai": {
+        "purpose": "Pipeline/execution stage tracker exposing overall progress via ARIA progressbar semantics and per-stage textual status.",
+        "whenToUse": [
+          "Build pipelines, deployment stages, and multi-step agent runs"
+        ],
+        "avoid": [
+          "Multi-page user input forms (use Stepper)"
+        ],
+        "related": []
+      }
+    },
     "Seal": {
       "id": "seal",
       "component": "Seal",
@@ -2388,6 +2540,25 @@
         ]
       }
     },
+    "SidebarNav": {
+      "id": "sidebar-nav",
+      "component": "SidebarNav",
+      "category": "navigation",
+      "base": {},
+      "variants": {},
+      "sizes": {},
+      "states": {},
+      "ai": {
+        "purpose": "Vertical workspace navigation rail supporting grouped sections, active route indicators, badges, and logical inline-start borders.",
+        "whenToUse": [
+          "Primary workspace navigation inside AppShell"
+        ],
+        "avoid": [
+          "Top horizontal navbars with few links (use PillNav or Navbar)"
+        ],
+        "related": []
+      }
+    },
     "Skeleton": {
       "id": "skeleton",
       "component": "Skeleton",
@@ -2500,6 +2671,25 @@
         "avoid": [
           "Full-screen application bootup transitions (use Preloader)",
           "Known percentage completion processes (use Progress)"
+        ],
+        "related": []
+      }
+    },
+    "StatCard": {
+      "id": "stat-card",
+      "component": "StatCard",
+      "category": "data-display",
+      "base": {},
+      "variants": {},
+      "sizes": {},
+      "states": {},
+      "ai": {
+        "purpose": "Metric summary card for Studio Shell dashboards. Keeps `variant` strictly within the controlled vocabulary and separates visual presentation into `layout` and `surface`.",
+        "whenToUse": [
+          "BentoGrid dashboard metrics and summary decks"
+        ],
+        "avoid": [
+          "Long narrative articles (use Card)"
         ],
         "related": []
       }
@@ -3114,6 +3304,25 @@
         ],
         "avoid": [
           "Flat single-level lists (use Nav or List)"
+        ],
+        "related": []
+      }
+    },
+    "TrendChart": {
+      "id": "trend-chart",
+      "component": "TrendChart",
+      "category": "data-display",
+      "base": {},
+      "variants": {},
+      "sizes": {},
+      "states": {},
+      "ai": {
+        "purpose": "Lightweight semantic sparkline/trend container pairing a visual trend SVG with a mandatory accessible text summary and companion data table.",
+        "whenToUse": [
+          "Metric history inside StatCard or BentoGrid cells"
+        ],
+        "avoid": [
+          "Multi-axis interactive BI exploration without dedicated charting"
         ],
         "related": []
       }

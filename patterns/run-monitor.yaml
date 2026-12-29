@@ -1,0 +1,15 @@
+id: run-monitor
+name: RunMonitor
+category: monitoring
+purpose: "Live or historical pipeline execution view combining RunStages, Gauge, TrendChart, and InspectorPanel."
+components:
+  - AppShell
+  - RunStages
+  - Gauge
+  - TrendChart
+  - InspectorPanel
+  - Badge
+ai:
+  what: "Accessible run & pipeline monitoring workspace."
+  when: "Tracking CI/CD builds, batch jobs, and multi-stage agent runs."
+  why_not: "Do not use for user onboarding forms (use Stepper)."

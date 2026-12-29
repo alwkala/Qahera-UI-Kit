@@ -1,0 +1,53 @@
+{
+  "id": "run-stages",
+  "name": "RunStages",
+  "component": "RunStages",
+  "category": "data-display",
+  "version": "1.0.0",
+  "contract": {
+    "anatomy": [
+      "root",
+      "progress",
+      "list",
+      "stage",
+      "label",
+      "status"
+    ],
+    "variants": [],
+    "sizes": [],
+    "states": [],
+    "slots": [],
+    "accessibility": {
+      "role": "progressbar",
+      "required_attributes": [
+        "aria-valuenow",
+        "aria-valuemin",
+        "aria-valuemax",
+        "aria-valuetext"
+      ],
+      "text_alternative": "Every stage MUST expose a text status label (completed, running, pending, failed) independent of color.",
+      "companion_data": "Stage list rendered as an ordered list (<ol>) preserving execution sequence for screen readers."
+    }
+  },
+  "recipe": {
+    "file": "recipes/run-stages.yaml",
+    "base": {},
+    "variants": {},
+    "sizes": {},
+    "states": {}
+  },
+  "behavior": null,
+  "ai": {
+    "purpose": "Pipeline/execution stage tracker exposing overall progress via ARIA progressbar semantics and per-stage textual status.",
+    "whenToUse": [
+      "Build pipelines, deployment stages, and multi-step agent runs"
+    ],
+    "avoid": [
+      "Multi-page user input forms (use Stepper)"
+    ],
+    "related": []
+  },
+  "source": {
+    "file": "contracts/components/run-stages.yaml"
+  }
+}

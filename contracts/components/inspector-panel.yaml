@@ -1,0 +1,24 @@
+id: inspector-panel
+name: InspectorPanel
+component: InspectorPanel
+category: containers
+purpose: >
+  Contextual side inspector for item details, run logs, properties, and approval decisions paired with AppShell.
+
+anatomy:
+  - root
+  - header
+  - title
+  - body
+  - footer
+
+ai:
+  purpose: "Contextual detail and property inspector pane"
+  whenToUse:
+    - "Showing details of a selected row, run, or approval card without losing main context"
+  avoid:
+    - "Critical blocking confirmations (use Modal)"
+
+accessibility:
+  role: "complementary"
+  aria_label: "Inspector panel"

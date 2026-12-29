@@ -116,3 +116,13 @@ archetypes:
     radius: { box: "16px", field: "10px", selector: "9999px" }
     border_width: "1px"
     shadow: "0 8px 32px rgba(6, 182, 212, 0.2)"
+  - id: manial
+    name: "المنيل"
+    name_en: "Manial"
+    cultural_vector: "Roda Island Palace Gardens × Manial Palace Museum × Botanical Nile Light"
+    design_movement: "Soft Botanical Modern & Lavender Palace Light"
+    palette_night: { bg: "#17141F", surface: "#211C2E", primary: "#8B7CF0", accent: "#C8F04A" }
+    palette_day: { bg: "#ECEAF2", surface: "#FFFFFF", primary: "#6D5BD0", accent: "#5C7A12" }
+    radius: { box: "26px", field: "16px", selector: "9999px" }
+    border_width: "1px"
+    shadow: "0 10px 34px rgba(60, 48, 110, 0.09)"

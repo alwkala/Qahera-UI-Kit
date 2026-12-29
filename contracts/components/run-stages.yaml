@@ -1,0 +1,43 @@
+id: run-stages
+name: RunStages
+component: RunStages
+category: data-display
+purpose: >
+  Pipeline/execution stage tracker exposing overall progress via ARIA progressbar semantics and per-stage textual status.
+
+anatomy:
+  - root
+  - progress
+  - list
+  - stage
+  - label
+  - status
+
+props:
+  current:
+    type: number
+    default: 0
+  total:
+    type: number
+    required: true
+  tone:
+    type: enum
+    values: [neutral, info, success, warning, danger]
+    default: info
+
+ai:
+  purpose: "Live or static execution stage tracker for CI runs and agent workflows"
+  whenToUse:
+    - "Build pipelines, deployment stages, and multi-step agent runs"
+  avoid:
+    - "Multi-page user input forms (use Stepper)"
+
+accessibility:
+  role: "progressbar"
+  required_attributes:
+    - "aria-valuenow"
+    - "aria-valuemin"
+    - "aria-valuemax"
+    - "aria-valuetext"
+  text_alternative: "Every stage MUST expose a text status label (completed, running, pending, failed) independent of color."
+  companion_data: "Stage list rendered as an ordered list (<ol>) preserving execution sequence for screen readers."

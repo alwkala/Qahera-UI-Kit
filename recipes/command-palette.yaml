@@ -1,0 +1,16 @@
+component: CommandPalette
+id: command-palette
+name: CommandPalette
+bundle: studio
+css: renderers/html/native/components/command-palette.css
+tokens:
+  - --qhr-surface-elevated
+  - --qhr-border-strong
+  - --qhr-color-primary
+  - --qhr-color-primary-fg
+  - --qhr-radius-box
+ai:
+  what: "Keyboard-first command palette with full open/navigate/confirm/escape/focus-restore contract."
+  when: "Quick search, navigation, and action execution in studios and dashboards."
+  how: "Open with Mod+K, move with ArrowUp/ArrowDown, confirm with Enter, dismiss with Escape, restore focus to trigger."
+  why_not: "Do not use for multi-field data entry forms (use Modal)."

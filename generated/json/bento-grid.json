@@ -1,0 +1,42 @@
+{
+  "id": "bento-grid",
+  "name": "BentoGrid",
+  "component": "BentoGrid",
+  "category": "containers",
+  "version": "1.0.0",
+  "contract": {
+    "anatomy": [
+      "root",
+      "cell"
+    ],
+    "variants": [],
+    "sizes": [],
+    "states": [],
+    "slots": [],
+    "accessibility": {
+      "role": "region",
+      "aria_label": "Dashboard grid"
+    }
+  },
+  "recipe": {
+    "file": "recipes/bento-grid.yaml",
+    "base": {},
+    "variants": {},
+    "sizes": {},
+    "states": {}
+  },
+  "behavior": null,
+  "ai": {
+    "purpose": "Asymmetric responsive bento dashboard grid with token-driven gaps and column spans for balanced KPI and widget composition.",
+    "whenToUse": [
+      "Dashboard overviews mixing hero StatCards, TrendCharts, Gauges, and ApprovalCards"
+    ],
+    "avoid": [
+      "Dense tabular data (use Table)"
+    ],
+    "related": []
+  },
+  "source": {
+    "file": "contracts/components/bento-grid.yaml"
+  }
+}

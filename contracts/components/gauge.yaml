@@ -1,0 +1,47 @@
+id: gauge
+name: Gauge
+component: Gauge
+category: data-display
+purpose: >
+  Compact radial or linear gauge visualizing a bounded scalar reading with explicit meter semantics and text alternative.
+
+anatomy:
+  - root
+  - track
+  - fill
+  - value
+  - label
+  - sr_summary
+
+props:
+  value:
+    type: number
+    required: true
+  min:
+    type: number
+    default: 0
+  max:
+    type: number
+    default: 100
+  tone:
+    type: enum
+    values: [neutral, info, success, warning, danger]
+    default: info
+
+ai:
+  purpose: "Bounded score or capacity meter with accessible text alternative"
+  whenToUse:
+    - "Quota usage, health score, or readiness index"
+  avoid:
+    - "Time-series history (use TrendChart)"
+
+accessibility:
+  role: "meter"
+  required_attributes:
+    - "aria-valuenow"
+    - "aria-valuemin"
+    - "aria-valuemax"
+    - "aria-valuetext"
+    - "aria-label"
+  text_alternative: "Numeric value and unit MUST be rendered as readable text alongside any visual arc/bar."
+  companion_data: "Provide a concise accessible summary (label + value + min/max range) in DOM text or sr-only span."

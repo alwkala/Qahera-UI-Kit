@@ -1,0 +1,47 @@
+{
+  "id": "approval-card",
+  "name": "ApprovalCard",
+  "component": "ApprovalCard",
+  "category": "feedback",
+  "version": "1.0.0",
+  "contract": {
+    "anatomy": [
+      "root",
+      "header",
+      "title",
+      "badge",
+      "body",
+      "meta",
+      "actions"
+    ],
+    "variants": [],
+    "sizes": [],
+    "states": [],
+    "slots": [],
+    "accessibility": {
+      "role": "article",
+      "aria_label": "Approval request"
+    }
+  },
+  "recipe": {
+    "file": "recipes/approval-card.yaml",
+    "base": {},
+    "variants": {},
+    "sizes": {},
+    "states": {}
+  },
+  "behavior": null,
+  "ai": {
+    "purpose": "Human-in-the-loop decision card highlighting pending actions, context metadata, and approve/reject controls wired to decision/approval semantic tokens.",
+    "whenToUse": [
+      "Approval queues, release gates, and policy exception reviews"
+    ],
+    "avoid": [
+      "Passive read-only notifications (use Alert)"
+    ],
+    "related": []
+  },
+  "source": {
+    "file": "contracts/components/approval-card.yaml"
+  }
+}

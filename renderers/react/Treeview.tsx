@@ -54,8 +54,11 @@ export const Treeview: React.FC<TreeviewProps> = ({
               className="qhr-treeview-toggle" 
               data-expanded={isExpanded ? 'true' : undefined}
               onClick={(e) => toggleExpand(item.id, e)}
+              aria-hidden="true"
             >
-              ▶
+              <svg className="qhr-icon qhr-icon--chevron-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
             </span>
           )}
           <span>{item.label}</span>

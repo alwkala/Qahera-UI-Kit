@@ -56,19 +56,25 @@ if (command === 'mcp' || command === 'serve:mcp') {
     port,
     quiet
   });
-  // Long running process, do not exit
+  return; // Long running process, do not fall through
 }
 
 if (command === 'dev' || command === 'serve') {
   const portArg = args.find(a => a.startsWith('--port='));
   const port = portArg ? parseInt(portArg.split('=')[1], 10) : 3300;
   startDevServer({ port });
-  // Long running process
+  return; // Long running process, do not fall through
 }
 
 if (command === 'lint' || command === 'check') {
-  const target = args[1] || '.';
-  const passed = lintFiles(target);
+  const lintArgs = args.slice(1);
+  const scopeArg = lintArgs.find(a => a.startsWith('--scope='));
+  const rulesArg = lintArgs.find(a => a.startsWith('--rules='));
+  const target = lintArgs.find(a => !a.startsWith('--')) || '.';
+  const passed = lintFiles(target, {
+    scope: scopeArg ? scopeArg.split('=')[1] : undefined,
+    rules: rulesArg ? rulesArg.split('=')[1] : undefined
+  });
   process.exit(passed ? 0 : 1);
 }
 
@@ -230,7 +236,7 @@ Commands:
                              --overwrite, -y                        (overwrite existing files)
                              --all, -a                              (add all canonical components)
 
-  list (or ls)             List all 49 components, 21 patterns, and 20 templates
+  list (or ls)             List all 60 components, 24 patterns, and 20+ templates
 
   build                    Run full compilation (CSS, Icons, and Registry artifacts)
 

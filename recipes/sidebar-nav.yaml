@@ -1,0 +1,16 @@
+component: SidebarNav
+id: sidebar-nav
+name: SidebarNav
+bundle: studio
+css: renderers/html/native/components/sidebar-nav.css
+tokens:
+  - --qhr-surface-card
+  - --qhr-surface-muted
+  - --qhr-color-primary
+  - --qhr-color-primary-fg
+  - --qhr-border-subtle
+ai:
+  what: "Vertical grouped workspace navigation rail with active page semantics."
+  when: "Primary navigation inside AppShell."
+  how: "Group links under labels and mark active route with aria-current='page'."
+  why_not: "Do not use for compact horizontal view switchers (use PillNav)."

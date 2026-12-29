@@ -1,0 +1,48 @@
+{
+  "id": "pill-nav",
+  "name": "PillNav",
+  "component": "PillNav",
+  "category": "navigation",
+  "version": "1.0.0",
+  "contract": {
+    "anatomy": [
+      "root",
+      "item"
+    ],
+    "variants": [],
+    "sizes": [],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled"
+    ],
+    "slots": [],
+    "accessibility": {
+      "role": "navigation",
+      "aria_label": "View switcher",
+      "current_item": "aria-current=page"
+    }
+  },
+  "recipe": {
+    "file": "recipes/pill-nav.yaml",
+    "base": {},
+    "variants": {},
+    "sizes": {},
+    "states": {}
+  },
+  "behavior": null,
+  "ai": {
+    "purpose": "Compact horizontal pill navigation bar for switching workspace views, filters, or dashboard tabs.",
+    "whenToUse": [
+      "Switching between 3-6 sibling views inside a workspace header"
+    ],
+    "avoid": [
+      "Deep hierarchical navigation trees (use Treeview or SidebarNav)"
+    ],
+    "related": []
+  },
+  "source": {
+    "file": "contracts/components/pill-nav.yaml"
+  }
+}

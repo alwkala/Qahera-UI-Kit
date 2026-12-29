@@ -41,9 +41,12 @@ Qahera UI Kit synthesizes the best architectural paradigms of the three defining
 | **v1.5.4** | VS Code CSS Custom Data & Studio UX | Official `qahera.css-data.json`, 325 Tokens Autocomplete, `build:css-data` CLI, Cairo Studio Polish | **Completed** | **2026-09-17** |
 | **v1.5.5** | HTML Custom Data & Zero-Touch IDE | `qahera.html-data.json`, Web Components Autocomplete, `init` Zero-Touch IDE, `cdn` CLI, Skill v1.2.0 | **Completed** | **2026-09-17** |
 | **v1.6.0** | Zero-Custom-CSS & Financial Portal | Zero-Custom-CSS Contract, `qahera audit:template`, Bloomberg/Investopedia Financial Portal | **Completed** | **2026-09-18** |
-| **v1.7.0** | Sovereign AI Agent Engine & Native MCP | Zero-Dependency MCP Server (Stdio + HTTP, 7 Tools), Interactive CLI Wizard, Zero-Touch IDE Setup, CLI Lint, Dev Server, Web Portal & Remote Web MCP | **Completed** | **2026-10-10** |
-| **v1.8.0** | Tailwind Plugin & Advanced Tokens Studio | Official Tailwind Plugin (`qahera-ui-kit/tailwind`), W3C DTCG Token Export, npm dual-dist | *Planned* | Q4 2026 / Q1 2027 |
-| **v2.0.0** | Global Registries & Multi-Agent Workflows | Global MCP Registries (Smithery/Glama), Autonomous Multi-Agent Multi-Tenant Workflows | *Roadmap* | Q1-Q2 2027 |
+| **v1.7.0** | AI Agent Engine & Native MCP | Zero-Dependency MCP Server (Stdio + HTTP, 7 Tools), Interactive CLI Wizard, Zero-Touch IDE Setup, CLI Lint, Dev Server, Web Portal & Remote Web MCP | **Completed** | **2026-10-10** |
+| **v1.7.1** | Linter Gate, Minified CDN & Version Sync | Accurate `cli/lint.js` + CI gate on `renderers/`, 0 VISUAL/RTL/FONT errors in `renderers/`, real `dist/*.min.css`, 4-manifest `audit-versions.js` | **Completed** | **2026-12-29** |
+| **v1.7.2** | 49/49 Parity & Repo Hygiene | `hero`/`telemetry`/`ticker`/`watermark` in React/PHP/JS & `ai/components.yaml`, kebab-case unification (untracked folder cleanup pending user decision) | **Completed** | **2026-12-29** |
+| **v1.8.0** | CSS Split, Manial Theme, Studio Shell & Unit Tests | Layered CSS (`core`/`studio`/`heritage`/per-theme), Manial theme (`340` tokens), `11` Studio Shell components (`60/60` parity) + `3` patterns, `node:test` suite, `gold-dashboard` remediation | **Completed** | **2026-12-29** |
+| **v1.9.0** | Tailwind Plugin, Icons & Enterprise Controls | Official Tailwind plugin (`qahera-ui/tailwind`), 150+ RTL icons, Hijri/Gregorian `DatePicker`, `MultiCombobox`, `AdvancedTable`, ESM React build, incremental `COMP-001` cleanup | *Deferred* | Q2 2027 |
+| **v2.0.0** | Global Registries & Multi-Agent Workflows | Global MCP Registries (Smithery/Glama), Autonomous Multi-Agent Multi-Tenant Workflows | *Roadmap* | Q2-Q3 2027 |
 
 ---
 

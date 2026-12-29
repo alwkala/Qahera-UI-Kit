@@ -1,0 +1,45 @@
+{
+  "id": "stat-card",
+  "name": "StatCard",
+  "component": "StatCard",
+  "category": "data-display",
+  "version": "1.0.0",
+  "contract": {
+    "anatomy": [
+      "root",
+      "label",
+      "value",
+      "delta",
+      "meta"
+    ],
+    "variants": [],
+    "sizes": [],
+    "states": [],
+    "slots": [],
+    "accessibility": {
+      "role": "region",
+      "aria_label": "Key metric"
+    }
+  },
+  "recipe": {
+    "file": "recipes/stat-card.yaml",
+    "base": {},
+    "variants": {},
+    "sizes": {},
+    "states": {}
+  },
+  "behavior": null,
+  "ai": {
+    "purpose": "Metric summary card for Studio Shell dashboards. Keeps `variant` strictly within the controlled vocabulary and separates visual presentation into `layout` and `surface`.",
+    "whenToUse": [
+      "BentoGrid dashboard metrics and summary decks"
+    ],
+    "avoid": [
+      "Long narrative articles (use Card)"
+    ],
+    "related": []
+  },
+  "source": {
+    "file": "contracts/components/stat-card.yaml"
+  }
+}

@@ -104,8 +104,8 @@ export function Preloader({
         }}>
           <div style={{
             position: 'absolute',
-            top: 0,
-            left: 0,
+            insetBlockStart: 0,
+            insetInlineStart: 0,
             height: '100%',
             width: `${progress}%`,
             backgroundColor: 'var(--qhr-color-gold, #D4AF37)',

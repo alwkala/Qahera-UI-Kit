@@ -1,0 +1,16 @@
+component: AppShell
+id: app-shell
+name: AppShell
+bundle: studio
+css: renderers/html/native/components/app-shell.css
+tokens:
+  - --qhr-surface-page
+  - --qhr-surface-card
+  - --qhr-border-subtle
+  - --qhr-space-3
+  - --qhr-space-5
+ai:
+  what: "Multi-pane responsive application shell with sidebar, header, main workspace, and optional inspector."
+  when: "Building dashboards, studios, and internal SaaS tools."
+  how: "Compose SidebarNav, PillNav, BentoGrid, and InspectorPanel inside named shell slots."
+  why_not: "Do not use for single-column landing pages or marketing articles."

@@ -3,6 +3,75 @@
 All notable changes to **Qahera UI Kit** will be documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0] - 2026-12-29
+
+### Layered CSS Bundles, Manial Theme, Studio Shell (60/60 Parity) & Zero-Dep Unit Tests
+> *"Qahera UI Kit v1.8.0 introduces layered CSS distribution (`core`, `studio`, `heritage`, per-theme files, and individual minified modules), adds the Manial (المنيل) Cairo Atlas theme with decision/approval semantic tokens, delivers 11 contract-first Studio Shell components and 3 composite patterns with 100% React/PHP/JS parity and explicit visual-data/keyboard accessibility contracts, and adds a zero-dependency `node:test` suite wired into CI."*
+
+### Added
+- **Layered CSS Distribution & Per-Theme Bundles (`cli/build-css.js`, `ci/audit-perf.js`):**
+  - Emits `dist/qahera-core.css` (+ `.min.css`), `dist/qahera-heritage.css` (+ `.min.css`), `dist/qahera-studio.css` (+ `.min.css`), `dist/themes/*.css` (+ `.min.css`), and `dist/components/*.css`.
+  - Preserves `dist/qahera.css` as a backward-compatible full bundle without raising its `240 KB` raw / `35 KB` gzip ceiling.
+  - Added per-bundle budgets in `ci/audit-perf.js` and `newComponentMaxKB: 6`.
+- **Manial Theme (المنيل):** New Cairo Atlas archetype (`tokens/themes/manial.yaml`, `cairo-atlas.yaml`, `registry.yaml`, `themes.css`) featuring soft botanical modern lavender light surfaces, lime decision accent (`--qhr-color-accent-decision`), accessible text accent (`--qhr-color-accent-text`), and approval surface (`--qhr-color-approval`). No existing theme was modified. Rebuilt `qahera.css-data.json` (**340 tokens**).
+- **Studio Shell — 11 New Components (`60/60` Parity across Contracts, Recipes, CSS, React, PHP, JS & `ai/components.yaml`):**
+  - Layout & Navigation: `AppShell`, `SidebarNav`, `InspectorPanel`, `BentoGrid`, `PillNav`, `CommandPalette` (with explicit `Mod+K` / `ArrowUp` / `ArrowDown` / `Enter` / `Escape` / focus-restore contract).
+  - Data & Decisions: `StatCard` (keeps `variant` pure; uses separate `layout` & `surface` props), `Gauge` (`role="meter"` + text alternative), `TrendChart` (mandatory summary + companion `<table>`), `ApprovalCard`, `RunStages` (`role="progressbar"` + ordered status text).
+  - Composite Patterns (`patterns/`): `app-shell-dashboard`, `approval-inbox`, `run-monitor`.
+- **Zero-Dependency Unit Test Suite (`tests/`, `npm run test:unit`):**
+  - Added `compiler.test.js`, `mcp-server.test.js` (7 MCP tools via JSON-RPC), `lint.test.js`, and `cli-add.test.js`. Wired into `.github/workflows/ci.yml`.
+- **Gold Dashboard Template Remediation (`templates/gold-dashboard/page.html`):** Rebuilt using canonical `.qhr-*` classes; passes `qahera audit:template` with `0` violations.
+
+### Changed
+- Cleaned `68` obsolete one-off patch scripts from `scratch/` (retaining `3` reusable helpers); removed applied `temp/manial-theme.patch`.
+- **Deferred explicitly to `v1.9.0`:** official Tailwind plugin (`qahera-ui/tailwind`), 150+ RTL icon expansion, Hijri/Gregorian `DatePicker`, `MultiCombobox`, `AdvancedTable`, ESM+`.d.ts` React build, and incremental `COMP-001` cleanup in legacy `examples/`/`templates/`.
+
+---
+
+## [1.7.2] - 2026-12-29
+
+### Full 49/49 Component Parity, AI Catalog Sync & Kebab-Case Unification
+> *"Qahera UI Kit v1.7.2 closes the multi-target parity gap by delivering React Server Components (0KB client JS), PHP Plates partials, and Web Components for `hero`, `telemetry`, `ticker`, and `watermark`, indexes all 49 components in `ai/components.yaml`, and unifies contract/recipe filenames to canonical `kebab-case`."*
+
+### Added
+- **Multi-Target Parity (`49/49`) for `Hero`, `Telemetry`, `Ticker`, `Watermark`:**
+  - React 19 pure Server Components (0KB client JS): `renderers/react/Hero.tsx`, `Telemetry.tsx`, `Ticker.tsx`, `Watermark.tsx` exported in `renderers/react/index.ts`.
+  - PHP 8.x Plates partials: `renderers/php/plates/hero.php`, `telemetry.php`, `ticker.php`, `watermark.php` registered in `QaheraPlatesExtension.php`.
+  - Vanilla JS Web Components: `renderers/js/components/qhr-hero.js`, `qhr-telemetry.js`, `qhr-ticker.js`, `qhr-watermark.js` registered in `renderers/js/index.js`.
+- **AI Discovery Manifest (`ai/components.yaml`):** Indexed `Hero`, `Telemetry`, `Ticker`, and `Watermark` to achieve `49/49` catalog coverage.
+
+### Fixed
+- **Canonical Filename Unification (`kebab-case`):** Renamed `contracts/components/{BackToTop,CanvasSparks,FileUpload,Pagination}.yaml` and `recipes/Pagination.yaml` to lowercase kebab-case (`back-to-top.yaml`, `canvas-sparks.yaml`, `file-upload.yaml`, `pagination.yaml`) and updated references in `ai/components.yaml` for Linux case-sensitivity safety.
+
+---
+
+## [1.7.1] - 2026-12-29
+
+### Linter Hardening, Renderer Compliance, Minified CSS Bundles & Version Guard
+> *"Qahera UI Kit v1.7.1 closes immediate quality and distribution gaps without breaking changes: tightens `cli/lint.js` accuracy and adds it to CI for `renderers/`, eliminates all `VISUAL-001` and `RTL-001` violations across canonical renderers, emits real `dist/*.min.css` bundles with aligned CDN references, and synchronizes all 4 version manifests including `composer.json`."*
+
+### Fixed
+- **Linter Accuracy & CI Gate (`cli/lint.js`, `bin/qahera.js`, `.github/workflows/ci.yml`):**
+  - Strip HTML/JS/CSS comments before checking `QAHERA-FONT-001`, `QAHERA-VISUAL-001`, and `QAHERA-RTL-001`.
+  - Scope `QAHERA-FONT-001` to actual font declarations/imports/links (eliminates false positive in Arabic prose mentioning the Amiri ban).
+  - Scope `QAHERA-RTL-001` to CSS/style contexts (eliminates false positive in quiz option prose inside `questionnaire.html`).
+  - Added `--scope=<renderers|templates|examples>` and `--rules=<comma-list>` flags.
+  - Added CI step `node bin/qahera.js lint --scope=renderers --rules=VISUAL-001,RTL-001,FONT-001`.
+- **Canonical Renderer Violations (0 errors across all 287 renderer files):**
+  - Replaced triangle symbol `▶` in `Treeview` (`html`, `php`, `react`) with registered `chevron-right` SVG icon (`viewBox="0 0 24 24"`, `stroke-width="2"`).
+  - Replaced physical `top`/`left` in `Preloader` (`html`, `php`, `react`) with logical `inset-block-start`/`inset-inline-start`.
+- **Version Drift & Documentation Alignment:**
+  - Synchronized `composer.json` from `1.5.3` to `1.7.1` alongside `package.json`, `VERSION`, and `ai/qahera.yaml`.
+  - Extended `ci/audit-versions.js` to enforce all 4 manifests and emit advisory warnings for stale CDN versions in `README.md` and `README.ar.md`.
+  - Updated `README.md`, `README.ar.md`, and `docs/STATUS.md` with accurate v1.7.1 counts and `@1.7.1` CDN links.
+
+### Added
+- **Deterministic Zero-Dependency CSS Minifier (`cli/build-css.js`):**
+  - Safely preserves strings, `url(data:...)`, and `calc(...)` whitespace.
+  - Emits `dist/qahera.min.css` (`208.1 KB`), `dist/qahera-themes.min.css` (`29.02 KB`), and `dist/qahera-tokens.min.css` (`14.88 KB`) alongside unminified bundles.
+
+---
+
 ## [1.7.0] - 2026-10-10
 
 ### Sovereign Model Context Protocol (MCP) Server, Interactive DX Wizard & Web Platform Integration

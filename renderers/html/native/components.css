@@ -1,7 +1,7 @@
 /**
  * Qahera UI Kit — Component Style Index
  * Zero-Build, Semantic, High-Contrast, Logical-Property First
- * Modular manifest importing all 38 canonical components
+ * Modular manifest importing all canonical component stylesheets
  */
 
 @import './components/base.css';
@@ -57,3 +57,14 @@
 @import './components/telemetry.css';
 @import './components/watermark.css';
 @import './components/hero.css';
+@import './components/app-shell.css';
+@import './components/approval-card.css';
+@import './components/bento-grid.css';
+@import './components/command-palette.css';
+@import './components/gauge.css';
+@import './components/inspector-panel.css';
+@import './components/pill-nav.css';
+@import './components/run-stages.css';
+@import './components/sidebar-nav.css';
+@import './components/stat-card.css';
+@import './components/trend-chart.css';

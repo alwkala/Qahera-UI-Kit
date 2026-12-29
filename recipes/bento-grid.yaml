@@ -1,0 +1,12 @@
+component: BentoGrid
+id: bento-grid
+name: BentoGrid
+bundle: studio
+css: renderers/html/native/components/bento-grid.css
+tokens:
+  - --qhr-space-4
+ai:
+  what: "Responsive 12-column asymmetric bento dashboard grid."
+  when: "Arranging mixed-span StatCards, TrendCharts, Gauges, and ApprovalCards."
+  how: "Apply .qhr-bento-grid__cell--span-{3|4|6|8|9|12} to child cells."
+  why_not: "Do not use for tabular records (use Table)."

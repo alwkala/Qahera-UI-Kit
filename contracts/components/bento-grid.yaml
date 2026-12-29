@@ -1,0 +1,26 @@
+id: bento-grid
+name: BentoGrid
+component: BentoGrid
+category: containers
+purpose: >
+  Asymmetric responsive bento dashboard grid with token-driven gaps and column spans for balanced KPI and widget composition.
+
+anatomy:
+  - root
+  - cell
+
+props:
+  columns:
+    type: number
+    default: 12
+
+ai:
+  purpose: "Balanced asymmetric multi-card dashboard grid"
+  whenToUse:
+    - "Dashboard overviews mixing hero StatCards, TrendCharts, Gauges, and ApprovalCards"
+  avoid:
+    - "Dense tabular data (use Table)"
+
+accessibility:
+  role: "region"
+  aria_label: "Dashboard grid"

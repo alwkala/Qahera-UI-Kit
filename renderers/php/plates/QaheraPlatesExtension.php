@@ -71,6 +71,21 @@ class QaheraPlatesExtension
         'qhrCartouche'    => 'cartouche',
         'qhrFrieze'       => 'frieze',
         'qhrSeal'         => 'seal',
+        'qhrHero'         => 'hero',
+        'qhrTelemetry'    => 'telemetry',
+        'qhrTicker'       => 'ticker',
+        'qhrWatermark'    => 'watermark',
+        'qhrAppShell'     => 'app-shell',
+        'qhrSidebarNav'   => 'sidebar-nav',
+        'qhrInspectorPanel' => 'inspector-panel',
+        'qhrBentoGrid'    => 'bento-grid',
+        'qhrPillNav'      => 'pill-nav',
+        'qhrCommandPalette' => 'command-palette',
+        'qhrStatCard'     => 'stat-card',
+        'qhrGauge'        => 'gauge',
+        'qhrTrendChart'   => 'trend-chart',
+        'qhrApprovalCard' => 'approval-card',
+        'qhrRunStages'    => 'run-stages',
     ];
 
     protected const PATTERNS = [

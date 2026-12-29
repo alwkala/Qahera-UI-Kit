@@ -1,0 +1,38 @@
+id: stat-card
+name: StatCard
+component: StatCard
+category: data-display
+purpose: >
+  Metric summary card for Studio Shell dashboards. Keeps `variant` strictly within the controlled vocabulary and separates visual presentation into `layout` and `surface`.
+
+anatomy:
+  - root
+  - label
+  - value
+  - delta
+  - meta
+
+props:
+  layout:
+    type: enum
+    values: [default, hero, mini]
+    default: default
+  surface:
+    type: enum
+    values: [default, elevated, dark]
+    default: default
+  tone:
+    type: enum
+    values: [neutral, info, success, warning, danger]
+    default: neutral
+
+ai:
+  purpose: "KPI and metric summary card with hero, mini, and dark presentations"
+  whenToUse:
+    - "BentoGrid dashboard metrics and summary decks"
+  avoid:
+    - "Long narrative articles (use Card)"
+
+accessibility:
+  role: "region"
+  aria_label: "Key metric"

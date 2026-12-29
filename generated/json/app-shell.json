@@ -1,0 +1,50 @@
+{
+  "id": "app-shell",
+  "name": "AppShell",
+  "component": "AppShell",
+  "category": "containers",
+  "version": "1.0.0",
+  "contract": {
+    "anatomy": [
+      "root",
+      "sidebar",
+      "header",
+      "main",
+      "inspector"
+    ],
+    "variants": [],
+    "sizes": [],
+    "states": [],
+    "slots": [],
+    "accessibility": {
+      "role": "application",
+      "landmarks": [
+        "header (banner)",
+        "nav (navigation)",
+        "main (main)",
+        "aside (complementary)"
+      ]
+    }
+  },
+  "recipe": {
+    "file": "recipes/app-shell.yaml",
+    "base": {},
+    "variants": {},
+    "sizes": {},
+    "states": {}
+  },
+  "behavior": null,
+  "ai": {
+    "purpose": "Multi-pane application shell coordinating sidebar navigation, main workspace canvas, topbar, and optional collapsible inspector panel with full RTL/LTR logical grid parity.",
+    "whenToUse": [
+      "Multi-pane SaaS applications and internal tool shells"
+    ],
+    "avoid": [
+      "Simple marketing landing pages or single-column editorial articles"
+    ],
+    "related": []
+  },
+  "source": {
+    "file": "contracts/components/app-shell.yaml"
+  }
+}

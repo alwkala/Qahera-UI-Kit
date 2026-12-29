@@ -1,0 +1,15 @@
+component: StatCard
+id: stat-card
+name: StatCard
+bundle: studio
+css: renderers/html/native/components/stat-card.css
+tokens:
+  - --qhr-surface-card
+  - --qhr-surface-base
+  - --qhr-color-accent-text
+  - --qhr-radius-box
+ai:
+  what: "KPI metric card separating presentation into `layout` (default/hero/mini) and `surface` (default/dark)."
+  when: "Presenting key numeric indicators in BentoGrid dashboards."
+  how: "Use layout='hero'|'mini'|'default' and surface='dark'|'default' rather than overloading variant."
+  why_not: "Do not invent custom variant names like variant='hero'."

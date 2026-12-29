@@ -1,7 +1,7 @@
 /**
  * Qahera UI Kit — Vanilla JS Web Components: Auto-Registration Bundle
  *
- * Import this single file to register all 45 Qahera Custom Elements.
+ * Import this single file to register all 60 Qahera Custom Elements.
  * Each component self-registers via customElements.define() on import.
  *
  * Usage:
@@ -11,7 +11,7 @@
  *   import 'renderers/js/components/qhr-button.js';
  *
  * @module renderers/js/index
- * @version 1.5.2
+ * @version 1.8.0
  */
 
 // ─── Core Base ───────────────────────────────────────────────────────
@@ -79,6 +79,25 @@ export { QhrCartouche }    from './components/qhr-cartouche.js';
 export { QhrFrieze }       from './components/qhr-frieze.js';
 export { QhrSeal }         from './components/qhr-seal.js';
 
+// ─── Tier 9: Flagship Layout, Telemetry & Motion ─────────────────────
+export { QhrHero }         from './components/qhr-hero.js';
+export { QhrTelemetry }    from './components/qhr-telemetry.js';
+export { QhrTicker }       from './components/qhr-ticker.js';
+export { QhrWatermark }    from './components/qhr-watermark.js';
+
+// ─── Tier 10: Studio Shell (v1.8.0) ──────────────────────────────────
+export { QhrAppShell }       from './components/qhr-app-shell.js';
+export { QhrSidebarNav }     from './components/qhr-sidebar-nav.js';
+export { QhrInspectorPanel } from './components/qhr-inspector-panel.js';
+export { QhrBentoGrid }      from './components/qhr-bento-grid.js';
+export { QhrPillNav }        from './components/qhr-pill-nav.js';
+export { QhrCommandPalette } from './components/qhr-command-palette.js';
+export { QhrStatCard }       from './components/qhr-stat-card.js';
+export { QhrGauge }          from './components/qhr-gauge.js';
+export { QhrTrendChart }     from './components/qhr-trend-chart.js';
+export { QhrApprovalCard }   from './components/qhr-approval-card.js';
+export { QhrRunStages }      from './components/qhr-run-stages.js';
+
 // ─── Registration Verification ──────────────────────────────────────
 const QHR_COMPONENTS = [
   'qhr-icon', 'qhr-btn', 'qhr-badge', 'qhr-avatar', 'qhr-chip', 'qhr-divider', 'qhr-kbd', 'qhr-skeleton',
@@ -89,11 +108,14 @@ const QHR_COMPONENTS = [
   'qhr-breadcrumb', 'qhr-progress', 'qhr-spinner', 'qhr-switch', 'qhr-timeline', 'qhr-callout', 'qhr-ribbon', 'qhr-stepper',
   'qhr-back-to-top', 'qhr-canvas-sparks',
   'qhr-cartouche', 'qhr-frieze', 'qhr-seal',
+  'qhr-hero', 'qhr-telemetry', 'qhr-ticker', 'qhr-watermark',
+  'qhr-app-shell', 'qhr-sidebar-nav', 'qhr-inspector-panel', 'qhr-bento-grid', 'qhr-pill-nav', 'qhr-command-palette',
+  'qhr-stat-card', 'qhr-gauge', 'qhr-trend-chart', 'qhr-approval-card', 'qhr-run-stages',
 ];
 
 if (typeof window !== 'undefined') {
   console.info(
-    `%c⚡ Qahera Web Components v1.5.2%c — ${QHR_COMPONENTS.length} elements registered`,
+    `%c⚡ Qahera Web Components v1.8.0%c — ${QHR_COMPONENTS.length} elements registered`,
     'color: #d4a853; font-weight: bold;',
     'color: inherit;'
   );

@@ -1,0 +1,15 @@
+component: PillNav
+id: pill-nav
+name: PillNav
+bundle: studio
+css: renderers/html/native/components/pill-nav.css
+tokens:
+  - --qhr-surface-muted
+  - --qhr-color-primary
+  - --qhr-color-primary-fg
+  - --qhr-radius-selector
+ai:
+  what: "Compact horizontal pill switcher for sibling workspace views."
+  when: "Switching between 3-6 views or filters inside a header bar."
+  how: "Set aria-current='page' or .is-active on the selected pill item."
+  why_not: "Do not use for deep nested hierarchies (use Treeview or SidebarNav)."

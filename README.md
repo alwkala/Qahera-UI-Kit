@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏛️ Qahera UI Kit `v1.7.0`
+# 🏛️ Qahera UI Kit `v1.8.0`
 ### The AI-Native, Contract-Driven Design System & Multi-Target Component Architecture
 **The Authoritative Visual Vocabulary, Living Component Registry & Multi-Stack Foundation by Alwkala**
 
@@ -79,7 +79,7 @@ Give **Google Antigravity, Claude Code, Cursor, OpenAI Codex, or Windsurf** a de
 
 > [!IMPORTANT]
 > **The Core Architectural Equation:**  
-> $$\mathbf{\text{Qahera UI Kit v1.7.0}} = \mathbf{\text{Design System}} + \mathbf{\text{Registry}} + \mathbf{\text{AI Decision Layer}}$$
+> $$\mathbf{\text{Qahera UI Kit v1.8.0}} = \mathbf{\text{Design System}} + \mathbf{\text{Registry}} + \mathbf{\text{AI Decision Layer}}$$
 > 
 > Qahera is **NOT** just another component library or compiler. It is an **AI-Native UI Kit** combining a systematic design language, an authoritative canonical registry, and an explicit AI decision layer that tells coding agents **WHAT** to use, **WHEN** to use it, and **WHY NOT** to invent ad-hoc styles.
 
@@ -111,7 +111,7 @@ npx -y qahera-ui mcp --http --port=3301
 ### 2. Available AI Tools (7 Canonical Tools)
 | Tool Name | Scope & Purpose |
 |---|---|
-| `qahera_list` | Query canonical catalog of 49 components, 21 patterns, 20 templates, and 13 Cairo themes. |
+| `qahera_list` | Query canonical catalog of 60 components, 24 patterns, 20+ templates, and 14 Cairo themes. |
 | `qahera_get_component` | Fetch contract YAML, recipe, and multi-target renderer code (`react`, `php`, `html`, `htmx`, `js`). |
 | `qahera_search_tokens` | Search 335+ `--qhr-*` design tokens by role, color name, or semantic category. |
 | `qahera_get_pattern` | Retrieve higher-order UX patterns with required composite components and behavioral rules. |
@@ -146,7 +146,7 @@ Explore in-depth architectural guides, deep-dives, and production recipes in the
 * **[Getting Started](https://github.com/alwkala/Qahera-UI-Kit/wiki/Getting-Started)**: Setup guides for Next.js 15, PHP Plates, and Vanilla HTML.
 * **[Architecture & The 17 Invariants](https://github.com/alwkala/Qahera-UI-Kit/wiki/Architecture-and-Invariants)**: Non-negotiable system contracts and Zero-Custom-CSS principles.
 * **[AI Decision Layer & MCP Server](https://github.com/alwkala/Qahera-UI-Kit/wiki/AI-Decision-Layer-and-MCP)**: Configuration and workflows for Antigravity, Claude, and Cursor.
-* **[Components & UX Patterns Registry](https://github.com/alwkala/Qahera-UI-Kit/wiki/Components-and-Patterns)**: Catalog of 49 components and 21 patterns.
+* **[Components & UX Patterns Registry](https://github.com/alwkala/Qahera-UI-Kit/wiki/Components-and-Patterns)**: Catalog of 60 components and 24 patterns.
 * **[Cairo Atlas (13 Themes)](https://github.com/alwkala/Qahera-UI-Kit/wiki/Cairo-Atlas-Themes)**: Architectural narratives and design tokens.
 * **[Contributing Guide](https://github.com/alwkala/Qahera-UI-Kit/wiki/Contributing)**: CI gates, testing protocols, and PR submission.
 
@@ -156,7 +156,7 @@ Explore in-depth architectural guides, deep-dives, and production recipes in the
 ## 📊 System Health & Quality Scorecard
 
 ```text
-🏛️ QAHERA QUALITY ASSURANCE AUDIT (v1.7.0 Certified)
+🏛️ QAHERA QUALITY ASSURANCE AUDIT (v1.8.0 Certified)
 ══════════════════════════════════════════════════════════════════════════════════════
   ✓ Schema & Invariants Validation : 100% Passed (49 Contracts · 49 Recipes · 21 Patterns · 47 Icons)
   ✓ TypeScript Strict Typecheck    : 100% Passed (0 Errors across all React & Template files)
@@ -235,7 +235,9 @@ Every component begins as an authoritative semantic contract and flows determini
 ---
 
 <a id="the-45-canonical-components-v15-scope"></a>
-## 🏛️ The 45 Canonical Components (v1.5 Scope)
+## 🏛️ The 49 Canonical Components (v1.7 Scope)
+
+> All 49 components (`45` listed below plus `hero`, `telemetry`, `ticker`, and `watermark`) now have full parity across contracts, recipes, CSS, React RSC, PHP Plates, JS Web Components, and `ai/components.yaml`.
 
 All 45 components strictly satisfy the **Definition of Done (DoD)** with matching contracts, recipes, multi-target renderers, and interactive previews:
 
@@ -409,12 +411,12 @@ Qahera's distribution separates design tokens, themes, and component styles into
 
 | Asset Bundle | jsDelivr URL | unpkg URL | Purpose |
 |---|---|---|---|
-| **Design Tokens** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.6.0/dist/qahera-tokens.min.css` | `https://unpkg.com/qahera-ui@1.6.0/dist/qahera-tokens.min.css` | Global primitives (color scales, typography, spacing, elevations). |
-| **Cairo Themes** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.6.0/dist/qahera-themes.min.css` | `https://unpkg.com/qahera-ui@1.6.0/dist/qahera-themes.min.css` | 12 authentic Cairo neighborhood themes (`[data-theme="..."]`). |
-| **Components** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.6.0/dist/qahera.min.css` | `https://unpkg.com/qahera-ui@1.6.0/dist/qahera.min.css` | All 45 canonical atomic component styles (`qhr-*`). |
+| **Design Tokens** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-tokens.min.css` | `https://unpkg.com/qahera-ui@1.8.0/dist/qahera-tokens.min.css` | Global primitives (color scales, typography, spacing, elevations). |
+| **Cairo Themes** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-themes.min.css` | `https://unpkg.com/qahera-ui@1.8.0/dist/qahera-themes.min.css` | 13 authentic Cairo neighborhood themes (`[data-theme="..."]`). |
+| **Components** | `https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera.min.css` | `https://unpkg.com/qahera-ui@1.8.0/dist/qahera.min.css` | All 49 canonical atomic component styles (`qhr-*`). |
 
 > [!TIP]
-> **Version Pinning vs. Rolling Updates:** Pin to `@1.6.0` for guaranteed production stability, or use `@latest` to automatically receive non-breaking patch updates.
+> **Version Pinning vs. Rolling Updates:** Pin to `@1.8.0` for guaranteed production stability, or use `@latest` to automatically receive non-breaking patch updates.
 
 #### Ready-to-Run HTML5 Production Boilerplate
 
@@ -434,13 +436,13 @@ Copy and paste this complete boilerplate into any `.html` file and open it direc
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- 1. Design Tokens & Elevation Matrix -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.5.5/dist/qahera-tokens.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-tokens.min.css">
 
-  <!-- 2. The 12 Cairo Neighborhood Themes -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.5.5/dist/qahera-themes.min.css">
+  <!-- 2. The 13 Cairo Neighborhood Themes -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera-themes.min.css">
 
-  <!-- 3. The 45 Canonical Components Stylesheet -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.5.5/dist/qahera.min.css">
+  <!-- 3. The 49 Canonical Components Stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/qahera-ui@1.8.0/dist/qahera.min.css">
 
   <!-- Optional: Alpine.js for Interactive Components (Dropdown, Modal, Accordion) -->
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
@@ -448,7 +450,7 @@ Copy and paste this complete boilerplate into any `.html` file and open it direc
 <body style="background-color: var(--qhr-surface-page, #0A0D14); color: var(--qhr-text-primary, #F8FAFC); font-family: var(--qhr-font-body, 'Cairo', sans-serif); padding: 2rem;">
 
   <div class="qhr-card qhr-card--elevated" style="max-width: 640px; margin: 0 auto; padding: 2rem;">
-    <span class="qhr-badge qhr-badge--primary qhr-badge--pill">CDN Quickstart v1.5.5</span>
+    <span class="qhr-badge qhr-badge--primary qhr-badge--pill">CDN Quickstart v1.8.0</span>
     
     <h1 style="font-family: var(--qhr-font-heading, 'Alexandria', sans-serif); margin-block: 1rem 0.5rem; font-size: 1.75rem;">
       منظومة قاهرة عبر شبكة التوزيع السريعة
@@ -609,9 +611,9 @@ Qahera UI Kit is governed by its normative specification suite in [`docs/`](docs
 ---
 
 <a id="the-17-non-negotiable-architectural-invariants"></a>
-## 🛡️ The 17 Non-Negotiable Architectural Invariants
+## 🛡️ The 19 Non-Negotiable Architectural Invariants
 
-Every contribution and automated build must strictly adhere to the 17 invariants defined in [`AGENTS.md`](AGENTS.md):
+Every contribution and automated build must strictly adhere to the 19 invariants defined in [`AGENTS.md`](AGENTS.md):
 
 1. **YAML is Authoritative:** Contracts and recipes in YAML are the single source of truth; JSON is emitted for machine interchange only.
 2. **Generated Files Never Hand-Patched:** Fix bugs in `contracts/` or `recipes/`, then recompile.

@@ -1,0 +1,54 @@
+{
+  "id": "gauge",
+  "name": "Gauge",
+  "component": "Gauge",
+  "category": "data-display",
+  "version": "1.0.0",
+  "contract": {
+    "anatomy": [
+      "root",
+      "track",
+      "fill",
+      "value",
+      "label",
+      "sr_summary"
+    ],
+    "variants": [],
+    "sizes": [],
+    "states": [],
+    "slots": [],
+    "accessibility": {
+      "role": "meter",
+      "required_attributes": [
+        "aria-valuenow",
+        "aria-valuemin",
+        "aria-valuemax",
+        "aria-valuetext",
+        "aria-label"
+      ],
+      "text_alternative": "Numeric value and unit MUST be rendered as readable text alongside any visual arc/bar.",
+      "companion_data": "Provide a concise accessible summary (label + value + min/max range) in DOM text or sr-only span."
+    }
+  },
+  "recipe": {
+    "file": "recipes/gauge.yaml",
+    "base": {},
+    "variants": {},
+    "sizes": {},
+    "states": {}
+  },
+  "behavior": null,
+  "ai": {
+    "purpose": "Compact radial or linear gauge visualizing a bounded scalar reading with explicit meter semantics and text alternative.",
+    "whenToUse": [
+      "Quota usage, health score, or readiness index"
+    ],
+    "avoid": [
+      "Time-series history (use TrendChart)"
+    ],
+    "related": []
+  },
+  "source": {
+    "file": "contracts/components/gauge.yaml"
+  }
+}

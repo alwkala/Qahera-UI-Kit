@@ -1,0 +1,45 @@
+{
+  "id": "inspector-panel",
+  "name": "InspectorPanel",
+  "component": "InspectorPanel",
+  "category": "containers",
+  "version": "1.0.0",
+  "contract": {
+    "anatomy": [
+      "root",
+      "header",
+      "title",
+      "body",
+      "footer"
+    ],
+    "variants": [],
+    "sizes": [],
+    "states": [],
+    "slots": [],
+    "accessibility": {
+      "role": "complementary",
+      "aria_label": "Inspector panel"
+    }
+  },
+  "recipe": {
+    "file": "recipes/inspector-panel.yaml",
+    "base": {},
+    "variants": {},
+    "sizes": {},
+    "states": {}
+  },
+  "behavior": null,
+  "ai": {
+    "purpose": "Contextual side inspector for item details, run logs, properties, and approval decisions paired with AppShell.",
+    "whenToUse": [
+      "Showing details of a selected row, run, or approval card without losing main context"
+    ],
+    "avoid": [
+      "Critical blocking confirmations (use Modal)"
+    ],
+    "related": []
+  },
+  "source": {
+    "file": "contracts/components/inspector-panel.yaml"
+  }
+}
