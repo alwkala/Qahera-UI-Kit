@@ -39,6 +39,9 @@ jobs:
       - name: Run full 4-stage Quality & Invariant CI audit suite
         run: node bin/qahera.js test
 
+      - name: Run zero-dependency node:test unit suite
+        run: npm run test:unit
+
       # Invariant sec-01: Pin action to immutable full commit SHA
       - name: Create GitHub Release
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
@@ -47,3 +50,11 @@ jobs:
           draft: false
           prerelease: false
           generate_release_notes: true
+
+      - name: Publish package to npm (when NPM_TOKEN secret is configured)
+        if: ${{ env.NPM_TOKEN != '' }}
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm publish --access public

@@ -26,7 +26,8 @@ const PATTERNS_DIR = path.join(ROOT_DIR, 'patterns');
 const REGISTRY_DATA_PATH = path.join(ROOT_DIR, 'generated', 'registry_data.json');
 const MANIFEST_PATH = path.join(ROOT_DIR, 'generated', 'manifests', 'components.json');
 const JSON_DIR = path.join(ROOT_DIR, 'generated', 'json');
-const DOWNSTREAM_DIR = path.resolve(ROOT_DIR, '../../..', 'Qahera');
+const { resolveWebsiteDir } = require('./resolve-website-dir');
+const DOWNSTREAM_DIR = resolveWebsiteDir();
 const DOWNSTREAM_PREVIEWS_DIR = path.join(DOWNSTREAM_DIR, 'previews');
 
 if (!fs.existsSync(PREVIEWS_DIR)) {

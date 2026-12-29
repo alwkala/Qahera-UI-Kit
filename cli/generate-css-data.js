@@ -19,8 +19,9 @@ const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const OUTPUT_ROOT = path.join(ROOT_DIR, 'qahera.css-data.json');
 const OUTPUT_DIST = path.join(DIST_DIR, 'qahera.css-data.json');
 
+const { resolveWebsiteDir } = require('./resolve-website-dir');
 // Downstream website repository path
-const DOWNSTREAM_DIR = path.resolve(ROOT_DIR, '..', '..', '..', 'Qahera');
+const DOWNSTREAM_DIR = resolveWebsiteDir();
 const DOWNSTREAM_ROOT = path.join(DOWNSTREAM_DIR, 'qahera.css-data.json');
 const DOWNSTREAM_DIST = path.join(DOWNSTREAM_DIR, 'dist', 'qahera.css-data.json');
 
